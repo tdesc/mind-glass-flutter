@@ -6,6 +6,16 @@ How does an AI agent notice a mistake and change its next move? Explore that que
 
 [![The Thought gallery and the eight-stage digital mirror on mind.glass](docs/gallery.png)](https://mind.glass/)
 
+## Glass Factory · First Landing
+
+[Open the workshop](https://mind.glass/#first-landing) · [Русский](https://mind.glass/ru/#first-landing) · [中文](https://mind.glass/zh/#first-landing)
+
+Choose a shell for PIP and watch the crew build a Martian outpost. When two players see different repair results, inspect the log or retry the command. The seven-stage simulation is based on Colony Land. Crew actions and test results are simulated locally.
+
+[![The crew assembling a Martian outpost with PIP](docs/widgets/first-landing.jpg)](https://mind.glass/#first-landing)
+
+[Landing widget](lib/landing.dart) · [Animated workshop painter](lib/mars.dart)
+
 ## Glass Factory · From idea to launch
 
 [Run the simulation](https://mind.glass/#demo-factory) · [Русский](https://mind.glass/ru/#demo-factory) · [中文](https://mind.glass/zh/#demo-factory) · [Widget gallery](#flutter-widget-gallery)
