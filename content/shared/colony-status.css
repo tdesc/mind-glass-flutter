@@ -1,0 +1,65 @@
+.colony-status-page {
+  min-height: 100vh;
+  color: #e8e1d4;
+  background:
+    radial-gradient(circle at 76% 6%, rgba(75, 164, 172, 0.14), transparent 34rem),
+    radial-gradient(circle at 12% 42%, rgba(218, 167, 79, 0.1), transparent 32rem),
+    #0b1717;
+}
+
+.status-shell { width: min(90rem, calc(100% - 2rem)); margin: 0 auto; padding: clamp(8rem, 13vh, 11rem) 0 6rem; }
+.status-hero { display: grid; grid-template-columns: minmax(18rem, 1fr) auto; align-items: end; gap: 3rem; padding-bottom: 2.4rem; border-bottom: 1px solid rgba(232,225,212,.18); }
+.status-kicker, .status-card__eyebrow, .status-panel header, .status-observation, .status-method strong { font: 600 .66rem/1.4 "IBM Plex Mono", Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.status-kicker { color: #78d2d3; }
+.status-hero h1 { max-width: 12ch; margin: .7rem 0 1rem; font: 400 clamp(3.2rem, 8vw, 8rem)/.86 Georgia, serif; letter-spacing: -.06em; }
+.status-lead { max-width: 48rem; color: #aaa69d; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.65; }
+.status-observation { display: flex; align-items: center; gap: .8rem; min-width: 15rem; padding: 1rem 1.2rem; border: 1px solid rgba(232,225,212,.16); background: rgba(255,255,255,.025); }
+.status-observation > span { width: .65rem; height: .65rem; border-radius: 50%; background: #d5a552; box-shadow: 0 0 1.1rem rgba(213,165,82,.5); }
+.status-observation[data-observation-state="observed"] > span { background: #70d6a8; box-shadow: 0 0 1.1rem rgba(112,214,168,.55); }
+.status-observation[data-observation-state="not_observed"] > span { background: #da765d; box-shadow: 0 0 1.1rem rgba(218,118,93,.5); }
+.status-observation div { display: grid; gap: .2rem; }
+.status-observation small { color: #85847e; font-size: .55rem; letter-spacing: .04em; text-transform: none; }
+
+.status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 2.4rem; background: rgba(232,225,212,.13); border: 1px solid rgba(232,225,212,.13); }
+.status-card { min-height: 23rem; padding: clamp(1.4rem, 3vw, 2.6rem); background: rgba(10,28,27,.96); }
+.status-card__eyebrow { color: #d7ad63; }
+.status-card__value { display: grid; align-content: end; min-height: 12rem; }
+.status-card__value strong { font: 400 clamp(4rem, 8vw, 7rem)/.9 Georgia, serif; letter-spacing: -.07em; }
+.status-card__value span { margin-top: .5rem; color: #8d928d; font: .67rem/1.4 "IBM Plex Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.status-card dl { display: grid; gap: .6rem; margin: 2rem 0 0; }
+.status-card dl div { display: flex; justify-content: space-between; gap: 1rem; padding-top: .6rem; border-top: 1px solid rgba(232,225,212,.12); }
+.status-card dt, .status-card dd { margin: 0; font: .63rem/1.4 "IBM Plex Mono", Menlo, monospace; }
+.status-card dt { color: #777d79; text-transform: uppercase; }
+.status-card dd { color: #c9c5bc; text-align: right; }
+
+.status-detail-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1px; margin-top: 1px; background: rgba(232,225,212,.13); border: 1px solid rgba(232,225,212,.13); }
+.status-panel { min-height: 22rem; padding: clamp(1.4rem, 3vw, 2.6rem); background: rgba(12,31,30,.97); }
+.status-panel header { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; color: #78d2d3; border-bottom: 1px solid rgba(232,225,212,.12); }
+.status-panel header small { color: #717a76; letter-spacing: .04em; text-transform: none; }
+.status-paths { margin: 1.4rem 0 0; padding: 0; list-style: none; counter-reset: paths; }
+.status-paths li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .7rem; padding: .8rem 0; border-bottom: 1px dashed rgba(232,225,212,.1); color: #c7c5bd; font: .72rem/1.4 "IBM Plex Mono", Menlo, monospace; }
+.status-paths li::before { counter-increment: paths; content: "0" counter(paths); color: #596660; }
+.status-paths li strong { color: #d7ad63; font-weight: 500; }
+.status-messages { display: grid; gap: .8rem; margin-top: 1.4rem; }
+.status-message { margin: 0; padding: 1rem 1.1rem; border-left: 2px solid #d7ad63; background: rgba(255,255,255,.025); }
+.status-message p { margin: 0; color: #d8d4ca; line-height: 1.55; }
+.status-message footer { margin-top: .55rem; color: #747c77; font: .58rem/1.4 "IBM Plex Mono", Menlo, monospace; }
+.status-board-link { display: inline-block; margin-top: 1.4rem; color: #78d2d3; }
+.status-empty { color: #777d79 !important; font-style: italic; }
+.status-method { max-width: 58rem; margin: 3rem 0 0 auto; padding: 1.5rem 0 0; border-top: 1px solid rgba(232,225,212,.14); color: #898d88; line-height: 1.6; }
+.status-method strong { color: #da765d; }
+.status-method code { color: #d7ad63; }
+
+@media (max-width: 900px) {
+  .status-hero { grid-template-columns: 1fr; align-items: start; }
+  .status-grid { grid-template-columns: 1fr; }
+  .status-card { min-height: 17rem; }
+  .status-card__value { min-height: 7rem; }
+  .status-detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .status-shell { width: min(100% - 1rem, 90rem); padding-top: 6.5rem; }
+  .status-observation { min-width: 0; }
+  .status-panel header { display: grid; }
+}

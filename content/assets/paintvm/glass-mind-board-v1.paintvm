@@ -1,0 +1,22 @@
+# PaintVM visual board for the Glass Mind phase instrument.
+# Geometry only: localized phase copy stays in the HTML layer.
+scene glass_mind_board_v1 {
+  vm_chalkboard_slate tooth=0.08 seed=29
+  vm_chalkboard_frame frame_frac=0.035 fill_color=(83,57,36,255)
+  vm_chalkboard_tray frame_frac=0.035 tray_frac=0.075 nubs=5 fill_color=(83,57,36,255) stroke_color=(246,240,223,255)
+  vm_arrow x1=0.135 y1=0.5 x2=0.205 y2=0.5 stroke_color=(115,217,232,255) stroke_width=3 head_size=0.014 material=chalk seed=11
+  vm_arrow x1=0.255 y1=0.5 x2=0.325 y2=0.5 stroke_color=(246,200,95,255) stroke_width=3 head_size=0.014 material=chalk seed=13
+  vm_arrow x1=0.375 y1=0.5 x2=0.445 y2=0.5 stroke_color=(200,173,255,255) stroke_width=3 head_size=0.014 material=chalk seed=17
+  vm_arrow x1=0.495 y1=0.5 x2=0.565 y2=0.5 stroke_color=(243,138,119,255) stroke_width=3 head_size=0.014 material=chalk seed=19
+  vm_arrow x1=0.615 y1=0.5 x2=0.685 y2=0.5 stroke_color=(141,196,140,255) stroke_width=3 head_size=0.014 material=chalk seed=23
+  vm_arrow x1=0.735 y1=0.5 x2=0.805 y2=0.5 stroke_color=(246,200,95,255) stroke_width=3 head_size=0.014 material=chalk seed=29
+  vm_arrow x1=0.855 y1=0.5 x2=0.925 y2=0.5 stroke_color=(115,217,232,255) stroke_width=3 head_size=0.014 material=chalk seed=31
+  vm_symbol x=0.095 y=0.5 size=0.04 symbol_id=eye chalk_piece=white chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.215 y=0.5 size=0.04 symbol_id=diamond chalk_piece=teal chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.335 y=0.5 size=0.04 symbol_id=orbit chalk_piece=yellow chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.455 y=0.5 size=0.04 symbol_id=spiral chalk_piece=violet chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.575 y=0.5 size=0.04 symbol_id=globe chalk_piece=rose chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.695 y=0.5 size=0.04 symbol_id=gate chalk_piece=green chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.815 y=0.5 size=0.04 symbol_id=wave chalk_piece=yellow chalk_brush=side chalk_style=sketch
+  vm_symbol x=0.935 y=0.5 size=0.04 symbol_id=circle chalk_piece=white chalk_brush=side chalk_style=sketch
+}

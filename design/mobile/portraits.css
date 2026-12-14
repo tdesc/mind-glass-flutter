@@ -1,0 +1,35 @@
+#hero[hidden],#mirror[hidden],.experiment>#mirror{display:none!important}
+.page #hero{background:none;clip-path:none;isolation:isolate}
+.page #hero::before{display:none}
+.portrait{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.portrait img{position:absolute;display:block;width:300%;height:200%;max-width:none;left:0;top:0}
+.portrait[data-index="4"]{clip-path:inset(0 5%)}
+.portrait[data-index="4"] img{left:-100%;top:-100%}
+.portrait:is([data-index="1"],[data-index="3"],[data-index="5"]){inset:2% 6%}
+.portrait:is([data-index="1"],[data-index="3"],[data-index="5"]) img{width:200%;height:184.4%;top:-84.4%}
+.portrait[data-index="5"] img{left:-100%}
+.portrait[data-index="1"]{inset:10% 6%}
+.portrait[data-index="1"] img{height:219%;top:0}
+#mirror{width:min(100%,61svh,690px);justify-self:center;align-self:center;position:relative;min-width:0}
+#mirror:not(.mounted){aspect-ratio:1;border-radius:50%;background:#faf6eb url(/thought-loop.webp) center / contain no-repeat}
+.page footer .pick[data-tile="0"]{clip-path:none;transform:none;filter:none;border-radius:50%}
+.page footer .pick[data-tile="0"]:before{inset:5%;border-radius:50%;box-shadow:none;background:#fff9ed url(/assets/illustrations/glass-mind-objects/reflect.svg) center/119% auto no-repeat}
+.page footer .pick[data-tile="0"][aria-pressed=true]:after{bottom:-5px;left:29%;width:42%;height:3px;transform:none}
+.page footer .pick:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:50%;clip-path:none}
+@media(max-width:780px){
+ #mirror{grid-row:3;width:min(78vw,32svh);margin:7px auto 4px}
+ .page main:has(#mirror:not([hidden])) h1{width:min(45vw,20svh)}
+ .page main:has(#mirror:not([hidden])) #intro{font-size:15px}
+}
+.pick-name{display:none}
+@media(max-width:780px){
+ .page footer{padding:5px 1% calc(22px + env(safe-area-inset-bottom,0px))}
+ .page footer .pick.bot{transform:none;filter:none;clip-path:none;overflow:visible;color:inherit}
+ .page footer .pick-name{position:absolute;display:block;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:600 clamp(10px,2.85vw,12px)/14px system-ui}
+ .page footer .pick[aria-pressed=true]:after,.page footer .pick[data-tile="0"][aria-pressed=true]:after{bottom:-19px;left:28%;width:44%;height:3px}
+ .page footer .pick[aria-pressed=true] .pick-name{font-weight:850}
+ .page:has(#lab) footer .pick{color:#faf4de}
+}
+@media(max-width:780px){
+ .page footer .pick.bot:nth-child(5){clip-path:inset(0 5% -22px)}
+}

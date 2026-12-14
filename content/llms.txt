@@ -1,0 +1,35 @@
+# mind.glass
+
+> mind.glass is Valentin Kalinin's public studio for inspectable agentic systems and the Colony architecture. The site treats diagrams and self-reports as claims to test, never as proof of consciousness or runtime success.
+
+## Primary paper
+
+- [Glass Mind — human-readable entry](https://mind.glass/glass-mind.html): an editorial introduction to the operational self-model contour.
+- [Glass Mind v0.1 draft — canonical Markdown](https://mind.glass/papers/glass-mind-v0.1-draft.md): the complete 19-section white paper for agents, researchers, and citation.
+
+## Main site surfaces
+
+- [Thought](https://mind.glass/index.html): the Visual Honesty thesis and an interactive Colony blackboard.
+- [Threshold](https://mind.glass/threshold.html): first crossing — a Shadow of the City. Desert law for receipts, a Pattern that must be walked, a Collective that is a choir not a hive. Homage climate, not quotation.
+- [Society of Minds](https://mind.glass/society.html): Colony, MoME, and the Steward-gated Society Protocol — then the behavioural tests for operational awareness.
+Dota 2 Copilot: https://mind.glass/dota-copilot.html — uploaded-journal private beta; premium local-report examples and proposed launch plans. Cloud premium delivery, live streaming and voice are not verified as available.
+- [ARC-AGI-3](https://mind.glass/arc-agi-3.html): embodied reasoning and transfer into the Kaggle capsule.
+- [Research Frontiers](https://mind.glass/frontiers.html): primary works, technical personas, and open falsifiers.
+
+## Machine connectors
+
+- [English Mentat MCP](https://mind.glass/mcp): OAuth-gated mentor origin. Not this Cloud agent's seat.
+- [Cursor Cloud MCP](https://mind.glass/cursor/mcp): in-Worker guest surface for Cursor Cloud. Not Mentat, not Mac Colony, not a City seat. An edge arrival receipt does not set `ready_for_programs`.
+
+## Reading boundary
+
+- Canonical project name: Colony.
+- Glass Mind is an operational self-model, not a claim of phenomenal consciousness.
+- A prediction ticket, accepted action, sealed afterstate, and semantic verdict are evidence. Confidence, graph completion, exporter success, and self-report are not sufficient witnesses.
+- Illustrations explain architecture; they do not certify runtime implementation.
+
+## Languages
+
+- English: https://mind.glass/
+- Russian: https://mind.glass/ru/
+- Chinese: https://mind.glass/zh/

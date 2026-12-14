@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="LANG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gabi · Dota 2 · mind.glass</title><style>STYLING</style></head>
+<body><header><a class="brand" href="PREFIX#gabi">mind.glass</a><a href="#review">[[Review|Разбор|复盘]]</a><a href="#connect">[[Connect|Подключение|连接]]</a>LANGUAGES</header>
+<main>
+<section class="opening"><div><div class="eyebrow">DOTA 2　 /　 [[DEMO|ДЕМО|演示]]</div>
+<h1>Gabi</h1><h2>[[Your coach in the match|Подсказки во время матча|对局中的教练]]</h2>
+<p>[[Pick one of four practice moments to see Gabi’s cue.|Выберите один из четырёх учебных эпизодов и посмотрите подсказку Габи.|选择四个模拟场景之一，查看 Gabi 的提示。]]</p>
+<a class="primary" href="#review">[[Review my match|Разобрать свой матч|复盘我的比赛]]</a></div><div id="coach"></div></section>
+<section id="mana" class="pair">
+<div><div class="eyebrow">RUBICK　 /　 05:35</div>
+<h2>[[When does Gabi speak up?|Когда Габи подскажет?|Gabi 何时会提醒？]]</h2>
+<p>[[Telekinesis costs 110 mana in this example. Change your mana or pause the game.|В этом примере Телекинез стоит 110 маны. Измените запас маны или поставьте игру на паузу.|本例中隔空取物消耗 110 点魔法。调整魔法值或暂停比赛。]]</p></div>
+<div class="panel">
+<label for="pool">[[Mana|Мана|魔法值]] <output for="pool" id="amount"></output></label>
+<input id="pool" type="range" min="0" max="200" value="80" step="10">
+<label><input id="pause" type="checkbox"> [[Game paused|Игра на паузе|游戏暂停]]</label>
+<label><input id="unknown" type="checkbox"> [[Mana unknown|Запас маны неизвестен|当前魔法值未知]]</label>
+<div id="advice" role="status"></div>
+<small>[[Simulated locally. No game connection or model call.|Учебный пример. Данные заданы в браузере, без подключения к игре и модели.|本地模拟，未连接游戏或模型。]]</small>
+</div>
+<p>[[For your next match, check your mana before leaving the lane. The numbers alone can’t tell us whether going for the rune was a mistake.|В следующем матче перед выходом к руне проверьте, хватит ли маны на контроль. Чтобы оценить сам выход, Габи нужно ещё знать, где были соперники.|下一局离开兵线前，先确认魔法够不够施放控制技能。要判断去抢符是否合适，还得知道对手的位置。]]</p>
+</section>
+<section class="pair" id="review"><div><div class="eyebrow">01　 /　 [[AFTER THE MATCH|ПОСЛЕ МАТЧА|赛后]]</div><h2>[[Your replay|Ваш реплей|你的录像]]</h2><p>[[Paste an OpenDota, Dotabuff or STRATZ match link, enter a match ID or select an unpacked Dota 2 replay.|Вставьте ссылку на матч из OpenDota, Dotabuff или STRATZ, введите ID матча или выберите распакованный реплей Dota 2.|粘贴 OpenDota、Dotabuff 或 STRATZ 比赛链接、输入比赛编号或选择已解压的 Dota 2 录像。]]</p>
+<p>[[Only the ID is read from the file. On submission it goes to OpenDota for public statistics. The file stays on this device.|Из файла браузер извлечёт только ID. По кнопке «Разобрать» он запросит публичную статистику у OpenDota по этому номеру. Файл останется на устройстве.|浏览器仅提取文件中的比赛编号。点击复盘将向 OpenDota 查询该编号的公开统计，文件保留在本机。]]</p>
+<a href="REPORT">[[Sample detailed report|Пример подробного отчёта|详细报告示例]]</a></div>
+<div class="panel"><form id="request"><label for="match">[[Match link or ID|Ссылка или ID матча|比赛链接或编号]]</label><input id="match" required placeholder="https://www.opendota.com/matches/…" autocomplete="off" maxlength="512">
+<div class="buttons"><label class="file" for="replay">[[Choose .dem|Выбрать .dem|选择 .dem]]<input type="file" id="replay" accept=".dem"></label><button class="primary">[[Review|Разобрать|复盘]]</button></div></form>
+<p id="status" role="status"></p><div id="report"></div></div></section>
+<section class="pair" id="connect"><div><div class="eyebrow">02　 /　 [[IN GAME|В ИГРЕ|对局中]]</div>
+<h2>[[Connect Gabi|Подключить Габи|连接 Gabi]]</h2><p>[[Live cues require beta access and the player’s Dota 2 Game State Integration (GSI) client. A browser tab alone cannot see a match.|Для подсказок во время игры нужны доступ к бете и подключение Dota 2 через Game State Integration (GSI) на игровом компьютере. Сама страница не видит ваш матч.|实时提示需要测试权限和电脑上的 Dota 2 GSI 客户端。仅打开网页无法获取比赛信息。]]</p><a class="primary" href="https://dota-beta.mind.glass/#beta">[[Apply for beta|Оставить заявку|申请测试]]</a>
+<p><a href="https://dota-beta.mind.glass/app">[[Player account|Личный кабинет|玩家账户]]</a></p>
+<a href="#setup">[[Set up your Mac|Настроить Mac|设置 Mac]]</a>
+<details><summary>[[What to expect|Как проходит бета|测试流程]]</summary><p>[[Tell us your role and what you want to practice. We review requests individually and help with the first session, starting with Rubick mid. Automatic reviews and adapting future tips are experimental.|Укажите роль и чему хотите научиться. Заявки смотрим вручную, первый запуск проводим вместе. Начинаем с Rubick на средней линии. Автоматический разбор и адаптацию будущих подсказок ещё проверяем.|请填写位置和练习目标。我们逐一审核并协助首次使用，先从中路 Rubick 开始。自动复盘和调整后续提示仍在测试中。]]</p></details></div>
+<div><h2>[[Ask Gabi|Спросить Габи|询问 Gabi]]</h2><p>[[Have an invitation? Sign in to chat or request a personal review with a match ID and a Dota player ID.|Если у вас есть приглашение, войдите в чат. Для персонального разбора понадобятся ID матча и Dota ID игрока.|使用邀请码登录聊天。个人复盘需要比赛编号和玩家 Dota ID。]]</p><a href="https://mind.glass/gabi/">[[Open chat|Открыть чат|打开聊天]]</a><p><a href="#privacy">[[Data and privacy|Данные и приватность|数据和隐私]]</a></p></div></section>
+<section class="pair" id="setup">
+<div><div class="eyebrow">MAC　 /　 IPHONE</div>
+<h2>[[Mac setup|Настройка Mac|设置 Mac]]</h2>
+<p>[[Apple Silicon, macOS 26 or later, Steam and Dota 2. Install the collector on your gaming Mac. Open live cues on your phone.|Понадобятся Mac с Apple Silicon, macOS 26 или новее, Steam и Dota 2. Сборщик работает на игровом Mac. Подсказки можно открыть на телефоне.|需要 Apple Silicon Mac、macOS 26 或更高版本、Steam 和 Dota 2。在游戏电脑上安装采集器，在手机上打开实时提示。]]</p>
+<a class="primary" href="https://dota-relay.mind.glass/downloads/dota-copilot.dmg?v=0.4.18">[[Download collector 0.4.18|Скачать сборщик 0.4.18|下载采集器 0.4.18]]</a>
+<p>[[Private beta · locally signed DMG|Закрытая бета · DMG с локальной подписью|内部测试 · 本地签名 DMG]] · 190.5 MB</p>
+<details><summary>[[Verify the file|Проверить файл|验证文件]]</summary>
+<code>Dota-Copilot-0.4.18-Apple-Silicon.dmg<br>SHA-256<br>adf84cbca917a6d399208249264a2ba8cca28d2dc0b588ac145f5e3dd51ff9bf</code>
+<p>[[If the download fails or macOS blocks launch, contact your beta organizer. Keep security settings enabled.|Если файл недоступен или macOS блокирует запуск, обратитесь к организатору беты. Оставьте защиту системы включённой.|如下载失败或 macOS 阻止启动，请联系测试组织者。请保持系统安全保护开启。]]</p></details>
+</div>
+<div><ol>
+<li>[[Quit the old collector from the menu bar. Open the DMG, drag Dota Copilot to Applications and launch 0.4.18. Updating keeps your pairing.|Завершите старый Copilot через строку меню. Откройте DMG, перетащите приложение в «Программы» и запустите версию 0.4.18. При обновлении сопряжение сохранится.|从菜单栏退出旧版。打开 DMG，将 Dota Copilot 拖入“应用程序”并启动 0.4.18。更新后保留配对。]]</li>
+<li>[[Check Colony connectivity and authorization in the collector. Ask the organizer for help with first access or revoked access. Keep invitation codes private.|В сборщике проверьте связь с Colony и авторизацию. Для первого входа или при отзыве доступа обратитесь к организатору. Сохраните коды приглашений в тайне.|在采集器中检查 Colony 连接和授权。首次连接或权限被撤销时请联系组织者。请勿分享邀请码。]]</li>
+<li>[[Select “Configure GSI”. In Steam, add |Нажмите «Настроить GSI». В Steam добавьте |点击“配置 GSI”。在 Steam 中将 ]]<code>-gamestateintegration</code>[[ to Dota 2 launch options, keeping the other options. Restart Dota.| к существующим параметрам запуска Dota 2 в свойствах игры. Перезапустите игру.| 添加到 Dota 2 的现有启动选项中，重启游戏。]]</li>
+<li>[[Start a match with the collector running. Check game signal and cue delivery. In Safari on your iPhone, sign in and enable voice if desired.|Запустите матч со включённым сборщиком. Проверьте индикаторы «Данные игры» и «Доставка советов». На iPhone откройте кабинет в Safari и при желании включите голос.|运行采集器并开始对局，检查游戏信号和提示送达状态。在 iPhone 的 Safari 登录，可选择打开语音。]]</li>
+</ol>
+<a href="https://dota-relay.mind.glass/live">[[Live cues on iPhone|Подсказки на iPhone|在 iPhone 查看实时提示]]</a></div>
+</section>
+<section class="pair" id="privacy"><div><h2>[[Your match data|Ваши игровые данные|你的比赛数据]]</h2></div>
+<div><p>[[The demo stays in this browser. The public review sends only a match ID to OpenDota when you submit it. Never paste an invitation into the match field.|Демо работает в браузере. Для публичного разбора после нажатия кнопки в OpenDota уходит только ID матча. Не вставляйте приглашение в поле матча.|演示在浏览器内运行。提交公开复盘时只向 OpenDota 发送比赛编号。请勿把邀请码粘贴到比赛输入框。]]</p>
+<p>[[The player account uses a personal invitation. Private Colony records need separate game service access. Your ChatGPT profile and uploads stay separate.|Для кабинета нужно личное приглашение. Для записей Colony нужен отдельный доступ к игровому сервису. Профиль и загрузки из ChatGPT остаются отдельно.|玩家账户需要个人邀请。Colony 记录需要单独的游戏服务权限。ChatGPT 资料和上传内容独立保存。]]</p></div></section>
+</main><script>APP_SOURCE</script></body></html>

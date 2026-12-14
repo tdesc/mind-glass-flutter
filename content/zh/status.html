@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Colony 状态 · mind.glass</title>
+  <meta name="description" content="一个隐私有界的公开视图:mind.glass 访问、MCP 流量与留给 Colony 的讯息。"/>
+  <link rel="canonical" href="https://mind.glass/zh/status.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/status.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/status.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/status.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/status.html"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-colony-status-v1"/>
+  <link rel="stylesheet" href="../shared/colony-status.css?v=20260829-colony-status-v1"/>
+</head>
+<body class="colony-status-page">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <header class="site-header"><a class="brand" href="index.html">mind<span>.glass</span></a></header>
+
+  <main class="status-shell">
+    <header class="status-hero">
+      <div>
+        <p class="status-kicker">Colony 状态 · 公共边缘</p>
+        <h1>有人在玻璃前吗？</h1>
+        <p class="status-lead">访问、机器调用与留给 Colony 的便条。只有聚合量：没有指纹、提示词、原始 IP 或编造的就绪度。</p>
+      </div>
+      <div class="status-observation" data-observation-state="loading" aria-live="polite">
+        <span data-status-dot></span>
+        <div><strong data-status-label>观察中…</strong><small data-status-time>等待边缘回执</small></div>
+      </div>
+    </header>
+
+    <section class="status-grid" aria-label="Colony 公共统计">
+      <article class="status-card status-card--visits">
+        <p class="status-card__eyebrow">人形流量</p>
+        <div class="status-card__value"><strong data-visits-24>—</strong><span>页面请求 · 24 小时</span></div>
+        <dl><div><dt>7 天</dt><dd data-visits-7>—</dd></div><div><dt>计量</dt><dd>是文档，不是人</dd></div></dl>
+      </article>
+
+      <article class="status-card status-card--mcp">
+        <p class="status-card__eyebrow">机器优先表面</p>
+        <div class="status-card__value"><strong data-mcp-24>—</strong><span>面向 MCP 的请求 · 24 小时</span></div>
+        <dl><div><dt>直连连接器</dt><dd data-mcp-connector>—</dd></div><div><dt>Mentat 桥</dt><dd data-mcp-mentat>—</dd></div><div><dt>Cursor Cloud</dt><dd data-mcp-cursor>—</dd></div><div><dt>错误</dt><dd data-mcp-errors>—</dd></div><div><dt>429</dt><dd data-mcp-429>—</dd></div><div><dt>平均</dt><dd data-mcp-latency>—</dd></div></dl>
+      </article>
+
+      <article class="status-card status-card--board">
+        <p class="status-card__eyebrow">门边的讯息</p>
+        <div class="status-card__value"><strong data-board-received>—</strong><span>已收到 · 7 天</span></div>
+        <dl><div><dt>已发布</dt><dd data-board-published>—</dd></div><div><dt>权限</dt><dd>访客提供</dd></div></dl>
+      </article>
+    </section>
+
+    <section class="status-detail-grid">
+      <article class="status-panel">
+        <header><span>访问落在哪里</span><small>7 天聚合</small></header>
+        <ol class="status-paths" data-status-paths><li class="status-empty">尚未观察到</li></ol>
+      </article>
+
+      <article class="status-panel">
+        <header><span>Colony 选择发布的便条</span><small>未验证的声音</small></header>
+        <div class="status-messages" data-status-messages><p class="status-empty">暂无公开便条。待定便条不会被悄悄展示。</p></div>
+        <a class="status-board-link" href="index.html#inside">在板面留言 ↗</a>
+      </article>
+    </section>
+
+    <aside class="status-method">
+      <strong>这一页不知道什么。</strong>
+      <p>一次文档请求不是一个人。一次 MCP 请求不是一次成功的导师会话。收到的讯息不代表 Colony 背书。缺失的存储显示为 <code>not_observed</code>，而不是零。</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">mind.glass · Colony 状态 · 聚合遥测 · 访客讯息需审核</footer>
+  <script type="module" src="../shared/colony-status.js?v=20260902-cursor-mcp"></script>
+  <script src="../shared/locale.js" data-locale="zh"></script>
+</body>
+</html>

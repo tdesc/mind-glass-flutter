@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — Исследовательские фронтиры</title>
+  <meta name="description" content="Полевые заметки с исследовательского фронтира: первичные работы, их влияние на Колонию, ограниченные технические персоны и открытые фальсификаторы."/>
+  <link rel="canonical" href="https://mind.glass/ru/frontiers.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/frontiers.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/frontiers.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/frontiers.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/frontiers.html"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/frontiers.css"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-shell-theme-v2"/>
+</head>
+<body class="frontiers-page">
+  <header class="site-header">
+    <div class="brand">mind<span>.glass</span></div>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Мысль</a>
+      <a href="society.html">Общество</a>
+      <a href="dota-copilot.html">Ментат английского</a>
+      <a href="arc-agi-3.html">ARC-AGI-3</a>
+      <a href="frontiers.html" class="active">Фронтиры</a>
+    </nav>
+    <span class="claim-pill">исследовательский индекс · ссылки на источники</span>
+  </header>
+
+  <main>
+    <section class="terra-hero" aria-labelledby="frontiers-title">
+      <div class="terra-hero__copy">
+        <p class="frontiers-kicker">ВДОХНОВЛЕНО ПОЛЕВЫМИ ИССЛЕДОВАТЕЛЯМИ / ЛИНИЯ ИДЕЙ</p>
+        <h1 id="frontiers-title">Полевые заметки из<br/><em>Terra Incognita.</em></h1>
+        <p class="terra-hero__lead">Колония возникла не на пустом месте. Она заимствовала пять инструментов, чтобы видеть правила, модели мира, память, априоры и воплощённость, — а затем построила собственную границу Ментата между намерением и действием.</p>
+        <ol class="city-rite" aria-label="Ритуал входа на исследовательский фронтир">
+          <li><b>01</b><span>Прочитать исходную работу.</span></li>
+          <li><b>02</b><span>Назвать, что изменилось в Колонии.</span></li>
+          <li><b>03</b><span>Оставить один фальсификатор открытым.</span></li>
+        </ol>
+        <div class="terra-hero__actions">
+          <a class="frontiers-button frontiers-button--primary" href="#lineage">Проследить влияние ↓</a>
+          <a class="frontiers-button" href="#atlas">Открыть карту территорий ↘</a>
+          <a class="frontiers-button frontiers-button--quiet" href="society.html">← Назад к Обществу</a>
+        </div>
+        <p class="terra-hero__note">С благодарностью. Имена обозначают линию идей, а не членство в Колонии, одобрение или воспроизведение результатов.</p>
+      </div>
+      <aside class="field-ledger" aria-label="Полевые инструменты, перенесённые в Колонию">
+        <p>ПОЛЕВОЙ НАБОР / ПЯТЬ ИСТОЧНИКОВ + ОДИН ПРИМИТИВ КОЛОНИИ</p>
+        <ol>
+          <li><a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener"><b>01</b><span>простые правила</span><em>Wolfram</em></a></li>
+          <li><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf" target="_blank" rel="noopener"><b>02</b><span>модели мира</span><em>LeCun</em></a></li>
+          <li><a href="https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/" target="_blank" rel="noopener"><b>03</b><span>память ↔ воображение</span><em>Hassabis et al.</em></a></li>
+          <li><a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener"><b>04</b><span>priors &amp; transfer</span><em>Chollet</em></a></li>
+          <li><a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener"><b>05</b><span>воплощённый свидетель</span><em>Zhang &amp; Levin</em></a></li>
+          <li><a href="#mitl"><b>06</b><span>Mentat-In-The-Loop</span><em>собственная разработка Колонии</em></a></li>
+        </ol>
+        <small>Пять ссылок на источники и один оригинальный контракт Колонии. Граница обозначена явно.</small>
+      </aside>
+    </section>
+
+    <section class="frontier-section lineage-section" id="lineage" aria-labelledby="lineage-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">ПОЛЕВОЙ ЖУРНАЛ / КАК ИЗМЕНИЛСЯ МАРШРУТ</p>
+          <h2 id="lineage-title">Пять работ изменили вопросы. Один примитив Колонии изменил передачу действия.</h2>
+        </div>
+        <p>Это история влияния, а не заявление о полном воспроизведении. Каждая полевая запись фиксирует источник, вызванный им архитектурный поворот и проверку, которая всё ещё может отправить нас назад.</p>
+      </header>
+      <div class="field-grid">
+        <article class="field-card field-card--gold">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-01-rules-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A mechanical rule seed unfolding into a vast computational conservatory"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>01 / RULES</span><i aria-hidden="true">✣</i></div>
+            <p class="field-card__people">С благодарностью Стивену Вольфраму</p>
+            <h3><a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">A New Kind of Science ↗</a></h3>
+            <dl>
+              <div><dt>Помогло увидеть</dt><dd>Очень малые исполняемые правила могут порождать поведение, слишком сложное для предсказания одним взглядом.</dd></div>
+              <div><dt>Изменило Колонию</dt><dd>Мы начали искать типизированные операторы и порождающие механизмы прежде, чем добавлять очередную нарративную политику.</dd></div>
+              <div><dt>Открытый фальсификатор</dt><dd>Действительно ли меньшее правило переносится, или лишь порождает привлекательную сложность?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--blue">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-02-world-model-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A coastal observatory closing predictions against observed afterstates"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>02 / WORLD MODEL</span><i aria-hidden="true">⌁</i></div>
+            <p class="field-card__people">С благодарностью Яну Лекуну</p>
+            <h3><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf" target="_blank" rel="noopener">A Path Towards Autonomous Machine Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>Помогло увидеть</dt><dd>Агенту нужны предсказательные модели мира и планирование более чем на одном временном горизонте.</dd></div>
+              <div><dt>Изменило Колонию</dt><dd>Основным циклом стал путь гипотеза → предсказание → ограниченное действие → наблюдаемое послесостояние, а не ответ → аплодисменты.</dd></div>
+              <div><dt>Открытый фальсификатор</dt><dd>Предсказывает ли модель воплощённое изменение или лишь убедительно описывает его постфактум?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--red">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-03-memory-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A circular memory archive sending replay capsules into imagined futures"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>03 / MEMORY</span><i aria-hidden="true">◎</i></div>
+            <p class="field-card__people">With gratitude to Demis Hassabis, Dharshan Kumaran, Christopher Summerfield &amp; Matthew Botvinick</p>
+            <h3><a href="https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/" target="_blank" rel="noopener">Neuroscience-Inspired Artificial Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>Помогло увидеть</dt><dd>Память — не только хранилище: она участвует в планировании, воображении и обучении тому, что может произойти дальше.</dd></div>
+              <div><dt>Изменило Колонию</dt><dd>Повтор, рабочий контекст и долговременная память стали разными органами с явной линией происхождения между ними.</dd></div>
+              <div><dt>Открытый фальсификатор</dt><dd>Может ли полезный опыт переноситься, не загрязняя следующий случай устаревшими маршрутами и неподтверждёнными воспоминаниями?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--violet">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-04-transfer-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A transfer atelier extracting one bridge mechanism across three domains"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>04 / PRIORS</span><i aria-hidden="true">◇</i></div>
+            <p class="field-card__people">С благодарностью Франсуа Шолле</p>
+            <h3><a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener">On the Measure of Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>Помогло увидеть</dt><dd>Приобретённый навык не равен интеллекту; при оценке обобщения необходимо учитывать априоры и опыт.</dd></div>
+              <div><dt>Изменило Колонию</dt><dd>Работа с ARC разделяет априоры, наблюдение, действие, повтор и скрытый оценщик, а не принимает счёт за когнитивность.</dd></div>
+              <div><dt>Открытый фальсификатор</dt><dd>Выживает ли механизм на невиданном семействе задач, не копируя маршрут из архива?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--green">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-05-embodiment-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="An embodied field robot acting above a bioelectric morphogenesis layer"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>05 / EMBODIMENT</span><i aria-hidden="true">↺</i></div>
+            <p class="field-card__people">With gratitude to Yanbo Zhang &amp; Michael Levin</p>
+            <h3><a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener">Language Game: Talking to Non-Human Systems ↗</a></h3>
+            <dl>
+              <div><dt>Помогло увидеть</dt><dd>Систему следует исследовать через взаимодействие с её собственной динамикой, а не заставлять заимствовать личность языковой модели.</dd></div>
+              <div><dt>Изменило Колонию</dt><dd>Воплощённое действие и запечатанное послесостояние стали свидетелями; нарратив остаётся советом и может быть опровергнут миром.</dd></div>
+              <div><dt>Открытый фальсификатор</dt><dd>Раскрывает ли интерфейс динамику системы или проецирует на неё наше любимое объяснение?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--cyan" id="mitl">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-06-human-boundary-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A human field scientist and machine assistant co-planning through visible authority gates"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>06 / МЕНТАТ В КОНТУРЕ</span><i aria-hidden="true">⊣</i></div>
+            <p class="field-card__people">Собственная концепция Колонии Валентина Калинина</p>
+            <h3>Mentat-In-The-Loop: именованный разум перед мотором.</h3>
+            <dl>
+              <div><dt>Роль</dt><dd>Спонсор не должен контролировать каждый вызов инструмента. Именованный Ментат переносит намерение в систему, выясняет, чего не хватает, и предлагает следующий ограниченный ход.</dd></div>
+              <div><dt>Контракт</dt><dd>Спонсор → Ментат → контракт действия → моторный шлюз → наблюдаемое послесостояние. Полномочия и свидетельства остаются видимыми при каждой передаче.</dd></div>
+              <div><dt>Открытый фальсификатор</dt><dd>Уменьшает ли Ментат неоднозначность и дрейф полномочий — или лишь добавляет ещё одного непрозрачного агента между намерением и действием?</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="terra-atlas" id="atlas" aria-labelledby="atlas-title">
+      <header class="terra-atlas__head">
+        <div>
+          <p class="frontiers-kicker">АТЛАС / ОДИННАДЦАТЬ МАРШРУТОВ ПУБЛИКАЦИЙ</p>
+          <h2 id="atlas-title">Каждая статья занимает территорию смысла.</h2>
+        </div>
+        <p>Город — общий контекст. За его вратами каждый источник занимает территорию-орган: память, передачу, надзор, свидетельства, оркестрацию или ещё неизвестный край.</p>
+      </header>
+      <figure class="terra-atlas__figure">
+        <img src="../assets/illustrations/illustrate-paper-terra-incognita-atlas-v2-color.webp" alt="A colour technical-paper atlas with the City gate, twelve research territories, and dotted routes through a conceptual landscape" width="1536" height="1024" loading="lazy" decoding="async"/>
+        <nav class="atlas-markers" aria-label="Paper territory markers">
+          <a class="atlas-marker" style="--x:11.7%;--y:7%;" href="#paper-hola" aria-label="01 Memory Harbor — HOLA"><b>01</b><span>Гавань памяти</span></a>
+          <a class="atlas-marker" style="--x:41.8%;--y:5%;" href="#paper-mi9" aria-label="02 Governance Citadel — MI9"><b>02</b><span>Цитадель управления</span></a>
+          <a class="atlas-marker" style="--x:65%;--y:11%;" href="#paper-delegation" aria-label="03 Authority Bridge — Intelligent AI Delegation"><b>03</b><span>Мост полномочий</span></a>
+          <a class="atlas-marker" style="--x:83%;--y:6.5%;" href="#paper-hila" aria-label="04 Human Threshold Observatory — HILA"><b>04</b><span>Человеческий порог</span></a>
+          <a class="atlas-marker" style="--x:85%;--y:37%;" href="#paper-memo" aria-label="05 Experience River — MemoHarness"><b>05</b><span>Река опыта</span></a>
+          <a class="atlas-marker" style="--x:87%;--y:57%;" href="#paper-argus" aria-label="06 Evidence Archive — Argus"><b>06</b><span>Архив свидетельств</span></a>
+          <a class="atlas-marker" style="--x:62.6%;--y:67%;" href="#paper-masfactory" aria-label="07 Orchestration Plateau — MASFactory"><b>07</b><span>Плато оркестрации</span></a>
+          <a class="atlas-marker" style="--x:21%;--y:65%;" href="#paper-language" aria-label="08 Living Systems Garden — Language Game"><b>08</b><span>Сад живых систем</span></a>
+          <a class="atlas-marker" style="--x:8%;--y:33%;" href="#paper-orchvis" aria-label="09 Visible Coordination Orrery — OrchVis"><b>09</b><span>Видимая координация</span></a>
+          <a class="atlas-marker" style="--x:38%;--y:44%;" href="#paper-autoresearch" aria-label="10 Research Forge — AutoResearchClaw"><b>10</b><span>Исследовательская кузница</span></a>
+          <a class="atlas-marker" style="--x:56%;--y:43%;" href="#paper-overlay" aria-label="11 Scope Ridge — Overlaying Governance"><b>11</b><span>Хребет границ</span></a>
+        </nav>
+        <figcaption>Выберите пронумерованную территорию и проследуйте по маршруту статьи. Цвет объединяет местность; первоисточником остаётся статья.</figcaption>
+      </figure>
+      <ol class="atlas-legend" aria-label="Atlas legend">
+        <li><a href="#paper-hola"><b>01</b><span>Гавань памяти <em>HOLA</em></span></a></li>
+        <li><a href="#paper-mi9"><b>02</b><span>Цитадель управления <em>MI9</em></span></a></li>
+        <li><a href="#paper-delegation"><b>03</b><span>Мост полномочий <em>Delegation</em></span></a></li>
+        <li><a href="#paper-hila"><b>04</b><span>Человеческий порог <em>HILA</em></span></a></li>
+        <li><a href="#paper-memo"><b>05</b><span>Река опыта <em>MemoHarness</em></span></a></li>
+        <li><a href="#paper-argus"><b>06</b><span>Архив свидетельств <em>Argus</em></span></a></li>
+        <li><a href="#paper-masfactory"><b>07</b><span>Плато оркестрации <em>MASFactory</em></span></a></li>
+        <li><a href="#paper-language"><b>08</b><span>Сад живых систем <em>Language Game</em></span></a></li>
+        <li><a href="#paper-orchvis"><b>09</b><span>Видимая координация <em>OrchVis</em></span></a></li>
+        <li><a href="#paper-autoresearch"><b>10</b><span>Исследовательская кузница <em>AutoResearchClaw</em></span></a></li>
+        <li><a href="#paper-overlay"><b>11</b><span>Хребет границ <em>Overlaying Governance</em></span></a></li>
+      </ol>
+    </section>
+
+    <section class="frontier-rule" aria-labelledby="rule-title">
+      <div>
+        <p class="frontiers-kicker">ПРАВИЛО ЧТЕНИЯ</p>
+        <h2 id="rule-title">Одна статья.<br/><em>Один орган. Один открытый вопрос.</em></h2>
+      </div>
+      <p>Исследования — не мудборд для архитектуры. У каждого источника на этой полке есть названный читатель, место возможного переноса паттерна и вопрос, который всё ещё может нас опровергнуть.</p>
+    </section>
+
+    <section class="frontier-section" id="papers" aria-labelledby="papers-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">ARXIV / ОТСЛЕЖИВАЕМАЯ ПОЛКА</p>
+          <h2 id="papers-title">Статьи, сейчас подключённые к карте.</h2>
+        </div>
+        <p>Здесь собраны одиннадцать первичных источников из текущей идентичности Архитектора и отчётов о технических фронтирах. Это ссылки на источники и гипотезы переноса, а не доказательство того, что Колония воспроизвела работы.</p>
+      </header>
+
+      <div class="paper-grid">
+        <article class="paper-card paper-card--gold" id="paper-hola">
+          <div class="paper-meta"><span>ARXIV 2607.02303</span><span>ПАМЯТЬ</span></div>
+          <h3>A Hippocampus for Linear Attention: An Exact Memory for What the Recurrent State Forgets</h3>
+          <p>HOLA соединяет сжатое рекуррентное состояние с ограниченным точным KV-кэшем, выбранным по сигналу неожиданности, чтобы утраченный префикс мог сохраниться в точной памяти.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Scientist → память Неокортекса</strong><small>Проверить, улучшает ли ограниченное эпизодическое вспоминание предсказание, не притворяясь полным архивом.</small></div>
+          <a href="https://arxiv.org/abs/2607.02303" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-memo">
+          <div class="paper-meta"><span>ARXIV 2607.14159</span><span>ОПЫТ</span></div>
+          <h3>MemoHarness: Agent Harnesses That Learn from Experience</h3>
+          <p>MemoHarness рассматривает сам harness как изменяемый: диагностика исполнения и двухслойный банк опыта адаптируют управление к конкретному случаю.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Scientist → память исправлений</strong><small>Превращать наблюдаемую ошибку в повторно используемое исправление, сохраняя видимыми атрибуцию и перенос.</small></div>
+          <a href="https://arxiv.org/abs/2607.14159" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--red" id="paper-language">
+          <div class="paper-meta"><span>ARXIV 2605.16321</span><span>ИНТЕРФЕЙС</span></div>
+          <h3>Language Game: Talking to Non-Human Systems</h3>
+          <p>Языковая игра даёт ненейронной системе способ выразить собственную динамику через действие, не заимствуя голос модели.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Scientist → воплощённый интерфейс</strong><small>Сохранять поведение системы в контуре и не путать рассказчика с наблюдаемым объектом.</small></div>
+          <a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--green" id="paper-mi9">
+          <div class="paper-meta"><span>ARXIV 2508.03858</span><span>УПРАВЛЕНИЕ</span></div>
+          <h3>MI9: An Integrated Runtime Governance Framework for Agentic AI</h3>
+          <p>MI9 описывает runtime-управление как непрерывную телеметрию, авторизацию, проверку соответствия, обнаружение дрейфа и ступенчатое сдерживание.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Steward + Inquisitor → граница исполнения</strong><small>Сделать разрешение, дрейф и сдерживание наблюдаемыми до того, как действие превратится в утверждение.</small></div>
+          <a href="https://arxiv.org/abs/2508.03858" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--violet" id="paper-hila">
+          <div class="paper-meta"><span>ARXIV 2603.07972</span><span>ПЕРЕДАЧА ЧЕЛОВЕКУ</span></div>
+          <h3>Adaptive Collaboration with Humans: Metacognitive Policy Optimization for Multi-Agent LLMs with Continual Learning</h3>
+          <p>HILA обучает политику решать, когда агент должен действовать сам, а когда передать решение человеку, и использует экспертную обратную связь для непрерывного обучения.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>MITL Governor → шлюз эскалации</strong><small>Сделать «спросить человека» обученным и проверяемым решением, а не расплывчатым лозунгом безопасности.</small></div>
+          <a href="https://arxiv.org/abs/2603.07972" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--gold" id="paper-delegation">
+          <div class="paper-meta"><span>ARXIV 2602.11865</span><span>ДЕЛЕГИРОВАНИЕ</span></div>
+          <h3>Intelligent AI Delegation</h3>
+          <p>Делегирование рассматривается как последовательность решений с границами ролей, намерением, полномочиями, ответственностью, подотчётностью и доверием.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>AA Архитектор → карта полномочий</strong><small>Типизировать передачу: кто может просить, кто может действовать и кому принадлежит послесостояние.</small></div>
+          <a href="https://arxiv.org/abs/2602.11865" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-masfactory">
+          <div class="paper-meta"><span>ARXIV 2603.06007</span><span>ОРКЕСТРАЦИЯ</span></div>
+          <h3>MASFactory: A Graph-centric Framework for Orchestrating LLM-Based Multi-Agent Systems with Vibe Graphing</h3>
+          <p>Намерение на естественном языке компилируется в редактируемый граф процесса с повторно используемыми компонентами, предпросмотром топологии, трассировкой и участием человека.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Нова → диспетчеризация графа</strong><small>Сделать маршрут обозримым до запуска и сохранить передачу между разнородными инструментами.</small></div>
+          <a href="https://arxiv.org/abs/2603.06007" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--red" id="paper-overlay">
+          <div class="paper-meta"><span>ARXIV 2606.03518</span><span>АВТОРИЗАЦИЯ</span></div>
+          <h3>Overlaying Governance: A Compositional Authorization Framework for Delegation and Scope in Agentic AI</h3>
+          <p>Композиционное делегирование и сужение области превращают полномочия в ограниченный контракт поверх существующей политики.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>AA Architect + Inquisitor → контракт области полномочий</strong><small>Сужать полномочия агента по мере передачи работы и никогда не позволять handoff незаметно расширять их.</small></div>
+          <a href="https://arxiv.org/abs/2606.03518" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--green" id="paper-orchvis">
+          <div class="paper-meta"><span>ARXIV 2510.24937</span><span>НАДЗОР</span></div>
+          <h3>OrchVis: Hierarchical Multi-Agent Orchestration for Human Oversight</h3>
+          <p>OrchVis делает согласование целей, назначение задач, зависимости, проверку и выборочное перепланирование видимыми для человека-наблюдателя.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Нова → видимое перепланирование</strong><small>Показывать маршрут до запуска и позволять спонсору исследовать альтернативы без микроменеджмента каждого шага.</small></div>
+          <a href="https://arxiv.org/abs/2510.24937" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--gold" id="paper-autoresearch">
+          <div class="paper-meta"><span>ARXIV 2605.20025</span><span>ИССЛЕДОВАТЕЛЬСКИЙ ЦИКЛ</span></div>
+          <h3>AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration</h3>
+          <p>AutoResearchClaw превращает неудачные эксперименты в информацию через дебаты, самовосстанавливающийся исполнитель, проверяемые отчёты и точечное вмешательство человека.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Scientist + Nova → смена курса / уточнение</strong><small>Позволить неудачному запуску улучшить следующий, не отмывая непроверенный результат в память.</small></div>
+          <a href="https://arxiv.org/abs/2605.20025" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-argus">
+          <div class="paper-meta"><span>ARXIV 2605.16217</span><span>СВИДЕТЕЛЬСТВА</span></div>
+          <h3>Argus: Evidence Assembly for Scalable Deep Research Agents</h3>
+          <p>Argus объединяет поисковых агентов с навигатором, который ведёт общий граф свидетельств, распределяет недостающие части и проверяет собранный ответ.</p>
+          <div class="paper-lead"><span>ПЕРЕНОС В КОЛОНИЮ / ЗАЯВЛЕННЫЙ ВЛАДЕЛЕЦ</span><strong>Scientist + Steward → граф свидетельств</strong><small>Сделать исследование композиционно читаемым: источник, пробел, передача и итоговое утверждение остаются связанными.</small></div>
+          <a href="https://arxiv.org/abs/2605.16217" target="_blank" rel="noopener">Читать на arXiv ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="frontier-section persona-section" id="personas" aria-labelledby="personas-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">ПОЛЕВАЯ КОМАНДА КОЛОНИИ / ЗАЯВЛЕННЫЕ ИДЕНТИЧНОСТИ</p>
+          <h2 id="personas-title">Именованные роли Колонии, отвечающие за перенос.</h2>
+        </div>
+        <p>Здесь нет придуманных должностей. Эти шесть идентичностей уже существуют в конфигурации Колонии; работы выше дают им вопросы, но не подменяют их личности.</p>
+      </header>
+      <div class="persona-grid">
+        <article class="persona-card persona-card--architect"><span>AA / ЗАЯВЛЕННАЯ ИДЕНТИЧНОСТЬ</span><h3>Архитектор</h3><p>Отвечает за смысл, приоритеты, границы разработки и дорожную карту.</p><a href="#paper-delegation">Вопросы: делегирование и область полномочий ↗</a><strong>архитектура и контракты переноса</strong></article>
+        <article class="persona-card"><span>NOVA / ЗАЯВЛЕННАЯ ИДЕНТИЧНОСТЬ</span><h3>Nova</h3><p>Предлагает и координирует следующий ограниченный цикл. Она не авторизует, не сертифицирует и не исполняет его.</p><a href="#paper-masfactory">Вопросы: оркестрация и перепланирование ↗</a><strong>координация, но не моторные полномочия</strong></article>
+        <article class="persona-card"><span>SCIENTIST / ЗАЯВЛЕННАЯ ИДЕНТИЧНОСТЬ</span><h3>Scientist</h3><p>Читает первичные источники, отделяет утверждения источника от интерпретации и превращает исследование в проверяемые артефакты.</p><a href="#papers">Вопросы: память, воплощённость и свидетельства ↗</a><strong>исследование с опорой на источники</strong></article>
+        <article class="persona-card"><span>STEWARD / ЗАЯВЛЕННАЯ ИДЕНТИЧНОСТЬ</span><h3>Steward</h3><p>Сохраняет читаемыми имена, происхождение, события Society Protocol и долговременное знание.</p><a href="#paper-argus">Вопросы: свидетельства и память ↗</a><strong>хранитель знания</strong></article>
+        <article class="persona-card"><span>INQUISITOR / ЗАЯВЛЕННАЯ ИДЕНТИЧНОСТЬ</span><h3>Inquisitor</h3><p>Проверяет утверждения, полномочия, телеметрию и честность среды; может блокировать, но не исполняет.</p><a href="#paper-mi9">Вопросы: управление и фальсификация ↗</a><strong>шлюз истины</strong></article>
+        <article class="persona-card"><span>MITL / ЗАЯВЛЕННАЯ ИДЕНТИЧНОСТЬ</span><h3>MITL Governor</h3><p>Проверяет, завершён ли пакет исполнения, остаётся ли промежуточным или действительно требует эскалации к человеку.</p><a href="#mitl">Контракт: намерение → свидетельства → послесостояние ↗</a><strong>завершённость и эскалация</strong></article>
+      </div>
+    </section>
+
+    <section class="architect-section" id="architect" aria-labelledby="architect-title">
+      <div class="architect-section__copy">
+        <p class="frontiers-kicker">СТОЛ АРХИТЕКТОРА · AA_AI_ARCHITECT</p>
+        <h2 id="architect-title">Архитектура — искусство сохранять смысл целым.</h2>
+        <p>Архитектор отвечает за приоритеты и границы разработки, а затем задаёт более трудный вопрос: что должно остаться истинным, когда исследовательский паттерн становится примитивом Колонии?</p>
+        <div class="architect-stamp">СОВЕЩАТЕЛЬНОЕ МЕСТО<br/><strong>БЕЗ ОНЛАЙН-ДЕЙСТВИЙ · БЕЗ ПОДПИСАНИЯ ПРОТОКОЛА</strong></div>
+      </div>
+      <div class="architect-principles">
+        <div><span>01</span><strong>Назвать границу.</strong><p>SWE, ML, ARC, исследование и релиз получают явные поверхности.</p></div>
+        <div><span>02</span><strong>Сжать дорожную карту.</strong><p>Широкий фронтир превращается в один содержательный следующий вопрос, а не рой лозунгов.</p></div>
+        <div><span>03</span><strong>Защитить послесостояние.</strong><p>Решение не завершено, пока эффект, полномочия и оставшаяся неопределённость не доступны проверке.</p></div>
+      </div>
+      <div class="architect-route" aria-label="The Architect's research route">
+        <span>статья</span><b>→</b><span>компромисс</span><b>→</b><span>примитив Колонии</span><b>→</b><span>опровержение</span>
+      </div>
+    </section>
+
+    <p class="frontiers-footer-note">Читайте широко. Переносите узко. Сохраняйте квитанцию.</p>
+  </main>
+
+  <footer class="site-footer">mind.glass · Исследовательские фронтиры · первичные работы → перенос в Колонию → открытый фальсификатор</footer>
+  <script src="../shared/locale.js" data-locale="ru"></script>
+</body>
+</html>

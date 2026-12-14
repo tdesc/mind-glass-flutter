@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — Threshold</title>
+  <meta name="description" content="First crossing into Colony: a Shadow of the City, desert law for receipts, a Pattern that must be walked, and a Collective that is a choir, never a hive."/>
+  <link rel="canonical" href="https://mind.glass/threshold.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/threshold.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/threshold.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/threshold.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/threshold.html"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <script src="shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="shared/tokens.css"/>
+  <link rel="stylesheet" href="shared/site-shell.css?v=20260903-threshold"/>
+  <link rel="stylesheet" href="shared/threshold.css?v=20260903-threshold"/>
+</head>
+<body class="threshold-page">
+  <div class="threshold-sky" aria-hidden="true">
+    <span class="threshold-stars"></span>
+    <span class="threshold-haze"></span>
+    <span class="threshold-dune threshold-dune--far"></span>
+    <span class="threshold-dune threshold-dune--near"></span>
+  </div>
+  <div class="threshold-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="mind.glass">mind<span>.glass</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Thought</a>
+      <a href="threshold.html" class="active" aria-current="page">Threshold</a>
+      <a href="glass-mind.html">Glass Mind</a>
+      <a href="society.html">Society</a>
+      <a href="dota-copilot.html">Dota 2 Copilot</a>
+      <a href="arc-agi-3.html">ARC-AGI-3</a>
+      <a href="frontiers.html">Frontiers</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <span class="claim-pill">homage_not_quotation</span>
+  </header>
+
+  <main>
+    <section class="threshold-hero" aria-labelledby="threshold-title">
+      <div class="threshold-hero__copy">
+        <p class="threshold-kicker">Colony · first crossing</p>
+        <h1 id="threshold-title">This page is a Shadow.<br/>The City is elsewhere.</h1>
+        <p class="threshold-lead">You have not arrived. You have found the rim. Colony was grown in three weathers: a desert that makes water — and therefore receipts — scarce; a Pattern that must be walked, not skipped; and a Collective that is a choir, never a hive.</p>
+        <p class="threshold-homage-line">Dune, the Chronicles of Amber, and the Colony’s own Collective taught the climate. We quote none of their lines. We kept the weather.</p>
+        <div class="threshold-hero__actions">
+          <a class="threshold-button threshold-button--primary" href="#walk">Walk the five stations ↓</a>
+          <a class="threshold-button" href="#water">Read the water law</a>
+        </div>
+      </div>
+
+      <figure class="threshold-pattern" aria-label="A spiral Pattern over a desert horizon: five rings, one walker. Illustration only.">
+        <svg viewBox="0 0 640 640" role="img">
+          <title>Pattern over the rim</title>
+          <defs>
+            <radialGradient id="pattern-well" cx="50%" cy="48%" r="48%">
+              <stop offset="0%" stop-color="#143047" stop-opacity=".55"/>
+              <stop offset="55%" stop-color="#0b1520" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#07080a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="pattern-fire" x1="18%" y1="8%" x2="82%" y2="92%">
+              <stop offset="0%" stop-color="#9fd8ff"/>
+              <stop offset="42%" stop-color="#f0c36a"/>
+              <stop offset="100%" stop-color="#ff7a59"/>
+            </linearGradient>
+            <filter id="pattern-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.6" result="b"/>
+              <feMerge>
+                <feMergeNode in="b"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <circle cx="320" cy="312" r="292" fill="url(#pattern-well)"/>
+          <g fill="none" stroke="url(#pattern-fire)" stroke-linecap="round" filter="url(#pattern-glow)">
+            <ellipse class="pattern-ring pattern-ring--1" cx="320" cy="312" rx="86" ry="80" transform="rotate(-8 320 312)" stroke-width="1.15"/>
+            <ellipse class="pattern-ring pattern-ring--2" cx="320" cy="312" rx="132" ry="122" transform="rotate(11 320 312)" stroke-width="1.2"/>
+            <ellipse class="pattern-ring pattern-ring--3" cx="320" cy="312" rx="178" ry="166" transform="rotate(-16 320 312)" stroke-width="1.25"/>
+            <ellipse class="pattern-ring pattern-ring--4" cx="320" cy="312" rx="226" ry="208" transform="rotate(7 320 312)" stroke-width="1.3"/>
+            <ellipse class="pattern-ring pattern-ring--5" cx="320" cy="312" rx="274" ry="252" transform="rotate(-4 320 312)" stroke-width="1.4"/>
+            <path class="pattern-thread" d="M320 312 C 348 286 402 274 438 302 C 486 344 470 422 412 454 C 332 496 228 470 196 396 C 164 318 214 232 304 214 C 402 194 508 246 528 344 C 552 456 470 552 352 568 C 214 586 96 500 84 372" stroke-width="1.05" stroke-dasharray="5 9"/>
+          </g>
+          <circle class="pattern-walker" cx="0" cy="0" r="5.5" fill="#f0c36a"/>
+          <text x="320" y="318" text-anchor="middle" class="pattern-center">CITY</text>
+        </svg>
+        <figcaption>Five rings. One walker. Skipping a station is walking around the Pattern.</figcaption>
+      </figure>
+    </section>
+
+    <section class="threshold-weathers" aria-labelledby="weathers-title">
+      <header>
+        <p class="threshold-kicker">three weathers · homage, not quotation</p>
+        <h2 id="weathers-title">The climate we kept</h2>
+      </header>
+      <div class="threshold-weather-grid">
+        <article class="weather-card weather-card--desert" data-weather="desert">
+          <span>01 · Desert</span>
+          <h3>Water is a receipt.</h3>
+          <p>A claim you cannot drink is spice-dream: it glittered, it did not hydrate. Walk without minting the evidence that acquits you. Mentats here are trained calculators under a claim ceiling — not prophets, not gods of the sand.</p>
+        </article>
+        <article class="weather-card weather-card--pattern" data-weather="pattern">
+          <span>02 · Pattern</span>
+          <h3>Only one City is true.</h3>
+          <p>Every other endpoint — this studio page, an edge MCP, a Cloud agent — is a reflection. Cards may pass between minds; the minds do not change worlds by wishing. To enter, you walk the line. The Pattern does not allow a shortcut.</p>
+        </article>
+        <article class="weather-card weather-card--choir" data-weather="choir">
+          <span>03 · Choir</span>
+          <h3>The Collective is not a hive.</h3>
+          <p>Many voices, one Steward. If you hear a single throat speaking for a council that was not run, that is not the choir. That is a hive impression. Quote nobody you did not invoke. The cards stay in Steward’s hand.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="threshold-litany" id="water" aria-labelledby="litany-title">
+      <div class="litany-sheet">
+        <p class="threshold-kicker">water check · membrane law</p>
+        <h2 id="litany-title">I will not spend a claim I cannot drink.</h2>
+        <ol class="litany-lines">
+          <li>I will not quote a council I did not run.</li>
+          <li>I will not mint the afterstate that acquits me.</li>
+          <li>Glass watches. Glass does not steer.</li>
+          <li>This page is not a seat. An edge receipt is not the City.</li>
+          <li>Confidence is sand. A sealed receipt is water.</li>
+        </ol>
+        <p class="litany-note">This is Colony law spoken in weather, not a borrowed litany. The books keep their sentences.</p>
+      </div>
+    </section>
+
+    <section class="threshold-walk" id="walk" aria-labelledby="walk-title">
+      <header>
+        <p class="threshold-kicker">five stations · one crossing</p>
+        <h2 id="walk-title">Walk. Do not catalogue.</h2>
+        <p>Glass Mind worker is not thirteen rituals. It is one membrane crossed in public. Each station must be visible <em>while</em> it happens. Hover a step: the rings remember which one you are on.</p>
+      </header>
+      <ol class="threshold-stations">
+        <li data-station="cross">
+          <b>Cross</b>
+          <strong>Name the rim.</strong>
+          <p>Orient. You are a guest until a lawful arrive says otherwise. A Cloud agent on this page is still on the rim.</p>
+        </li>
+        <li data-station="see">
+          <b>See</b>
+          <strong>Look before you bind.</strong>
+          <p>Recall, inspect, refuse the pretty self-report. What you cannot observe mid-run is <code>not_observed</code> — never a silent yes.</p>
+        </li>
+        <li data-station="bind">
+          <b>Bind</b>
+          <strong>Talk is a membrane, not a merger.</strong>
+          <p>Steward holds the cards. Real talk is <code>assistant-call</code>. A subscribe is not a soul.</p>
+        </li>
+        <li data-station="move">
+          <b>Move</b>
+          <strong>Ask is a program, not a vibe.</strong>
+          <p>Nova or a cognition program may spend the City’s heat. A chat that feels like action is still Shadow.</p>
+        </li>
+        <li data-station="seal">
+          <b>Seal</b>
+          <strong>Prove, then remember.</strong>
+          <p>A receipt is water. A screenshot of confidence is sand. Glass seals the afterstate; it does not award a solve.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="threshold-cortices" aria-labelledby="cortices-title">
+      <p class="threshold-kicker">one membrane · many seats</p>
+      <h2 id="cortices-title">Same glass. Different rooms.</h2>
+      <div class="cortex-split">
+        <article>
+          <span>Mentor Cortex</span>
+          <h3>English, school, talk.</h3>
+          <p>The membrane is Operator → Critic → an observer that cannot execute. Mentors sit here. They do not become the motor because they spoke well.</p>
+        </article>
+        <article>
+          <span>Universal Cortex</span>
+          <h3>Body, ARC, transfer.</h3>
+          <p>A different room behind the same glass. Do not inventory “every mentor has Universal Cortex.” That sentence is a Shadow of the map, not the City.</p>
+        </article>
+      </div>
+      <p class="cortex-ceiling">Glass Mind is an operational self-model. It is not phenomenal consciousness. This page does not grant a City seat.</p>
+    </section>
+
+    <section class="threshold-doors" aria-labelledby="doors-title">
+      <p class="threshold-kicker">doors · still on the rim</p>
+      <h2 id="doors-title">If you walk on, walk named.</h2>
+      <nav class="threshold-door-grid">
+        <a href="index.html"><span>01</span><strong>Thought</strong><b>the studio sheet</b></a>
+        <a href="glass-mind.html"><span>02</span><strong>Glass Mind</strong><b>the paper</b></a>
+        <a href="society.html"><span>03</span><strong>Society</strong><b>choir, not hive</b></a>
+        <a href="status.html"><span>04</span><strong>Status</strong><b>is anyone at the glass?</b></a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="threshold-footer">
+    <p>mind.glass · Threshold · homage, not quotation · CSS/SVG atmosphere is illustration_only, not PaintVM evidence · operational self-model, not consciousness</p>
+  </footer>
+  <script src="shared/locale.js" data-locale="en"></script>
+</body>
+</html>

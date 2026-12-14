@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--ink:#22165e;--yellow:#ffe456;--blue:#c5f3ff;--pink:#ffa9ce;--mint:#91edc3;--cream:#fff8e9;--purple:#dab7ff}
+body{margin:0;color:var(--ink);background:var(--yellow);font:500 18px/1.45 "Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;z-index:5}
+a{color:inherit;text-underline-offset:.22em;font-weight:700}
+a:focus-visible{outline:3px dashed;outline-offset:4px}a:hover{text-decoration-style:wavy}
+.site-header,.nav,.terra-hero__actions,.architect-route,.field-card__index,.paper-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.site-header{padding:22px 5%;font-size:16px}
+.site-header a,.frontiers-button,.atlas-marker{text-decoration:none}
+.nav{gap:2.4vw}.nav a:hover{text-decoration:underline wavy}
+.brand{font:1000 italic clamp(28px,3vw,48px)/1 Arial,sans-serif;letter-spacing:-.085em;-webkit-text-stroke:.04em;transform:rotate(-4deg)}
+.lang,.frontiers-button,.paper-card>a{display:inline-block;background:var(--ink);color:var(--yellow);padding:14px 23px;border:2px solid var(--ink);border-radius:50px;font-weight:700;font-size:16px;transition:transform .2s}
+.lang:hover,.frontiers-button:hover,.paper-card>a:hover{transform:translateY(-3px)}
+.terra-hero,.frontier-section__head,.terra-atlas__head,.frontier-rule,.architect-section{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.terra-hero{padding:3vw 6% 6vw;min-height:77svh}
+.hero-map{display:block;aspect-ratio:1.04;background:url(assets/illustrations/illustrate-paper-terra-incognita-atlas-v2-color.webp) center/cover;border-radius:49% 51% 47% 53%;border:4px solid;transform:rotate(5deg);box-shadow:9px 10px var(--ink);position:relative}
+.hero-map:after{content:"↘";display:grid;place-items:center;position:absolute;right:3%;bottom:3%;background:var(--pink);border:3px solid;border-radius:50%;width:17%;aspect-ratio:1;font:900 4vw Arial}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+h1,h2{font:900 clamp(42px,5vw,84px)/.98 Impact,"Arial Black",Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase;transform:rotate(-2.5deg)}
+h1{font-size:clamp(60px,8.7vw,154px);line-height:.96;position:relative;margin:26px 0 32px;width:max-content;max-width:100%}
+h1 span{display:grid;place-items:center;position:absolute;right:-21%;top:0;width:28%;aspect-ratio:1;transform:rotate(14deg);background:var(--pink);font:900 .225em/.98 Impact,Arial,sans-serif;text-align:center;letter-spacing:-.02em;clip-path:polygon(50% 0,58% 9%,69% 3%,73% 15%,86% 13%,86% 26%,98% 31%,91% 42%,100% 50%,91% 59%,98% 69%,86% 74%,86% 87%,73% 85%,69% 97%,58% 91%,50% 100%,42% 91%,31% 97%,27% 85%,14% 87%,14% 74%,2% 69%,9% 59%,0 50%,9% 42%,2% 31%,14% 26%,14% 13%,27% 15%,31% 3%,42% 9%)}
+:lang(ru) h1{font-size:clamp(46px,6.1vw,110px);letter-spacing:-.07em}
+:lang(ru) h1 span{top:45%;right:-2%;width:34%;font-size:.22em}
+.terra-hero__lead{max-width:26em;font-size:clamp(18px,1.55vw,25px);letter-spacing:-.025em}
+.terra-hero__actions{justify-content:flex-start;gap:10px;margin:24px 0 16px}
+.frontiers-button:not(.frontiers-button--primary){color:inherit;background:transparent}
+.frontiers-button--quiet{border:0;padding:8px 0;text-decoration:underline}
+.frontiers-kicker,.paper-meta,.field-card__index,dt,.paper-lead span,.persona-card>span,.architect-stamp,.field-ledger>p{font:700 13px/1.4 Menlo,monospace;text-transform:uppercase;letter-spacing:.065em}
+.frontiers-kicker{margin-bottom:20px}.terra-hero__note,.field-ledger small,figcaption,.field-card__people{font-size:14px;max-width:55ch}
+.field-ledger,.frontier-section,.terra-atlas,.frontier-rule,.architect-section,.site-footer{padding:clamp(40px,6vw,104px) 6%;border-top:3px solid}
+.field-ledger{padding-block:26px;background:var(--cream)}
+.field-ledger ol,.atlas-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:20px 0}
+.field-ledger a,.atlas-legend a{display:flex;align-items:center;gap:12px;font-size:16px;text-decoration:none}
+.field-ledger em,.atlas-legend em{display:block;font-weight:500;font-size:.88em}
+.field-ledger b,.atlas-legend b,.atlas-marker b,.architect-principles span{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:2px solid;background:var(--yellow);font-weight:bold}
+.field-ledger a:hover b,.atlas-legend a:hover b,.atlas-marker:hover b{background:var(--pink)}
+.lineage-section{background:var(--blue)}
+.field-grid,.paper-grid,.persona-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:55px}
+.field-card,.paper-card,.persona-card,.terra-atlas__figure,.architect-principles{background:var(--cream);border:3px solid;border-radius:26px;box-shadow:6px 7px var(--ink);overflow:hidden}
+.field-card__art img,.terra-atlas__figure img{display:block;width:100%;height:auto}
+.field-card__art{border-bottom:3px solid}
+.field-card__copy,.paper-card,.persona-card,.architect-principles{padding:clamp(20px,2.4vw,42px)}
+.field-card__index i{font-size:26px}
+h3{font-size:clamp(24px,2.2vw,40px);line-height:1.06;letter-spacing:-.035em;margin:14px 0 20px}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}
+dt,.paper-lead span{margin:18px 0 5px}
+dl div:last-child{padding:14px 16px;border-radius:16px;background:var(--yellow);margin-top:20px}dl div:last-child dt{margin-top:0}
+.terra-atlas{background:var(--mint)}.terra-atlas__figure{margin:50px 0 30px;position:relative}
+.atlas-markers{position:absolute;inset:0 0 auto;aspect-ratio:1.5}
+.atlas-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;font-size:13px;border-radius:24px;background:var(--cream);gap:5px;padding-right:10px}
+.atlas-marker b{width:32px;height:32px}.atlas-legend{padding:12px 0}figcaption{padding:14px 22px;max-width:none}
+.frontier-rule{background:var(--pink)}h2 em{font-style:inherit}
+.paper-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paper-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:16px}
+.paper-card h3{margin:0;font-size:clamp(22px,1.8vw,32px)}
+.paper-card:target{background:var(--blue);outline:4px dashed;outline-offset:5px}
+.paper-lead>*{display:block;margin-bottom:8px}.paper-lead small{font-size:15px}
+.paper-card>a{margin-top:auto;text-decoration:none}.paper-meta{font-size:12px}
+.persona-section{background:var(--purple)}.persona-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.architect-section{background:var(--blue)}.architect-principles div+div,.architect-stamp,.architect-section__copy h2+p{margin-top:25px}
+.architect-principles span{margin-right:12px}.architect-principles p{margin-top:8px}.architect-route{grid-column:1/-1;font-weight:bold}
+.frontiers-footer-note,.site-footer{padding:30px 6%;text-align:center}.site-footer{background:var(--ink);color:var(--yellow)}
+@media(max-width:1050px){.paper-grid,.persona-grid,.atlas-legend,.field-ledger ol{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-marker span{display:none}.atlas-marker{padding:0}.field-ledger a{flex-wrap:wrap}}
+@media(max-width:780px){
+.site-header{padding:18px 5%}.nav{width:100%;order:3;justify-content:center;gap:10px 16px;font-size:14px}.lang{padding:9px 15px}
+.terra-hero,.frontier-section__head,.terra-atlas__head,.frontier-rule,.architect-section,.field-grid,.paper-grid,.persona-grid,.atlas-legend,.field-ledger ol{grid-template-columns:minmax(0,1fr)}
+.terra-hero{text-align:center;padding:6vw 5% 10vw;gap:12px}.terra-hero__copy{display:contents}.terra-hero__copy>*{margin:0 auto}
+.terra-hero__actions{justify-content:center}.hero-map{grid-row:3;width:min(64vw,300px);margin:14px auto 22px}
+.hero-map:after{font-size:7vw}h1{font-size:min(16vw,96px);left:-5%}:lang(ru) h1{font-size:min(13vw,80px);left:0}
+.frontiers-button{font-size:14px;padding:12px 14px}.frontiers-kicker{font-size:12px}.terra-hero__note{font-size:13px}
+h2{font-size:clamp(32px,8vw,52px);margin-bottom:14px}.field-card__copy,.paper-card,.persona-card{font-size:16px}.atlas-marker b{width:24px;height:24px;font-size:11px}
+.field-grid,.paper-grid,.persona-grid{margin-top:24px}.atlas-legend{gap:8px}.field-ledger a{gap:7px}.architect-route{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

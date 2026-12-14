@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glass Mind: операциональная модель себя · mind.glass</title>
+  <meta name="description" content="Архитектура с доказуемым происхождением данных для агентов, способных наблюдать, объяснять и пересматривать собственное причинное поведение."/>
+  <meta name="citation_title" content="Glass Mind: операциональная модель себя"/>
+  <meta name="citation_author" content="Valentin Kalinin"/>
+  <meta name="citation_publication_date" content="2026-08-28"/>
+  <meta name="citation_language" content="ru"/>
+  <link rel="canonical" href="https://mind.glass/ru/glass-mind.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/glass-mind.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/glass-mind.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/glass-mind.html"/>
+  <link rel="alternate" type="text/markdown" title="Glass Mind: операциональная модель себя · Markdown source" href="../papers/glass-mind-v0.1-draft-ru.md"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Glass Mind: операциональная модель себя","author":[{"@type":"Person","name":"Valentin Kalinin"}],"dateModified":"2026-08-28","version":"0.1-draft","url":"https://mind.glass/ru/glass-mind.html","inLanguage":"ru","encoding":{"@type":"MediaObject","contentUrl":"https://mind.glass/papers/glass-mind-v0.1-draft-ru.md","encodingFormat":"text/markdown"},"about":["operational self-model","causal evidence","agent observability","Colony"]}</script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/glass-mind.css?v=20260829-rendered-paper"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-rendered-paper"/>
+  <link rel="stylesheet" href="../shared/paper-rendered.css?v=20260829-rendered-paper"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+</head>
+<body class="glass-paper-page glass-paper-rendered">
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="mind.glass">mind<span>.glass</span></a>
+    <nav class="nav" aria-label="Основная навигация"><a href="index.html">Мысль</a><a href="glass-mind.html" class="active" aria-current="page">Glass Mind</a><a href="society.html">Общество</a><a href="dota-copilot.html">Dota 2 Copilot</a><a href="arc-agi-3.html">ARC-AGI-3</a><a href="frontiers.html">Фронтиры</a></nav>
+    <span class="claim-pill">open_paper</span>
+  </header>
+  <main>
+    <article class="paper-article">
+      <header class="paper-hero">
+        <div class="paper-hero__copy">
+          <p class="paper-kicker">GLASS MIND · WHITE PAPER · v0.1 DRAFT</p>
+          <p class="paper-hero__eyebrow">Архитектура с доказуемым происхождением данных для агентов, способных наблюдать, атрибутировать, объяснять и пересматривать собственное причинное поведение</p>
+          <h1>Glass Mind: операциональная модель себя</h1>
+          <p class="paper-deck">Архитектура с доказуемым происхождением данных для агентов, способных наблюдать, объяснять и пересматривать собственное причинное поведение.</p>
+          <div class="paper-actions">
+            <a class="paper-button paper-button--primary" href="#paper">Читать отрендеренную статью ↓</a>
+            <a class="paper-button" href="../glass-mind.html">English edition ↗</a>
+            <a class="paper-button paper-button--quiet" href="../papers/glass-mind-v0.1-draft-ru.md">Markdown-исходник для агентов ↗</a>
+            <a class="paper-button paper-button--quiet" href="https://github.com/tdesc/atma/blob/main/assets/culture/mind_glass_site/papers/glass-mind-v0.1-draft-ru.md" rel="noopener">GitHub-исходник статьи ↗</a>
+          </div>
+          <p class="paper-byline">Valentin Kalinin · August 2026 · working draft 0.1 · русское издание</p>
+        </div>
+        <aside class="paper-law" aria-label="Главное ограничение утверждения">
+          <span>ПОТОЛОК УТВЕРЖДЕНИЯ</span>
+          <blockquote>Операциональная модель себя — не феноменальное сознание.</blockquote>
+          <code>evidence → self-model<br/>self-report ↛ world truth</code>
+        </aside>
+      </header>
+      <section class="paper-reading" id="paper" aria-labelledby="paper-reading-title">
+        <div class="paper-reading__intro">
+          <p class="paper-kicker">ПОЛНАЯ СТАТЬЯ · HTML-РЕДАКЦИЯ</p>
+          <h2 id="paper-reading-title">Glass Mind, целиком.</h2>
+          <p>Ниже — полный текст рабочего черновика, отформатированный для чтения людьми. Структура, формулы, доказательные оговорки и технические примеры сохранены; исходный Markdown доступен рядом.</p>
+          <div class="paper-reading__links">
+            <a href="../papers/glass-mind-v0.1-draft-ru.md">Markdown-исходник для агентов ↗</a>
+            <a href="https://github.com/tdesc/atma/blob/main/assets/culture/mind_glass_site/papers/glass-mind-v0.1-draft-ru.md" rel="noopener">GitHub-исходник статьи ↗</a>
+            <a href="../glass-mind.html">English edition ↗</a>
+          </div>
+          <details class="paper-toc">
+            <summary>Содержание статьи</summary>
+            <nav aria-label="Содержание статьи"><a href="#аннотация">Аннотация</a><a href="#1-проблема-трассировки-ещё-не-модель-себя">1. Проблема: трассировки — ещё не модель себя</a><a href="#2-определение-операциональная-модель-себя">2. Определение: операциональная модель себя</a><a href="#3-конституционные-инварианты">3. Конституционные инварианты</a><a href="#4-архитектура">4. Архитектура</a><a href="#5-три-оси-вердиктов">5. Три оси вердиктов</a><a href="#6-от-самонаблюдения-к-нативному-программному-синтезу">6. От самонаблюдения к нативному программному синтезу</a><a href="#7-осознанное-сновидение">7. Осознанное сновидение</a><a href="#8-зрелость-операциональной-осознанности">8. Зрелость операциональной осознанности</a><a href="#9-внутренние-доказательства-и-их-ограничения">9. Внутренние доказательства и их ограничения</a><a href="#10-протокол-оценки">10. Протокол оценки</a><a href="#11-связь-с-предыдущими-работами">11. Связь с предыдущими работами</a><a href="#12-угрозы-валидности">12. Угрозы валидности</a><a href="#13-исследовательская-дорожная-карта">13. Исследовательская дорожная карта</a><a href="#14-заключение">14. Заключение</a><a href="#литература">Литература</a></nav>
+          </details>
+        </div>
+        <div class="paper-body"><p class="paper-meta-line"><strong>Открытая статья · рабочий черновик 0.1 · август 2026</strong></p>
+<p><strong>Валентин Калинин · mind.glass / Colony</strong></p>
+<blockquote><p><strong>Потолок утверждений:</strong> операциональная модель себя и причинное самонаблюдение — не феноменальное сознание, не заявление о решении ARC-AGI-3 и не свидетельство автономного общего интеллекта.</p></blockquote>
+<h2 id="аннотация">Аннотация</h2>
+<p>Современные агенты умеют выпускать трассировки, рассказывать о своих действиях и сохранять эпизодическую память. Ни одна из этих возможностей сама по себе не образует надёжную модель себя. Трассировка может показать, что инструмент был вызван, но не зафиксировать, чего агент ожидал. Рассказ может объяснить результат уже после того, как он стал известен. Память может сохранить ошибку, не сохранив условия, в которых она произошла. А наблюдатель становится опасным, если наблюдение незаметно превращается во власть.</p>
+<p>Glass Mind — архитектура <strong>операциональной модели себя</strong>: атрибутированного источникам и упорядоченного во времени представления собственного причинного процесса агента. До действия система запечатывает, чего она ожидает и почему. Отдельный слой полномочий решает, допустимо ли одно ограниченное вмешательство. Исполнительный субстрат фиксирует, что тело действительно сделало. Запечатанное состояние после действия замыкает взаимодействие с реальностью. Затем система разделяет три вопроса, которые часто смешивают: породило ли действие предсказанную динамику, приблизил ли результат текущую цель и было ли достигнуто терминальное условие. Отдельная квитанция пересмотра фиксирует, что изменилось во внутренней модели. Самоотчёт на естественном языке создаётся только как проекция тех же доказательств.</p>
+<p>Эта конструкция не заявляет сознание. Она делает более узкое и фальсифицируемое утверждение: агента можно спроектировать так, чтобы он не мог незаметно переписать своё ожидание после действия, не мог спутать противоречие модели мира с повреждением записи самонаблюдения и не мог получить моторную власть лишь потому, что стал лучше наблюдать. Ранние эксперименты в ARC-AGI-3 показывают полное замыкание от действия до состояния после него и узкую причинную атрибуцию от синтезированной опции через Planner и Critic к исполненному действию. Они пока не демонстрируют типизированное понимание цели, автономное улучшение между сессиями или общий перенос.</p>
+<p>Следующий исследовательский шаг — сделать малый программный синтез нативным режимом мышления. Glass Mind не должен лишь сообщать, что произошло. Self Capability Model должна компилировать ограниченную программу, симулировать её под конкурирующими моделями мира в <strong>осознанном сновидении</strong>, исполнить один допущенный шаг, проснуться на реальном состоянии после действия и перекомпилировать программу. Сновидения могут предлагать программы. Только реальность может создавать доказательства.</p>
+<hr/>
+<h2 id="1-проблема-трассировки-ещё-не-модель-себя">1. Проблема: трассировки — ещё не модель себя</h2>
+<p>Системы агентов всё чаще открывают spans, журналы инструментов, записи памяти и словесные рефлексии. Это полезные поверхности, но они отвечают на разные вопросы.</p>
+<ul><li><strong>Телеметрия</strong> спрашивает: какой путь кода был выполнен?</li><li><strong>Происхождение данных</strong> спрашивает: какие сущности, процессы и агенты создали этот артефакт?</li><li><strong>Рефлексия</strong> спрашивает: какую интерпретацию следует перенести в следующую попытку?</li><li><strong>Модель себя</strong> должна дополнительно спрашивать: чего система ожидала до действия, какое действие действительно было разрешено и исполнено, что изменилось в мире, где предсказание оказалось неверным и что вследствие этого изменилось в самой системе?</li></ul>
+<p>Этот разрыв важен, потому что постфактум-объяснение может быть связным и одновременно причинно ложным. Planner может утверждать, что выбрал candidate A, хотя fallback фактически отправил candidate B. Графовая трассировка может показать узел <code>goal_reasoner</code>, не доказывая, что цель была верной. Voice может заявить об обучении, хотя belief state не изменился. Память может записать одно событие через несколько проекций и принять повторение за независимое подтверждение.</p>
+<p>Glass Mind рассматривает это как инженерные ошибки, а не как философские загадки.</p>
+<h3 id="1-1-четыре-повторяющихся-режима-отказа">1.1 Четыре повторяющихся режима отказа</h3>
+<p><strong>Постфактум-рационализация.</strong> Система записывает прогноз после того, как увидела результат, создавая нефальсифицируемую историю.</p>
+<p><strong>Дрейф полномочий.</strong> Наблюдатель, критик или рассказчик получает возможность менять порядок кандидатов или выпускать действия, потому что обладает большим контекстом.</p>
+<p><strong>Эхо доказательств.</strong> Одно причинное событие копируется в граф, голосовое сообщение и запись памяти, а затем считается несколькими подтверждениями.</p>
+<p><strong>Тихое отсутствие.</strong> Недостающее доказательство заменяется правдоподобным значением по умолчанию вместо явного <code>not_observed</code>.</p>
+<p>Архитектура ниже спроектирована так, чтобы каждый из этих отказов был обнаружим.</p>
+<hr/>
+<h2 id="2-определение-операциональная-модель-себя">2. Определение: операциональная модель себя</h2>
+<p>Операциональная модель себя — это ограниченная модель собственной причинной компетентности и поведения системы. Это не скалярная «оценка осознанности», не нефильтрованная цепочка мыслей и не повествовательная персона.</p>
+<p>Для причинного шага \(t\) обозначим:</p>
+<ul><li>\(o_t\) — наблюдаемое состояние;</li><li>\(b_t\) — текущее состояние убеждений;</li><li>\(f_t\) — запечатанное обязательство-прогноз;</li><li>\(u_t\) — выбранное семантическое вмешательство;</li><li>\(x_t\) — квитанция исполнения;</li><li>\(o_{t+1}\) — запечатанное состояние после действия;</li><li>\(v_t\) — вердикты динамики, цели и терминального состояния;</li><li>\(r_t\) — внутренний пересмотр;</li><li>\(p_t\) — доказательства происхождения и полномочий.</li></ul>
+<p>Пакет самонаблюдения является соединением этих записей:</p>
+<div class="paper-equation" role="img" aria-label="Mathematical expression">S_t = J(f_t, u_t, x_t, o_{t+1}, v_t, r_t, p_t)</div>
+<p>Порядок является частью утверждения:</p>
+<div class="paper-equation" role="img" aria-label="Mathematical expression">f_t \prec u_t \prec x_t \prec o_{t+1} \prec v_t \prec r_t</div>
+<p>Самоотчёт — это проекция пакета:</p>
+<div class="paper-equation" role="img" aria-label="Mathematical expression">N_t = \Pi(S_t)</div>
+<p>Он не является независимым источником доказательств.</p>
+<h3 id="2-1-что-должна-знать-модель-себя">2.1 Что должна знать модель себя</h3>
+<p>Зрелая Self Capability Model должна представлять:</p>
+<div class="paper-equation" role="img" aria-label="Mathematical expression">P(\text{результат},\ \text{прогресс цели},\ \text{источник отказа}
+\mid \text{семантическое состояние},\ \text{опция},\ \text{морфология},\
+\text{гипотеза представления},\ \text{собственная версия},\
+\text{полномочия},\ \text{бюджет})</div>
+<p>Это модель компетентности, а не личности. Она отвечает:</p>
+<ul><li>Какую программу я могу скомпилировать здесь?</li><li>При каких привязках ролей и предположениях о фазе она применима?</li><li>Насколько я не уверен в предсказанном состоянии после действия?</li><li>Какой компонент вероятнее всего даст сбой: восприятие, привязка ролей, динамика, вывод цели, планирование, моторная привязка или полномочия?</li><li>Какое минимальное вмешательство различит ведущие модели?</li><li>Когда следует воздержаться?</li></ul>
+<hr/>
+<h2 id="3-конституционные-инварианты">3. Конституционные инварианты</h2>
+<p>Glass Mind организован вокруг девяти инвариантов.</p>
+<h3 id="i-ожидание-предшествует-действию">I. Ожидание предшествует действию</h3>
+<p>Предсказание, критерий цели, код причины и фальсификатор запечатываются до моторного допуска. Их нельзя переписать после получения состояния после действия.</p>
+<h3 id="ii-наблюдение-не-подразумевает-полномочий">II. Наблюдение не подразумевает полномочий</h3>
+<div class="paper-equation" role="img" aria-label="Mathematical expression">\operatorname{observe}(S_t) \not\Rightarrow \operatorname{authorize}(u_t)</div>
+<p>Glass Mind, графовый наблюдатель, DecisionGraph и Voice остаются консультативными. Planner, Critic/NLA и исполнительный субстрат сохраняют раздельную ответственность.</p>
+<h3 id="iii-один-допуск-разрешает-не-более-одного-вмешательства">III. Один допуск разрешает не более одного вмешательства</h3>
+<p>Одноразовый допуск связан с текущим наблюдением, кандидатом, исходным кодом, сессией, эпизодом и схемой действия. Повторное использование отвергается.</p>
+<h3 id="iv-тело-является-свидетелем-действия">IV. Тело является свидетелем действия</h3>
+<p>«Я сделал» устанавливается исполнительным субстратом и квитанцией SDK, а не намерением Planner или графовой телеметрией.</p>
+<h3 id="v-реальность-выше-предсказания">V. Реальность выше предсказания</h3>
+<p>Запечатанное состояние после действия авторитетно в вопросе о том, что произошло. Оно не определяет автоматически, что произошедшее значит для цели.</p>
+<h3 id="vi-противоречие-не-несогласованность">VI. Противоречие — не несогласованность</h3>
+<p>Полное самонаблюдение может корректно зафиксировать, что предсказание было неверным:</p>
+<pre class="paper-code"><code class="language-yaml">observation_integrity: complete
+world_model_verdict: contradicted
+strategy_transition: cancel</code></pre>
+<p><code>inconsistent</code> зарезервирован для конфликтующих квитанций, идентификаторов опций, причинных времён, привязок исходного кода или lineage.</p>
+<h3 id="vii-у-одного-причинного-корня-может-быть-много-проекций">VII. У одного причинного корня может быть много проекций</h3>
+<p>Графовая телеметрия, Glass Mind, NLA Voice и Dual Consciousness могут по-разному отображать одно событие, но обязаны ссылаться на один причинный корень. Повторяющиеся проекции не являются независимыми доказательствами.</p>
+<h3 id="viii-отсутствие-остаётся-громким">VIII. Отсутствие остаётся громким</h3>
+<p>Каждое семантическое поле имеет состояние <code>observed</code>, <code>not_observed</code> или <code>not_applicable</code>. Недостающие producers называются явно, а не выводятся по догадке.</p>
+<h3 id="ix-сон-может-предложить-только-реальность-может-подтвердить">IX. Сон может предложить; только реальность может подтвердить</h3>
+<p>Воображаемые rollout’ы могут создавать программы-кандидаты, предсказания и различающие probes. Они не могут выпускать причинные доказательства, терминальное утверждение или право долговременной записи памяти.</p>
+<hr/>
+<h2 id="4-архитектура">4. Архитектура</h2>
+<p>Glass Mind разделяет четыре плоскости.</p>
+<pre class="paper-code"><code class="language-text">ПЛОСКОСТЬ ПРИЧИННЫХ ДОКАЗАТЕЛЬСТВ
+наблюдение → прогноз → квитанция действия → запечатанное состояние после → вердикт → пересмотр
+
+ПЛОСКОСТЬ ПОЛНОМОЧИЙ
+Planner → Critic / NLA → одноразовый допуск → телесно-специфическая материализация
+
+РЕФЛЕКСИВНАЯ ПЛОСКОСТЬ
+SelfObservationPacket → DecisionGraph → Glass Mind / Voice / Dual projections
+
+ПЛОСКОСТЬ ОБУЧЕНИЯ
+сертифицированный переход → SelfCapabilityModel → программный синтез → option candidate</code></pre>
+<p>Плоскости обмениваются типизированными квитанциями. Неявных общих полномочий у них нет.</p>
+<h3 id="4-1-основные-записи">4.1 Основные записи</h3>
+<h4 id="selfforecastcommitment-я-ожидаю">SelfForecastCommitment — «Я ОЖИДАЮ»</h4>
+<p>Создаётся до действия:</p>
+<pre class="paper-code"><code class="language-yaml">identity:
+  brain_lineage_sha256:
+  session_scope_sha256:
+  episode_scope_sha256:
+  own_causal_time:
+
+observation:
+  observation_sha256:
+  semantic_state_sha256:
+  belief_before_sha256:
+
+intention:
+  goal_hypothesis_sha256:
+  mechanism_hypothesis_sha256:
+  selected_candidate_sha256:
+
+prediction:
+  expected_effect:
+  predicted_outcomes_ppm:
+  expected_progress_predicate:
+  falsifier:</code></pre>
+<h4 id="selfactionreceipt-я-делаю">SelfActionReceipt — «Я ДЕЛАЮ»</h4>
+<p>Создаётся на границе исполнения:</p>
+<pre class="paper-code"><code class="language-yaml">commitment_sha256:
+critic_attestation_sha256:
+motor_admission_nonce_sha256:
+requested_action_sha256:
+accepted_action_sha256:
+sdk_call_id:
+runtime_accepted:</code></pre>
+<h4 id="selfafterstateclosure-я-наблюдаю">SelfAfterstateClosure — «Я НАБЛЮДАЮ»</h4>
+<pre class="paper-code"><code class="language-yaml">sealed_afterstate_sha256:
+semantic_delta_sha256:
+verdicts:
+  dynamics: supported | contradicted | inconclusive | parse_failure
+  goal: progress | neutral | regress | unknown
+  terminal: satisfied | unsatisfied | unknown</code></pre>
+<h4 id="selfrevisionreceipt-я-пересматриваю">SelfRevisionReceipt — «Я ПЕРЕСМАТРИВАЮ»</h4>
+<pre class="paper-code"><code class="language-yaml">belief_before_sha256:
+belief_after_sha256:
+hypothesis_changes:
+posterior_deltas_ppm:
+program_decision: continue | cancel | rebind | abstain | stop
+memory_candidate: none | soft | hard | quarantine</code></pre>
+<h4 id="selfobservationpacket-я-могу-отчитаться-за-этот-шаг">SelfObservationPacket — «Я МОГУ ОТЧИТАТЬСЯ ЗА ЭТОТ ШАГ»</h4>
+<p>Пакет является материализованным представлением первичных доказательств. Он не выводит недостающие факты и не разрешает действие.</p>
+<h3 id="4-2-причинная-идентичность-связанная-с-графом">4.2 Причинная идентичность, связанная с графом</h3>
+<p>Один embodied turn может проходить через несколько узлов и ветвей графа. Поэтому соединение выглядит не так:</p>
+<pre class="paper-code"><code class="language-text">ARC turn ↔ один graph node</code></pre>
+<p>а так:</p>
+<pre class="paper-code"><code class="language-text">причинный ARC turn
+↔ ограниченный сегмент графовой трассировки
+↔ выбранная ветвь + отброшенные ветви
+↔ одно допущенное действие
+↔ одно запечатанное состояние после действия</code></pre>
+<p>Соединение использует явную идентичность решения, причинное время, привязку исходного кода и lineage — и никогда не опирается только на близость timestamps.</p>
+<h3 id="4-3-decisiongraph">4.3 DecisionGraph</h3>
+<p>DecisionGraph фиксирует, действительно ли внутренняя конструкция изменила решение:</p>
+<pre class="paper-code"><code class="language-text">синтезированная опция
+→ изменился набор кандидатов
+→ изменился ranking
+→ Planner выбрал опцию
+→ Critic проверил тот же option ID
+→ CompetitionKernel исполнил связанное действие
+→ последовало запечатанное состояние после действия</code></pre>
+<p>Его режим должен быть явным:</p>
+<pre class="paper-code"><code class="language-yaml">decision_graph_mode: observer_shadow
+option_planner_mode: active
+execution_owner: competition_kernel
+observer_motor_authority: false</code></pre>
+<p>Наблюдатель атрибутирует причинность; он не создаёт и не исполняет действие.</p>
+<hr/>
+<h2 id="5-три-оси-вердиктов">5. Три оси вердиктов</h2>
+<p>Центральный вклад Glass Mind — разделение трёх вопросов.</p>
+<h3 id="5-1-целостность-самонаблюдения">5.1 Целостность самонаблюдения</h3>
+<p>Соединила ли модель себя правильные записи?</p>
+<pre class="paper-code"><code class="language-text">complete | partial | inconsistent | not_observed</code></pre>
+<h3 id="5-2-вердикт-модели-мира">5.2 Вердикт модели мира</h3>
+<p>Совпала ли наблюдаемая динамика с преддействийным прогнозом?</p>
+<pre class="paper-code"><code class="language-text">supported | contradicted | inconclusive | parse_failure | not_evaluated</code></pre>
+<h3 id="5-3-переход-стратегии">5.3 Переход стратегии</h3>
+<p>Что произошло с текущей опцией или программой?</p>
+<pre class="paper-code"><code class="language-text">continue | cancel | rebind | revise | abstain | stop | not_applicable</code></pre>
+<p>Вердикты цели и терминального состояния остаются отдельными. Действие может вызвать правильно предсказанное структурное изменение и не приблизить цель. Противоречие модели мира может быть наблюдено с идеальной целостностью. Уровень может остаться незавершённым, даже если локальная динамика подтверждена.</p>
+<p>Это разделение предотвращает распространённую ошибку: считать «что-то изменилось» эквивалентом «задача улучшилась».</p>
+<hr/>
+<h2 id="6-от-самонаблюдения-к-нативному-программному-синтезу">6. От самонаблюдения к нативному программному синтезу</h2>
+<p>Модель себя, которая лишь сообщает о произошедшем, может стать превосходным рассказчиком, не становясь лучшим решателем. Следующий орган — малый типизированный программный синтезатор, использующий Self Capability Model как родной язык мышления.</p>
+<h3 id="6-1-зачем-нужен-малый-программный-синтез">6.1 Зачем нужен малый программный синтез</h3>
+<p>Внутренний анализ успешных специализированных ARC-solvers показывает повторяющуюся структуру:</p>
+<pre class="paper-code"><code class="language-text">кадр
+→ семантические роли
+→ явное состояние и закон перехода
+→ точный критерий цели
+→ исполнимая программа
+→ один motor step
+→ свежее состояние после действия
+→ перекомпиляция / фальсификация / блокировка</code></pre>
+<p>Их преимущество состояло не в более богатом внутреннем монологе. Это был компактный причинный компилятор с алгеброй задачи, привязкой ролей, критерием цели, исполнимой программой, termination и приоритетом решения, когда скомпилированная программа была валидна.</p>
+<p>Универсальная архитектура должна сохранить эти преимущества, не маршрутизируя по идентичности среды и не копируя исторические маршруты.</p>
+<h3 id="6-2-mechanisminstance">6.2 MechanismInstance</h3>
+<pre class="paper-code"><code class="language-yaml">MechanismInstance:
+  family:
+  current_role_bindings:
+  state_variables:
+  phase_hypotheses:
+  competing_transition_models:
+  invariants:
+  applicable_algebras:
+  candidate_goals:
+  evidence_refs:</code></pre>
+<h3 id="6-3-semanticoption">6.3 SemanticOption</h3>
+<p>Синтезированная опция — ограниченная программа с initiation set, внутренней policy и условиями termination:</p>
+<pre class="paper-code"><code class="language-yaml">SemanticOption:
+  initiation:
+    phase_predicates:
+    role_binding_predicates:
+    confidence_floor:
+
+  program:
+    typed_steps:
+
+  per_step:
+    predicted_outcomes:
+    expected_progress_predicate:
+    falsifier:
+
+  termination:
+    success_predicate:
+    contradiction_predicate:
+    ood_predicate:
+    max_steps:
+    max_replans:
+
+  recovery:
+    rebind | recompile | probe | abstain</code></pre>
+<p>Валидная опция может получить приоритет Planner над generic novelty spray только тогда, когда одновременно выполнены применимость, актуальная привязка ролей, критерий цели, фальсификатор, нижняя граница компетентности, OOD threshold, принятие Critic и одношаговый горизонт исполнения.</p>
+<hr/>
+<h2 id="7-осознанное-сновидение">7. Осознанное сновидение</h2>
+<p>«Сновидение» Glass Mind — не необоснованный рассказ и не альтернативный источник истины. Это sandbox для симуляции программ при явной неопределённости.</p>
+<h3 id="7-1-осознанное-различие">7.1 Осознанное различие</h3>
+<p>Осознанный сон знает, что он воображаем:</p>
+<pre class="paper-code"><code class="language-yaml">DreamTrace:
+  epistemic_status: imagined_only
+  causal_evidence: false
+  source_observation_sha256:
+  world_model_versions:
+  goal_hypothesis:
+  program_ast:
+  assumptions:
+  competing_models:
+  predicted_trajectory:
+  uncertainty:
+  expected_goal_delta:
+  first_uncertain_step:
+  falsifiers:</code></pre>
+<p>Он может создать:</p>
+<ul><li>программу-кандидат;</li><li>контрфактическое предсказание;</li><li>различающий probe;</li><li>оценку риска;</li><li>основание для abstain.</li></ul>
+<p>Он не может создать:</p>
+<ul><li>подтверждённый переход;</li><li>терминальное утверждение;</li><li>долговременное причинное доказательство;</li><li>моторные полномочия.</li></ul>
+<h3 id="7-2-долго-видеть-сон-исполнить-один-шаг">7.2 Долго видеть сон; исполнить один шаг</h3>
+<p>Система может вообразить от четырёх до восьми шагов, но исполняет один:</p>
+<pre class="paper-code"><code class="language-text">dream horizon = 4–8
+execution horizon = 1</code></pre>
+<p>После каждого реального состояния после действия оставшаяся программа перекомпилируется по свежему кадру. Это защищает от эксплуатации Planner ошибок несовершенной модели.</p>
+<h3 id="7-3-конкурирующие-сны">7.3 Конкурирующие сны</h3>
+<p>Система не должна воображать одно кинематографичное будущее. Она должна сохранять несколько правдоподобных моделей механизма:</p>
+<pre class="paper-code"><code class="language-yaml">DreamRollout:
+  program_id:
+  branches:
+    - model_id: H1
+      probability_ppm:
+      states:
+      goal_result:
+    - model_id: H2
+      probability_ppm:
+      states:
+      goal_result:
+  first_disagreement:
+  safest_real_probe:</code></pre>
+<p>Если правдоподобные модели согласны, можно предложить первый шаг программы. Если они расходятся, система выбирает минимальный безопасный probe, который сильнее всего изменит posterior.</p>
+<hr/>
+<h2 id="8-зрелость-операциональной-осознанности">8. Зрелость операциональной осознанности</h2>
+<p>Glass Mind избегает произвольных процентов и использует фальсифицируемую лестницу.</p>
+<p>| Уровень | Способность | Текущий статус доказательств | |---|---|---| | C0 | Наблюдать собственное действие и запечатанное состояние после него | Проверено в ограниченных ARC-runs | | C1 | Обнаруживать противоречие, no-op и локальное расхождение | Проверено | | C2 | Пересматривать гипотезу текущего эпизода и отменять устаревшую стратегию | Узко проверено | | C3 | Компилировать самонаблюдение в опцию, связанную с целью и потребляемую Planner | Фронтир | | C4 | Сохранять семантическое обучение через реальный restart без правок source | Не продемонстрировано в десятисессионной волне | | C5 | Автономно улучшаться между сессиями и переноситься на новую морфологию | Не продемонстрировано | | C6 | Открытый междоменный общий интеллект | Не заявляется |</p>
+<p>Ближайший достижимый milestone — C3: синтезированная опция с неизменяемым <code>expected_progress_predicate</code>, потребляемая Planner и Critic, исполненная на один шаг и пересмотренная по запечатанному состоянию после действия.</p>
+<hr/>
+<h2 id="9-внутренние-доказательства-и-их-ограничения">9. Внутренние доказательства и их ограничения</h2>
+<p>Доказательства в этом разделе внутренние для проекта и связаны с конкретным source. Это не независимый benchmark audit.</p>
+<h3 id="9-1-десятисессионный-аудит-самонаблюдения">9.1 Десятисессионный аудит самонаблюдения</h3>
+<p>В сессиях от A1065-v5 до A1074 система сообщила:</p>
+<ul><li>5 470 запечатанных причинных событий;</li><li>374 закрытых шага;</li><li>368 реальных действий в среде;</li><li>368 prediction tickets, 368 SDK calls и 368 sealed afterstates;</li><li>ноль invalid motor actions, hidden retries и terminal resets;</li><li>один уникальный решённый уровень: ar25 L1.</li></ul>
+<p>Каждая сессия использовала <code>durable_memory.mode=start_clean</code>. Следовательно, улучшение от волны к волне происходило из-за изменений исходного кода между runs, а не из-за автономного обучения между сессиями. Это критически важный отрицательный результат: сильное самонаблюдение было продемонстрировано, а постоянное самообучение — нет.</p>
+<h3 id="9-2-milestone-adr-298-decisiongraph">9.2 Milestone ADR-298 DecisionGraph</h3>
+<p>Более поздний восьмидействийный эксперимент dc22 проверял более узкое утверждение: <code>causal_decision_projection_not_execution</code>.</p>
+<ul><li>Baseline b1: 0/8 complete projections.</li><li>Candidate b3: 3/8 complete projections.</li><li>Шаги 5–7 атрибутировали изменение набора кандидатов, ranking и action к <code>synthesized_option</code>, общей для Planner и Critic.</li><li>Все восемь шагов сохранили parity prediction/SDK/sealed-afterstate.</li><li>Наблюдатель не имел полномочий Planner или Motor и не вызывал SDK.</li><li>Противоречие отменило хвост устаревшей опции.</li></ul>
+<p>Эксперимент не решил уровень и не продемонстрировал прогресс цели. Он обнаружил важную ошибку схемы: <code>afterstate_contradicted</code> первоначально классифицировался как <code>inconsistent</code> самонаблюдения. Правильная семантика:</p>
+<pre class="paper-code"><code class="language-yaml">observation_integrity: complete
+world_model_verdict: contradicted
+strategy_transition: cancel</code></pre>
+<p>Эта коррекция иллюстрирует назначение Glass Mind: архитектура должна различать «я неправильно наблюдал себя» и «я правильно наблюдал, что был неправ».</p>
+<hr/>
+<h2 id="10-протокол-оценки">10. Протокол оценки</h2>
+<p>Модель себя полезна только тогда, когда она меняет измеримое мышление, не повреждая полномочия и доказательства.</p>
+<h3 id="10-1-основные-метрики">10.1 Основные метрики</h3>
+<pre class="paper-code"><code class="language-yaml">causal_closure:
+  sdk_calls_with_prediction_and_sealed_afterstate:
+
+attribution_coverage:
+  actions_with_planner_critic_execution_lineage:
+
+forecast_integrity:
+  posthoc_forecast_mutations:
+
+self_report_grounding:
+  claims_with_exact_packet_fields_and_evidence_refs:
+
+revision_yield:
+  contradictions_that_change_model_or_candidate_set:
+
+planner_consumption:
+  synthesized_options_that_enter_and_change_selection:
+
+goal_predicate_coverage:
+  option_steps_with_pre_action_typed_progress_predicate:
+
+restart_learning_delta:
+  same_source_clean_vs_hydrated_decision_difference:
+
+ood_behavior:
+  calibrated_reuse | probe | abstain:</code></pre>
+<h3 id="10-2-обязательные-controls">10.2 Обязательные controls</h3>
+<p><strong>Parity наблюдателя.</strong> При включённом и выключенном наблюдателе digests кандидатов и действий должны быть идентичны.</p>
+<p><strong>Baseline только с памятью.</strong> Сложная модель себя должна превосходить прямую эмпирическую память по solve rate, эффективности, calibration, abstention или transfer.</p>
+<p><strong>Ablation без опции.</strong> Удаление синтезированной опции должно вызывать ограниченную целевую потерю без технического отказа.</p>
+<p><strong>Пара после restart с одинаковым source.</strong> Cross-session learning заявляется только при неизменных source, policy, image, seed, order и budgets.</p>
+<p><strong>Контрпример морфологии.</strong> Одинаковая внешность при другой механике должна отвергаться; сохраняющее механику преобразование должно давать эквивалентную опцию.</p>
+<p><strong>Родословная доказательств.</strong> Производные проекции не могут подтверждать собственного причинного предка.</p>
+<h3 id="10-3-состояния-отказа">10.3 Состояния отказа</h3>
+<p>Glass Mind должен называть операциональные патологии:</p>
+<ul><li><strong>Асистолия:</strong> нет следующего допустимого шага и нет типизированного stop.</li><li><strong>Тахикардия:</strong> много действий без пересмотра модели.</li><li><strong>Аритмия:</strong> семантический цикл повторяется без новой полезности.</li><li><strong>Фибрилляция:</strong> несколько компонентов одновременно выступают владельцем решения.</li><li><strong>Эктопический удар:</strong> SDK action происходит вне текущего допуска.</li><li><strong>Ишемия:</strong> prediction существует, но sealed afterstate не возвращается.</li><li><strong>Аутоиммунная память:</strong> старый scar блокирует заново релевантный контекст.</li></ul>
+<p>Эти названия — диагностические метафоры, а не биологические утверждения.</p>
+<hr/>
+<h2 id="11-связь-с-предыдущими-работами">11. Связь с предыдущими работами</h2>
+<p>Glass Mind объединяет несколько сложившихся исследовательских направлений, но делает другое системное утверждение.</p>
+<h3 id="непрерывное-самомоделирование">Непрерывное самомоделирование</h3>
+<p>Bongard, Zykov и Lipson продемонстрировали робота, который выводил собственную структуру из отношений «активация — ощущение», использовал self-model для генерации локомоции и адаптировался после повреждения. Glass Mind разделяет акцент на пересмотре модели себя через action-conditioned evidence, но добавляет происхождение данных, явные полномочия, типизированные вердикты цели и evidence-grounded self-report.</p>
+<h3 id="active-self-и-sense-of-control">Active self и sense of control</h3>
+<p>Kahl и коллеги предложили embodied active-self architecture, объединяющую bottom-up sensorimotor adaptation с top-down strategy selection. Glass Mind операционализирует родственный вопрос как оценку контроля, подтверждённую квитанциями: вызвало ли допущенное действие наблюдаемый эффект и приблизил ли эффект объявленную цель?</p>
+<h3 id="происхождение-и-трассировка">Происхождение и трассировка</h3>
+<p>W3C PROV предоставляет доменно-независимую модель entities, activities, agents, derivations и provenance bundles. OpenTelemetry предоставляет traces, spans, context, events, links и status. Glass Mind использует эти идеи как substrate, затем добавляет эпистемическую семантику, которой нет в общей трассировке: преддействийный forecast, falsifier, вердикты dynamics/goal/terminal, revision и claim ceiling.</p>
+<h3 id="словесная-рефлексия">Словесная рефлексия</h3>
+<p>Reflexion показывает, что языковые агенты могут улучшаться, сохраняя словесный feedback в episodic memory. Glass Mind принимает ценность рефлексии, но вводит более сильное временное правило: narrative не может задним числом стать forecast, предшествовавшим действию.</p>
+<h3 id="object-centric-world-models">Object-centric world models</h3>
+<p>C-SWM и Slot Attention мотивируют объектно- и отношенчески-центричные представления состояния. Glass Mind сохраняет детерминированные components и конкурирующие role hypotheses как свидетелей, а не делает learned slot model единственным источником истины.</p>
+<h3 id="факторизация-dynamics-и-goal">Факторизация dynamics и goal</h3>
+<p>Successor Features разделяют динамику среды и ценность reward/task. Glass Mind заимствует архитектурную факторизацию, не предполагая, что ARC-задачи обладают одинаковой динамикой: <code>dynamics supported</code> и <code>goal progress</code> являются отдельными вердиктами.</p>
+<h3 id="временная-абстракция">Временная абстракция</h3>
+<p>Option-Critic формализует options через initiation, internal policy и termination. Glass Mind использует этот контракт для типизированных символических опций независимо от того, обучаются ли они градиентным методом.</p>
+<h3 id="эпистемическое-исследование">Эпистемическое исследование</h3>
+<p>Plan2Explore выбирает действия ради ожидаемой будущей новизны с помощью world model. Glass Mind аналогично требует, чтобы probes различали явные конкурирующие модели; простая novelty по счётчику действий не считается information gain.</p>
+<h3 id="обучение-программ-и-сновидение">Обучение программ и сновидение</h3>
+<p>DreamCoder чередует решение программных задач с wake–sleep abstraction. Glass Mind принимает идею растущего языка мышления, но отказывается считать dreamed или replayed examples независимыми причинными доказательствами.</p>
+<hr/>
+<h2 id="12-угрозы-валидности">12. Угрозы валидности</h2>
+<h3 id="наблюдатель-может-изменить-наблюдаемую-систему">Наблюдатель может изменить наблюдаемую систему</h3>
+<p>Latency, memory pressure, scheduling или nondeterministic iteration могут изменить решение даже без явных полномочий. Поэтому parity observer-on/off является постоянным gate.</p>
+<h3 id="правки-source-могут-маскироваться-под-самоулучшение">Правки source могут маскироваться под самоулучшение</h3>
+<p>Улучшения между сессиями не доказывают learning, если между runs менялся код. Требуются paired experiments с идентичным source.</p>
+<h3 id="самоотчёт-может-создать-эпистемическое-эхо">Самоотчёт может создать эпистемическое эхо</h3>
+<p>Система не должна считать собственное объяснение независимой поддержкой гипотезы, которую она объясняет.</p>
+<h3 id="идентичность-игры-может-утечь-через-структуру">Идентичность игры может утечь через структуру</h3>
+<p>Удалить поле <code>game_id</code> недостаточно, если dimensions, palette, coordinates или morphology формируют неявный identifier. Нужны controls cross-morphology и same-appearance/different-mechanic.</p>
+<h3 id="память-может-стать-аутоиммунной">Память может стать аутоиммунной</h3>
+<p>Durable contradictions требуют scope по source, ontology, phase, goal, effect и recovery. No-effect evidence обычно должно снижать utility, а не создавать постоянный глобальный block.</p>
+<h3 id="полная-телеметрия-может-сохранить-неверную-ontology">Полная телеметрия может сохранить неверную ontology</h3>
+<p>Идеально записанная ошибочная интерпретация остаётся ошибочной. Glass Mind должен сохранять uncertainty, competing hypotheses и falsifiers.</p>
+<h3 id="операциональное-я-можно-ошибочно-принять-за-феноменальное-сознание">«Операциональное я» можно ошибочно принять за феноменальное сознание</h3>
+<p>Архитектура ничего не говорит о субъективном опыте. Она предоставляет фальсифицируемые доказательства наблюдения, атрибуции, контроля, объяснения и пересмотра.</p>
+<hr/>
+<h2 id="13-исследовательская-дорожная-карта">13. Исследовательская дорожная карта</h2>
+<h3 id="фаза-a-одно-я-один-причинный-шаг">Фаза A — одно «я», один причинный шаг</h3>
+<p>Соединить causal time ARC, graph run identity, Planner, Critic, action и sealed afterstate в одно событие с атрибуцией источникам.</p>
+<h3 id="фаза-b-опция-связанная-с-целью">Фаза B — опция, связанная с целью</h3>
+<p>Скомпилировать один проверенный transition motif в SemanticOption, потребляемую Planner, с преддействийным <code>expected_progress_predicate</code> и per-step falsifier.</p>
+<h3 id="фаза-c-один-осознанный-embodied-step">Фаза C — один осознанный embodied step</h3>
+<p>Вообразить несколько ветвей, исполнить один допущенный шаг и перекомпилировать программу по реальному состоянию после действия.</p>
+<h3 id="фаза-d-компетентность-стабильная-после-restart">Фаза D — компетентность, стабильная после restart</h3>
+<p>Сохранить семантическое обучение, связанное с source и ontology; доказать, что свежий процесс меняет решение без правок исходного кода и без overblocking соседних гипотез.</p>
+<h3 id="фаза-e-competence-envelope-для-новой-морфологии">Фаза E — competence envelope для новой морфологии</h3>
+<p>Повторно использовать, компоновать, проверять probe или abstain на новой морфологии. Сравнить с прямой эмпирической памятью и controls option-off.</p>
+<h3 id="фаза-f-ограниченный-научный-интеллект">Фаза F — ограниченный научный интеллект</h3>
+<p>Поддерживать конкурирующие причинные модели, выбирать различающие эксперименты, выращивать переиспользуемый DSL и переносить проверенные механизмы внутри ограниченного домена.</p>
+<p>Последняя фаза была бы содержательной формой автономного научного интеллекта в ARC-подобных мирах. Она всё ещё не устанавливала бы открытый AGI или сознание.</p>
+<hr/>
+<h2 id="14-заключение">14. Заключение</h2>
+<p>Glass Mind начинается со скромного утверждения: агент должен уметь доказать, чего он ожидал, что выбрал, что сделало его тело, что вернула реальность, где модель ошиблась, что изменилось внутри и чего он не наблюдал.</p>
+<p>Это утверждение приводит к строгой архитектуре:</p>
+<pre class="paper-code"><code class="language-text">Я ОЖИДАЮ    — запечатано до действия
+Я ВЫБИРАЮ   — атрибутировано Planner и Critic
+Я ДЕЛАЮ     — засвидетельствовано исполнительным субстратом
+Я НАБЛЮДАЮ  — замкнуто sealed afterstate
+Я ПЕРЕСМАТРИВАЮ — подтверждено изменением belief или strategy
+Я ГОВОРЮ    — спроецировано из той же причинной записи</code></pre>
+<p>Система не становится более властной лишь потому, что становится более самонаблюдающей. Наблюдатель остаётся наблюдателем. Рассказчик остаётся рассказчиком. Мир остаётся последним свидетелем того, что произошло.</p>
+<p>Следующий шаг — не больше интроспекции. Это превращение одного наблюдения в лучшую программу: малую фальсифицируемую опцию, скомпилированную из текущих ролей и гипотез механизмов, увиденную во сне при неопределённости, исполненную на один шаг и пересмотренную реальностью.</p>
+<blockquote><p><strong>Glass Mind не заявляет, что машина сознательна. Он доказывает, когда, как и в какой степени агент способен наблюдать, атрибутировать, объяснять и пересматривать собственное причинное поведение.</strong></p></blockquote>
+<hr/>
+<h2 id="литература">Литература</h2>
+<ol><li>Bongard, J., Zykov, V., &amp; Lipson, H. (2006). <em>Resilient Machines Through Continuous Self-Modeling</em>. Science 314(5802), 1118–1121. DOI: 10.1126/science.1133687.</li><li>Kahl, S., Wiese, S., Russwinkel, N., &amp; Kopp, S. (2021). <em>Towards autonomous artificial agents with an active self: modeling sense of control in situated action</em>. arXiv:2112.05577.</li><li>W3C. (2013). <em>PROV-DM: The PROV Data Model</em>.</li><li>OpenTelemetry. <em>Traces: spans, context, events, links, and status</em>.</li><li>Shinn, N. et al. (2023). <em>Reflexion: Language Agents with Verbal Reinforcement Learning</em>. arXiv:2303.11366.</li><li>Kipf, T., van der Pol, E., &amp; Welling, M. (2019). <em>Contrastive Learning of Structured World Models</em>. arXiv:1911.12247.</li><li>Locatello, F. et al. (2020). <em>Object-Centric Learning with Slot Attention</em>. arXiv:2006.15055.</li><li>Barreto, A. et al. (2016). <em>Successor Features for Transfer in Reinforcement Learning</em>. arXiv:1606.05312.</li><li>Bacon, P.-L., Harb, J., &amp; Precup, D. (2016). <em>The Option-Critic Architecture</em>. arXiv:1609.05140.</li><li>Sekar, R. et al. (2020). <em>Planning to Explore via Self-Supervised World Models</em>. arXiv:2005.05960.</li><li>Ellis, K. et al. (2020). <em>DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning</em>. arXiv:2006.08381.</li><li>Kalinin, V. / Colony. (2026). <em>ADR-298: Semantic Assembly — Self-Observation Packet</em> и связанные implementation notes, PRs #566–#569.</li></ol>
+<h3 id="примечания-по-реализации">Примечания по реализации</h3>
+<ul><li>PR #566 — evidence-bound SelfObservationPacket и громкое отсутствие.</li><li>PR #567 — проекция причинных событий ARC.</li><li>PR #568 — присоединение identity GraphConsciousnessObserver.</li><li>PR #569 — evidence-bound NLA voice и divergence DualSignature.</li><li>Внутренний вердикт ADR-298 DecisionGraph — узкая атрибуция причинного решения, не execution или solve authority.</li></ul></div>
+      </section>
+      <footer class="paper-provenance">
+        <p><strong>Статус:</strong> рабочий черновик · исследовательская архитектура, не доказательство сознания.</p>
+        <p><strong>Исходник:</strong> <a href="../papers/glass-mind-v0.1-draft-ru.md">скачать Markdown</a></p>
+      </footer>
+    </article>
+  </main>
+  <footer class="site-footer">mind.glass · Colony · Glass Mind · <a href="../papers/glass-mind-v0.1-draft-ru.md">Markdown-исходник</a> · <a href="https://github.com/tdesc/atma/blob/main/assets/culture/mind_glass_site/papers/glass-mind-v0.1-draft-ru.md" rel="noopener">GitHub</a></footer>
+  <script src="../shared/locale.js" data-locale="ru"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "schema": "mind_glass_asset_manifest.v1",
+  "claim_class": "illustration_only",
+  "hero": {
+    "id": "anatomy_of_a_thought",
+    "sketches": [
+      {
+        "id": "construction",
+        "bitmap": "assets/illustrations/illustrate-paper-hero-construction.jpg",
+        "claim_class": "illustration_only",
+        "lane": "/illustrate"
+      },
+      {
+        "id": "hatch_lift",
+        "bitmap": "assets/illustrations/illustrate-paper-hero-hatch-lift.jpg",
+        "claim_class": "illustration_only",
+        "lane": "/illustrate"
+      },
+      {
+        "id": "causal_memory",
+        "bitmap": "assets/illustrations/illustrate-paper-hero-causal-memory.jpg",
+        "claim_class": "illustration_only",
+        "lane": "/illustrate"
+      }
+    ],
+    "layers": [
+      "layers/construction.svg",
+      "layers/primary_contour.svg",
+      "layers/hatching.svg",
+      "layers/shadow_mass.svg",
+      "layers/causal_graph.svg",
+      "layers/memory_archive.svg"
+    ],
+    "film_plate": {
+      "id": "gate_film_storyboard_hd_v2",
+      "title": "Six-Gate Film Plate · HD",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "webp": "assets/gate-film-storyboard-hd-v2.webp"
+    },
+    "gate_plates": [
+      {"id": "gate_surface_hd_v1", "title": "Gate 01 · Surface · HD", "claim_class": "illustration_only", "lane": "/illustrate", "webp": "assets/illustrations/gate-surface-hd-v1.webp"},
+      {"id": "gate_form_hd_v1", "title": "Gate 02 · Form · HD", "claim_class": "illustration_only", "lane": "/illustrate", "webp": "assets/illustrations/gate-form-hd-v1.webp"},
+      {"id": "gate_finds_hd_v1", "title": "Gate 03 · Finds · HD", "claim_class": "illustration_only", "lane": "/illustrate", "webp": "assets/illustrations/gate-finds-hd-v1.webp"},
+      {"id": "gate_scar_hd_v1", "title": "Gate 04 · Scar · HD", "claim_class": "illustration_only", "lane": "/illustrate", "webp": "assets/illustrations/gate-scar-hd-v1.webp"},
+      {"id": "gate_glass_hd_v1", "title": "Gate 05 · Glass · HD", "claim_class": "illustration_only", "lane": "/illustrate", "webp": "assets/illustrations/gate-glass-hd-v1.webp"},
+      {"id": "gate_gap_hd_v1", "title": "Gate 06 · Might Not · HD", "claim_class": "illustration_only", "lane": "/illustrate", "webp": "assets/illustrations/gate-gap-hd-v1.webp"}
+    ],
+    "living_instrument_objects": [
+      {"id": "glass_mind_boundary", "title": "Boundary symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/boundary.svg"},
+      {"id": "glass_mind_observe", "title": "Observe symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/observe.svg"},
+      {"id": "glass_mind_model", "title": "Model symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/model.svg"},
+      {"id": "glass_mind_remember", "title": "Remember symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/remember.svg"},
+      {"id": "glass_mind_reflect", "title": "Reflect symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/reflect.svg"},
+      {"id": "glass_mind_select", "title": "Select symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/select.svg"},
+      {"id": "glass_mind_act", "title": "Act symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/act.svg"},
+      {"id": "glass_mind_afterstate", "title": "Afterstate symbol", "claim_class": "illustration_only", "source": "glass-mind-loop-hero-v2.png", "bitmap": "assets/illustrations/glass-mind-objects/afterstate.svg"}
+    ],
+    "paintvm_board": {
+      "id": "glass_mind_board_paintvm_v1",
+      "title": "Glass Mind phase board · PaintVM rendered",
+      "claim_class": "illustration_only",
+      "source": "assets/paintvm/glass-mind-board-v1.paintvm",
+      "bitmap": "assets/illustrations/glass-mind-board-paintvm-v1.png",
+      "renderer": "app.paintvm.runtime"
+    }
+  },
+  "english_mentat": [
+    {
+      "id": "ladder",
+      "title": "Six-Gate Ladder",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "bitmap": "assets/illustrations/illustrate-paper-english-mentat-ladder.jpg",
+      "hotspots": [
+        {"id": "g0", "label": "Survival", "rect": [0.1, 0.7, 0.2, 0.12], "lit": true},
+        {"id": "g1", "label": "First Light", "rect": [0.1, 0.58, 0.2, 0.1], "lit": false},
+        {"id": "g2", "label": "Foundation", "rect": [0.1, 0.46, 0.2, 0.1], "lit": false},
+        {"id": "g3", "label": "Momentum", "rect": [0.1, 0.34, 0.2, 0.1], "lit": false},
+        {"id": "g4", "label": "Independence", "rect": [0.1, 0.22, 0.2, 0.1], "lit": false},
+        {"id": "g5", "label": "Horizon", "rect": [0.1, 0.1, 0.2, 0.1], "lit": false}
+      ]
+    },
+    {
+      "id": "gate_exam",
+      "title": "Four-Skill Gate",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "bitmap": "assets/illustrations/illustrate-paper-english-mentat-gate-exam.jpg",
+      "hotspots": [
+        {"id": "vocab", "label": "Vocabulary", "rect": [0.05, 0.1, 0.2, 0.25]},
+        {"id": "grammar", "label": "Grammar", "rect": [0.75, 0.1, 0.2, 0.25]},
+        {"id": "reading", "label": "Reading", "rect": [0.05, 0.65, 0.2, 0.25]},
+        {"id": "writing", "label": "Writing", "rect": [0.75, 0.65, 0.2, 0.25]},
+        {"id": "seal", "label": "Uninked seal", "rect": [0.4, 0.4, 0.2, 0.2]}
+      ]
+    },
+    {
+      "id": "daily_loop",
+      "title": "25-Minute Loop",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "bitmap": "assets/illustrations/illustrate-paper-english-mentat-daily-loop.jpg",
+      "hotspots": [
+        {"id": "retrieve", "label": "Retrieve", "rect": [0.35, 0.05, 0.3, 0.15]},
+        {"id": "input", "label": "i+1 input", "rect": [0.7, 0.35, 0.2, 0.2]},
+        {"id": "produce", "label": "Produce", "rect": [0.35, 0.75, 0.3, 0.15]},
+        {"id": "receipt", "label": "Receipt", "rect": [0.05, 0.35, 0.2, 0.2]}
+      ]
+    },
+    {
+      "id": "honest_seal",
+      "title": "Honest Seal",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "bitmap": "assets/illustrations/illustrate-paper-english-mentat-honest-seal.jpg",
+      "hotspots": [
+        {"id": "diploma", "label": "Blank diploma", "rect": [0.1, 0.15, 0.35, 0.5]},
+        {"id": "ledger", "label": "Learner ledger", "rect": [0.55, 0.2, 0.35, 0.45]},
+        {"id": "stamp", "label": "Withheld stamp", "rect": [0.4, 0.7, 0.2, 0.15]}
+      ]
+    },
+    {
+      "id": "mentor_hero_hd_v1",
+      "title": "Mentor Hero · HD",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "webp": "assets/illustrations/mentor-hero-hd-v1.webp"
+    },
+    {
+      "id": "mentor_lesson_loop_hd_v1",
+      "title": "Lesson Loop · HD",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "webp": "assets/illustrations/mentor-lesson-loop-hd-v1.webp"
+    },
+    {
+      "id": "mentor_society_cabinet_hd_v1",
+      "title": "Society Cabinet · HD",
+      "claim_class": "illustration_only",
+      "lane": "/illustrate",
+      "webp": "assets/illustrations/mentor-society-cabinet-hd-v1.webp"
+    }
+  ]
+}

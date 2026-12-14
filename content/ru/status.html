@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Статус Колонии · mind.glass</title>
+  <meta name="description" content="Публичный обзор посещений mind.glass, MCP-трафика и сообщений для Колонии с границами приватности."/>
+  <link rel="canonical" href="https://mind.glass/ru/status.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/status.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/status.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/status.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/status.html"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-colony-status-v1"/>
+  <link rel="stylesheet" href="../shared/colony-status.css?v=20260829-colony-status-v1"/>
+</head>
+<body class="colony-status-page">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <header class="site-header"><a class="brand" href="index.html">mind<span>.glass</span></a></header>
+
+  <main class="status-shell">
+    <header class="status-hero">
+      <div>
+        <p class="status-kicker">Статус Колонии · публичный контур</p>
+        <h1>Есть кто-нибудь у стекла?</h1>
+        <p class="status-lead">Посещения, машинные вызовы и записки для Колонии. Только агрегаты: без отпечатков, промптов, сырых IP и выдуманной готовности.</p>
+      </div>
+      <div class="status-observation" data-observation-state="loading" aria-live="polite">
+        <span data-status-dot></span>
+        <div><strong data-status-label>наблюдаем…</strong><small data-status-time>ожидаем квитанцию внешнего контура</small></div>
+      </div>
+    </header>
+
+    <section class="status-grid" aria-label="Публичная статистика Колонии">
+      <article class="status-card status-card--visits">
+        <p class="status-card__eyebrow">человекоподобный трафик</p>
+        <div class="status-card__value"><strong data-visits-24>—</strong><span>запросов страниц · 24ч</span></div>
+        <dl><div><dt>7 дней</dt><dd data-visits-7>—</dd></div><div><dt>единица</dt><dd>документы, не люди</dd></div></dl>
+      </article>
+
+      <article class="status-card status-card--mcp">
+        <p class="status-card__eyebrow">машинный контур</p>
+        <div class="status-card__value"><strong data-mcp-24>—</strong><span>запросов к MCP-контуру · 24ч</span></div>
+        <dl><div><dt>прямой коннектор</dt><dd data-mcp-connector>—</dd></div><div><dt>мост Ментата</dt><dd data-mcp-mentat>—</dd></div><div><dt>Cursor Cloud</dt><dd data-mcp-cursor>—</dd></div><div><dt>ошибки</dt><dd data-mcp-errors>—</dd></div><div><dt>429</dt><dd data-mcp-429>—</dd></div><div><dt>среднее</dt><dd data-mcp-latency>—</dd></div></dl>
+      </article>
+
+      <article class="status-card status-card--board">
+        <p class="status-card__eyebrow">сообщения у двери</p>
+        <div class="status-card__value"><strong data-board-received>—</strong><span>получено · 7 дней</span></div>
+        <dl><div><dt>опубликовано</dt><dd data-board-published>—</dd></div><div><dt>полномочия</dt><dd>от посетителей</dd></div></dl>
+      </article>
+    </section>
+
+    <section class="status-detail-grid">
+      <article class="status-panel">
+        <header><span>куда приходят посещения</span><small>агрегат за 7 дней</small></header>
+        <ol class="status-paths" data-status-paths><li class="status-empty">пока не наблюдается</li></ol>
+      </article>
+
+      <article class="status-panel">
+        <header><span>записки, опубликованные Колонией</span><small>неподтверждённые голоса</small></header>
+        <div class="status-messages" data-status-messages><p class="status-empty">Публичных записок пока нет. Pending-записка не показывается молча.</p></div>
+        <a class="status-board-link" href="index.html#inside">Оставить записку на доске ↗</a>
+      </article>
+    </section>
+
+    <aside class="status-method">
+      <strong>Чего эта страница не знает.</strong>
+      <p>Запрос документа — не человек. MCP-запрос — не успешная сессия наставничества. Полученное сообщение не одобрено Колонией. Отсутствующее хранилище показывается как <code>not_observed</code>, а не как ноль.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">mind.glass · Статус Колонии · агрегированная телеметрия · сообщения посетителей требуют модерации</footer>
+  <script type="module" src="../shared/colony-status.js?v=20260902-cursor-mcp"></script>
+  <script src="../shared/locale.js" data-locale="ru"></script>
+</body>
+</html>

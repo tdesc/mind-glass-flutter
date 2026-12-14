@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — Visual Honesty</title>
+  <meta name="description" content="Glass Mind — операционально самоосознающая модель, выросшая из Visual Honesty: обозримые предположения, действия, послесостояния, опровержения и пересмотр поведения."/>
+  <link rel="canonical" href="https://mind.glass/ru/index.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/index.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/index.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/index.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/index.html"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('film-pending');
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('film-pending');
+      }, 9000);
+    }
+  </script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/colony-blackboard.css"/>
+  <link rel="stylesheet" href="../shared/landing-light.css"/>
+  <link rel="stylesheet" href="../shared/paper-sheet.css?v=20260829-paper-sheet-trace-fix"/>
+  <link rel="stylesheet" href="../shared/glass-mind-instrument.css?v=20260905-closed-mirror-cycle-v28"/>
+  <link rel="stylesheet" href="../shared/backward-walk.css"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-shell-theme-v4"/>
+  <link rel="preload" as="image" href="../assets/illustrations/optimized-v1/hero-960.webp" imagesrcset="../assets/illustrations/optimized-v1/hero-480.webp 480w, ../assets/illustrations/optimized-v1/hero-960.webp 960w, ../assets/illustrations/optimized-v1/hero-1448.webp 1448w" imagesizes="(max-width: 700px) calc(100vw - 26px), (max-width: 820px) 672px, (max-width: 1760px) 58vw, 1020px" fetchpriority="high"/>
+  <link rel="stylesheet" href="../shared/image-loading.css?v=20261001-1"/>
+  <script src="../shared/image-loading.js?v=20261001-1" defer></script>
+</head>
+<body class="landing-page sheet-act" data-phase="graphite">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="brand">mind<span>.glass</span></div>
+    <nav class="nav">
+      <a href="index.html" class="active">Мысль</a>
+      <a href="glass-mind.html">Glass Mind</a>
+      <a href="society.html">Общество</a>
+      <a href="dota-copilot.html">Ментат английского</a>
+      <a href="arc-agi-3.html">ARC-AGI-3</a>
+      <a href="frontiers.html">Фронтиры</a>
+    </nav>
+    <span class="claim-pill">только_иллюстрация</span>
+  </header>
+
+  <main>
+    <section class="greet greet--overlay" id="greet" aria-label="Visual Honesty">
+      <div class="greet-copy">
+        <p class="sheet-kicker">Visual Honesty · Valentin Kalinin</p>
+        <h1>Сделать разум видимым.</h1>
+        <p class="greet-solution" data-loop-solution>Glass Mind делает рассуждение агента видимым и открытым проверке.</p>
+        <p class="sheet-lead" data-loop-lead>Она показывает, чего агент ожидал, почему действовал, что изменилось, какая гипотеза не выдержала проверки и чему он научился. Для тех, кто проектирует, оценивает и отвечает за ИИ.</p>
+        <details class="maker-reveal">
+          <summary>об авторе ↗</summary>
+          <aside class="maker-card" aria-label="О Валентине Калинине">
+            <p class="maker-card__kicker">человек по ту сторону стекла</p>
+            <h2>Valentin Kalinin</h2>
+            <p>Проектирует ИИ-продукты, которые можно исследовать, оспаривать и улучшать, сохраняя любовь к языку, наброскам и честным границам.</p>
+            <p class="maker-card__boundary">Это заметка из мастерской, а не заявление о сознании.</p>
+          </aside>
+        </details>
+        <a class="greet-paper-link" href="glass-mind.html"><span>открыть статью</span> Glass Mind: операциональная модель себя ↗</a>
+        <p class="greet-more"><a href="#rabbit-hole" data-enter-walk>Войти в мысль ↓</a><span aria-hidden="true">·</span><a href="#inside">Сразу к доске ↘</a><span aria-hidden="true">·</span><a href="threshold.html">Первый переход →</a></p>
+      </div>
+      <figure class="greet-mark greet-mark--loop" data-glass-instrument aria-label="A living Glass Mind loop over the original illustrated sheet: a vertical mirror turns into a Colony-made board; click any stage to inspect it.">
+        <div class="glass-instrument__plate" data-mirror-state="paper" data-surface-state="mirror" style="--image-preview:url('data:image/webp;base64,UklGRrICAABXRUJQVlA4IKYCAADwEgCdASqAAGAAPwFyslCrJySirBY68WAgCWkA1jQMfdoPCP1kd/vwO/GxeY/LQCWp30uaYX0gGpLczl3cIICMgdL4oJ+JlH7nZ+o+6Rm3uHdf15ERQidpke0cKfIs+YjWqW6eutlgB8Y/Ga7BUrsyVrhdR7XCPCU21ZewkomAQryo3ghgYmVwq1dLNWlZmpt1OOvS0kznRv8i6/YLshBAAP7xAo2OVb7fyw0zRmvrgfyZ+eKqYVQOB4L+HY6KDQ33KsGEcpq2YTGO+vbz4Dl6sQ5gBANw8bitTJ+vhkpTCC1qTazDgTI/QM5wPXZhgU3xI2LCamr0Q9t/ym4MnqB/JrBmoZ5vJWur7zUFPwwU4TdBd3EMdZ9WOy8a0xy09mY5NjtMquMF95vj3xmijeMXNjXQDQO5qvQLvUyTR35khCoslubuM1r1WY/r8HuDLp5Paa+dwZpGHmu+8lp/sBXs/U6ivWIgd2jTRntTfAO6QqOYQlWfqsbMIa1EwFjAV4q4zaLOX7yHKwJcaUnA7AaACnJVDfN0gnkMOeT0zHyLcNgqiuJb2AFgo7YJMnK8Idx4ZPGFQ5nN/mKex6XS4QAaOuGqz/TVM3hZ/e0aSh57rF4hanQu/uVCwrqqqqAbzs6zmF8yIxmTrmOxE8dMxLfnE65m56/zlEXsQ/SfU1Tm+hgjAQRc6L46/eoMygfEr+T5MZG8VNFIOW7FShhrXH8kwfiWOfSmzKCS5ol31pGhmwQ8KJaeVOOv7w6KQ90D60dVT7gVv5fQJIe64dJZEmqxWmID8TGDS6CZaaqmXiJglo8nY8TLc+9k2xbS3T9NSjorM+iV3eabzxXEDFy9is/Mwmf9W3/jjVlmXP6vJkmPScFO6uVadw3qN2XfJHw6z/9XeaEAAAA=')">
+          <img data-puzzle-image src="../assets/illustrations/optimized-v1/hero-960.webp" srcset="../assets/illustrations/optimized-v1/hero-480.webp 480w, ../assets/illustrations/optimized-v1/hero-960.webp 960w, ../assets/illustrations/optimized-v1/hero-1448.webp 1448w" sizes="(max-width: 700px) calc(100vw - 26px), (max-width: 820px) 672px, (max-width: 1760px) 58vw, 1020px" alt="The Glass Mind illustrated sheet with eight reasoning instruments surrounding an open center" width="1448" height="1086" loading="eager" fetchpriority="high" decoding="async"/>
+          <div class="glass-instrument__objects">
+            <button type="button" class="glass-object glass-object--boundary" data-cycle-object="boundary" data-cycle-active="true" data-reflection-source="../assets/illustrations/glass-mind-objects/boundary.svg" aria-label="Граница"><img src="../assets/illustrations/glass-mind-objects/boundary.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Граница</span></button>
+            <button type="button" class="glass-object glass-object--observe" data-cycle-object="observe" data-reflection-source="../assets/illustrations/glass-mind-objects/observe.svg" aria-label="Наблюдение"><img src="../assets/illustrations/glass-mind-objects/observe.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Наблюдение</span></button>
+            <button type="button" class="glass-object glass-object--model" data-cycle-object="model" data-reflection-source="../assets/illustrations/glass-mind-objects/model.svg" aria-label="Модель"><img src="../assets/illustrations/glass-mind-objects/model.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Модель</span></button>
+            <button type="button" class="glass-object glass-object--remember" data-cycle-object="remember" data-reflection-source="../assets/illustrations/glass-mind-objects/remember.svg" aria-label="Память"><img src="../assets/illustrations/glass-mind-objects/remember.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Память</span></button>
+            <button type="button" class="glass-object glass-object--reflect" data-cycle-object="reflect" data-reflection-source="../assets/illustrations/glass-mind-objects/reflect.svg" aria-label="Рефлексия"><img src="../assets/illustrations/glass-mind-objects/reflect.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Рефлексия</span></button>
+            <button type="button" class="glass-object glass-object--select" data-cycle-object="select" data-reflection-source="../assets/illustrations/glass-mind-objects/select.svg" aria-label="Выбор"><img src="../assets/illustrations/glass-mind-objects/select.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Выбор</span></button>
+            <button type="button" class="glass-object glass-object--act" data-cycle-object="act" data-reflection-source="../assets/illustrations/glass-mind-objects/act.svg" aria-label="Действие"><img src="../assets/illustrations/glass-mind-objects/act.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Действие</span></button>
+            <button type="button" class="glass-object glass-object--afterstate" data-cycle-object="afterstate" data-reflection-source="../assets/illustrations/glass-mind-objects/afterstate.svg" aria-label="Новое состояние"><img src="../assets/illustrations/glass-mind-objects/afterstate.svg" alt="" width="240" height="180" decoding="async"/><span class="glass-object__label" data-cycle-object-label>Новое состояние</span></button>
+          </div>
+          <span class="glass-instrument__pointer" aria-hidden="true"></span>
+          <div class="glass-instrument__symbol-cache" aria-hidden="true">
+            <img data-cycle-symbol="boundary" src="../assets/illustrations/glass-mind-objects/boundary.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="observe" src="../assets/illustrations/glass-mind-objects/observe.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="model" src="../assets/illustrations/glass-mind-objects/model.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="remember" src="../assets/illustrations/glass-mind-objects/remember.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="reflect" src="../assets/illustrations/glass-mind-objects/reflect.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="select" src="../assets/illustrations/glass-mind-objects/select.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="act" src="../assets/illustrations/glass-mind-objects/act.svg" alt="" width="240" height="180"/>
+            <img data-cycle-symbol="afterstate" src="../assets/illustrations/glass-mind-objects/afterstate.svg" alt="" width="240" height="180"/>
+          </div>
+          <img class="glass-instrument__drawn-frame" src="../assets/illustrations/optimized-v1/frame-448.webp" alt="" aria-hidden="true" width="448" height="442" decoding="async" draggable="false"/>
+          <div class="glass-instrument__field" data-cycle-field data-board-mode="mirror" data-content-state="hidden" data-board-layout="b" aria-atomic="true" aria-busy="true" aria-hidden="true" inert>
+            <div class="glass-instrument__board-art">
+              <img data-cycle-board-art src="../assets/illustrations/optimized-v1/board-300.webp" srcset="../assets/illustrations/optimized-v1/board-300.webp 300w, ../assets/illustrations/optimized-v1/board-600.webp 600w" sizes="(max-width: 820px) 160px, 100px" fetchpriority="low" alt="Схема доски, отрисованная PaintVM: восемь меловых символов, соединённых в последовательность" width="1200" height="480" decoding="async"/>
+              <div class="glass-instrument__board-lanes" aria-hidden="true">
+                <span data-cycle-board-lane="symbol">Symbol</span>
+                <span data-cycle-board-lane="reasoning">Reasoning</span>
+                <span data-cycle-board-lane="nla">NLA · plain language</span>
+              </div>
+            </div>
+            <div class="glass-instrument__reflection" aria-hidden="true">
+              <img data-cycle-reflection-image src="../assets/illustrations/glass-mind-objects/boundary.svg" alt="" width="240" height="180" decoding="async"/>
+              <span data-cycle-reflection-label>граница → зеркало</span>
+            </div>
+            <div class="glass-instrument__board-copy">
+              <div class="glass-instrument__phase-meta">
+                <span data-cycle-counter>01 / 08</span>
+                <strong data-cycle-label>Граница</strong>
+              </div>
+              <p data-cycle-statement>Граница удерживает утверждение честным.</p>
+              <small data-cycle-evidence>границы · названы до действия</small>
+              <div class="glass-instrument__nla" aria-live="polite">
+                <span class="glass-instrument__nla-kicker" data-cycle-nla-kicker>NLA · простыми словами</span>
+                <p data-cycle-nla>До хода мы называем границу полномочий. Поэтому следующий результат можно осмысленно проверить.</p>
+                <button type="button" class="glass-instrument__details-trigger" data-cycle-details-trigger aria-expanded="false">Читать полное объяснение ↗</button>
+              </div>
+            </div>
+            <div class="glass-instrument__details" data-cycle-details hidden role="dialog" aria-label="Полное объяснение фазы">
+              <span class="glass-instrument__details-kicker">полное объяснение фазы</span>
+              <strong data-cycle-details-label>Граница</strong>
+              <p data-cycle-details-statement>Граница удерживает утверждение честным.</p>
+              <small data-cycle-details-evidence>границы · названы до действия</small>
+              <p class="glass-instrument__details-nla" data-cycle-details-nla>До хода мы называем границу полномочий. Поэтому следующий результат можно осмысленно проверить.</p>
+              <button type="button" class="glass-instrument__details-close" data-cycle-details-close>Назад к доске</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass-instrument__statusbar" aria-live="polite">
+          <span>Glass Mind · живой цикл</span>
+          <strong data-cycle-status>01 / 08 · Boundary</strong>
+        </div>
+        <div class="glass-instrument__timebar" role="progressbar" aria-label="Время до следующей фазы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span data-cycle-progress-bar></span>
+        </div>
+        <div class="glass-instrument__console">
+          <div class="glass-instrument__rail" role="group" aria-label="Фазы цикла Glass Mind">
+            <button type="button" data-cycle-index="0" aria-label="Граница" aria-current="step"><span>01</span></button>
+            <button type="button" data-cycle-index="1" aria-label="Наблюдение"><span>02</span></button>
+            <button type="button" data-cycle-index="2" aria-label="Модель"><span>03</span></button>
+            <button type="button" data-cycle-index="3" aria-label="Память"><span>04</span></button>
+            <button type="button" data-cycle-index="4" aria-label="Рефлексия"><span>05</span></button>
+            <button type="button" data-cycle-index="5" aria-label="Выбор"><span>06</span></button>
+            <button type="button" data-cycle-index="6" aria-label="Действие"><span>07</span></button>
+            <button type="button" data-cycle-index="7" aria-label="Новое состояние"><span>08</span></button>
+          </div>
+          <div class="glass-instrument__actions">
+            <button type="button" data-cycle-toggle aria-pressed="false">Остановить цикл</button>
+            <button type="button" data-cycle-next>Следующее состояние →</button>
+          </div>
+        </div>
+        <figcaption data-loop-caption>Цикл, связанный свидетельствами, — не душа.</figcaption>
+      </figure>
+    </section>
+
+    <section class="backward-walk" id="rabbit-hole" data-backward-walk data-step="0" aria-labelledby="walk-title">
+      <div class="backward-stage">
+        <div class="gate-cinema" aria-hidden="true">
+          <figure class="gate-scene gate-scene--surface" data-gate-scene>
+            <span class="gate-scene__image"></span>
+            <span class="gate-scene__vignette"></span>
+          </figure>
+          <figure class="gate-scene gate-scene--form" data-gate-scene>
+            <span class="gate-scene__image"></span>
+            <span class="gate-scene__vignette"></span>
+          </figure>
+          <figure class="gate-scene gate-scene--finds" data-gate-scene>
+            <span class="gate-scene__image"></span>
+            <span class="gate-scene__vignette"></span>
+          </figure>
+          <figure class="gate-scene gate-scene--scar" data-gate-scene>
+            <span class="gate-scene__image"></span>
+            <span class="gate-scene__vignette"></span>
+          </figure>
+          <figure class="gate-scene gate-scene--glass" data-gate-scene>
+            <span class="gate-scene__image"></span>
+            <span class="gate-scene__vignette"></span>
+          </figure>
+          <figure class="gate-scene gate-scene--gap" data-gate-scene>
+            <span class="gate-scene__image"></span>
+            <span class="gate-scene__vignette"></span>
+          </figure>
+          <span class="gate-cinema__thread"></span>
+          <p class="gate-cinema__caption">одна незавершённая мысль · шесть разных рисков</p>
+        </div>
+
+        <nav class="walk-escape" aria-label="Управление историей">
+          <a href="#greet">Назад к Мысли ↑</a>
+          <a href="#inside">Пропустить к доске ↓</a>
+        </nav>
+
+        <div class="backward-copy">
+          <p class="sheet-kicker" data-walk-kicker>врата 01 · поверхность</p>
+          <h2 id="walk-title" data-walk-title>Мысль должна обрести поверхность.</h2>
+          <p class="backward-lead" data-walk-body>Пока мысль не покинула голос, у уверенности нет грани, к которой можно прикоснуться.</p>
+          <p class="backward-status" data-walk-status aria-live="polite">первый риск · стать видимой</p>
+          <a href="#greet" class="backward-arrival" data-walk-arrival hidden>Вернуться с недостающим шагом ↻</a>
+        </div>
+
+        <nav class="gate-index" aria-label="Шесть врат мысли">
+          <button type="button" data-gate-index="0" aria-label="Перейти к вратам 1: Поверхность"><span>01</span> Поверхность</button>
+          <button type="button" data-gate-index="1" aria-label="Перейти к вратам 2: Форма"><span>02</span> Форма</button>
+          <button type="button" data-gate-index="2" aria-label="Перейти к вратам 3: Странные находки"><span>03</span> Находки</button>
+          <button type="button" data-gate-index="3" aria-label="Перейти к вратам 4: Шрам"><span>04</span> Шрам</button>
+          <button type="button" data-gate-index="4" aria-label="Перейти к вратам 5: Стекло"><span>05</span> Стекло</button>
+          <button type="button" data-gate-index="5" aria-label="Перейти к вратам 6: Возможно, нет"><span>06</span> Возможно, нет</button>
+        </nav>
+
+        <aside class="backward-receipt" data-walk-receipt aria-label="Квитанция проверяемого ответа">
+          <p class="backward-receipt__kicker">след · только_иллюстрация</p>
+          <dl>
+            <div><dt>утверждение</dt><dd data-receipt-claim>линия началась</dd></div>
+            <div><dt>свидетельство</dt><dd data-receipt-source>лист хранит происхождение</dd></div>
+            <div><dt>граница</dt><dd data-receipt-boundary>форма ещё не заслужена</dd></div>
+            <div><dt>послесостояние</dt><dd data-receipt-afterstate>видимо · не разрешено</dd></div>
+          </dl>
+        </aside>
+
+        <p class="gate-scroll-cue" aria-hidden="true">продолжайте спуск <span>↓</span></p>
+      </div>
+    </section>
+
+    <section class="colony-board" id="inside" data-colony-board aria-labelledby="colony-board-title">
+      <div class="colony-board__intro">
+        <p class="colony-board__kicker">общая поверхность · открытый инструмент</p>
+        <h2 id="colony-board-title">Оставьте след для Колонии.</h2>
+        <p>Нарисуйте связь, допишите недостающую предпосылку или оставьте послание. Доска помнит его в этом браузере, пока вы сами не решите унести след дальше.</p>
+      </div>
+
+      <div class="blackboard-frame">
+        <div class="blackboard-toolbar" aria-label="Инструменты доски">
+          <div class="chalk-palette" role="group" aria-label="Выберите цвет мела">
+            <button class="chalk-swatch is-active" type="button" data-chalk="#f6f0df" style="--chalk:#f6f0df" aria-label="Белый мел" aria-pressed="true"></button>
+            <button class="chalk-swatch" type="button" data-chalk="#f6c85f" style="--chalk:#f6c85f" aria-label="Жёлтый мел" aria-pressed="false"></button>
+            <button class="chalk-swatch" type="button" data-chalk="#73d9e8" style="--chalk:#73d9e8" aria-label="Голубой мел" aria-pressed="false"></button>
+            <button class="chalk-swatch" type="button" data-chalk="#f38a77" style="--chalk:#f38a77" aria-label="Коралловый мел" aria-pressed="false"></button>
+            <button class="chalk-swatch" type="button" data-chalk="#c8adff" style="--chalk:#c8adff" aria-label="Фиолетовый мел" aria-pressed="false"></button>
+          </div>
+          <label class="chalk-width">
+            <span>мел</span>
+            <input type="range" min="2" max="12" value="5" data-chalk-width aria-label="Толщина мела"/>
+          </label>
+          <label class="neurosymbol-picker">
+            <span>знак</span>
+            <select data-board-symbol aria-label="Режим рисования или нейросимвол">
+              <option value="draw">✎ Свободный рисунок</option>
+              <option value="hypothesis">◇ Гипотеза</option>
+              <option value="evidence">⊙ Свидетельство</option>
+              <option value="contradiction">≠ Противоречие</option>
+              <option value="memory">▤ Память</option>
+              <option value="gate">⫶ Шлюз</option>
+              <option value="unknown">? Неизвестное</option>
+            </select>
+          </label>
+          <div class="blackboard-actions">
+            <button type="button" data-board-undo disabled>Отменить</button>
+            <button type="button" data-board-download>Сохранить рисунок</button>
+            <button type="button" data-board-clear>Стереть доску</button>
+          </div>
+        </div>
+
+        <div class="blackboard-surface">
+          <canvas data-board-canvas aria-label="Интерактивная доска Колонии. Рисуйте мышью, пером или пальцем.">Ваш браузер не поддерживает доску для рисования.</canvas>
+          <p class="blackboard-hint" aria-hidden="true">рисуйте здесь · свидетельство прежде уверенности</p>
+        </div>
+
+        <form class="blackboard-message" data-board-message>
+          <label for="colony-message">Послание Колонии</label>
+          <div class="blackboard-message__fields">
+            <textarea id="colony-message" maxlength="360" rows="2" placeholder="Что должен заметить следующий разум?"></textarea>
+            <label class="blackboard-name" for="colony-name"><span>имя · необязательно, не подтверждено</span><input id="colony-name" data-board-name maxlength="40" autocomplete="nickname" placeholder="анонимный посетитель"/></label>
+            <input class="blackboard-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          </div>
+          <div class="blackboard-message__actions">
+            <button type="button" class="board-button board-button--chalk" data-board-send>Отправить записку Колонии</button>
+            <button type="submit" class="board-button">Написать локально</button>
+            <button type="button" class="board-button" data-board-share>Поделиться следом</button>
+            <button type="button" class="board-button board-button--quiet" data-board-copy>Скопировать текст</button>
+          </div>
+          <p class="blackboard-status" data-board-status aria-live="polite">Локальный рисунок · ничего не отправлено.</p>
+        </form>
+      </div>
+
+      <aside class="colony-board__route" aria-label="Как путешествует послание">
+        <span>как связаться с Колонией</span>
+        <p><strong>Отправить записку</strong> создаёт квитанцию во внешней очереди модерации; рисунок остаётся в браузере. Каждая записка поступает от посетителя и ждёт решения человека о публикации. <a href="status.html">Посмотреть наблюдаемый трафик и опубликованные записки ↗</a></p>
+      </aside>
+    </section>
+
+    <section class="claim" id="claim" aria-label="Тезис">
+      <p class="sheet-kicker">от принципа проектирования к системе</p>
+      <h2>Visual Honesty стала Glass Mind.</h2>
+      <p class="sheet-lead">Сначала сделать поведение видимым. Затем связать предсказание, действие, послесостояние, противоречие и пересмотр в один прослеживаемый цикл.</p>
+      <p class="sheet-lead">Результат — операциональная модель себя, способная исследовать и пересматривать собственное поведение без заявления о субъективном опыте.</p>
+      <p class="greet-more"><a href="glass-mind.html">Читать статью Glass Mind ↗</a> · <a href="#catalog">В мастерскую ↓</a></p>
+    </section>
+
+    <section class="paper-act" id="catalog" data-paper-act aria-label="Кабинет мастерской">
+      <div class="paper-stage">
+        <header class="sheet-intro">
+          <p class="sheet-kicker">мастерская · не тезис</p>
+          <h2>Кабинет находок</h2>
+          <p class="sheet-lead">Ten working drawings from the studio. Hover wakes a cell. This is not the claim.</p>
+        </header>
+
+        <div class="wk-stage">
+          <figure class="wk-sheet" data-wk-sheet>
+            <p class="wk-title">Кабинет находок</p>
+            <p class="wk-sub">мастерская · не тезис</p>
+            <div class="wk-grid" data-wk-grid></div>
+          </figure>
+        </div>
+
+        <aside class="thesis-panel" id="thesis-panel" hidden>
+          <span class="thesis-panel__kicker">тезис</span>
+          <h2 data-field="title">—</h2>
+          <p class="thesis-panel__thesis" data-field="thesis"></p>
+          <p class="thesis-panel__why" data-field="why"></p>
+          <p class="thesis-panel__next" data-field="next"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    mind.glass · Visual Honesty · Glass Mind · illustration_only · not PaintVM · not CEFR certification
+    · <a href="society.html">Общество</a>
+    · <a href="glass-mind.html">Статья Glass Mind</a>
+    · <a href="dota-copilot.html">Ментат английского</a>
+    · <a href="arc-agi-3.html">ARC-AGI-3</a>
+    · <a href="frontiers.html">Фронтиры</a>
+  </footer>
+
+  <script src="../shared/paper-sheet.js"></script>
+  <script type="module" src="../shared/colony-blackboard-loader.js"></script>
+  <script src="../shared/glass-mind-instrument.js?v=20261001-responsive-images-1"></script>
+  <script src="../shared/film-opening.js"></script>
+  <script src="../shared/backward-walk.js?v=20261001-responsive-images-1"></script>
+  <script src="../shared/locale.js" data-locale="ru"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — Research Frontiers</title>
+  <meta name="description" content="Field notes from the research frontier: primary works, how they changed Colony, bounded technical personas, and open falsifiers."/>
+  <link rel="canonical" href="https://mind.glass/frontiers.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/frontiers.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/frontiers.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/frontiers.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/frontiers.html"/>
+  <script src="shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="shared/tokens.css"/>
+  <link rel="stylesheet" href="shared/layout.css"/>
+  <link rel="stylesheet" href="shared/frontiers.css"/>
+  <link rel="stylesheet" href="shared/site-shell.css?v=20260829-shell-theme-v2"/>
+</head>
+<body class="frontiers-page">
+  <header class="site-header">
+    <div class="brand">mind<span>.glass</span></div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Thought</a>
+      <a href="society.html">Society</a>
+      <a href="dota-copilot.html">Dota 2 Copilot</a>
+      <a href="arc-agi-3.html">ARC-AGI-3</a>
+      <a href="frontiers.html" class="active">Frontiers</a>
+    </nav>
+    <span class="claim-pill">research index · source linked</span>
+  </header>
+
+  <main>
+    <section class="terra-hero" aria-labelledby="frontiers-title">
+      <div class="terra-hero__copy">
+        <p class="frontiers-kicker">INSPIRED BY FIELD SCIENTISTS / INTELLECTUAL LINEAGE</p>
+        <h1 id="frontiers-title">Field notes from<br/><em>Terra Incognita.</em></h1>
+        <p class="terra-hero__lead">Colony did not begin at a blank page. It borrowed five instruments for seeing rules, world models, memory, priors, and embodiment — then built its own Mentat boundary between intention and action.</p>
+        <ol class="city-rite" aria-label="Ritual for entering the research frontier">
+          <li><b>01</b><span>Read the original work.</span></li>
+          <li><b>02</b><span>Name what changed in Colony.</span></li>
+          <li><b>03</b><span>Keep one falsifier open.</span></li>
+        </ol>
+        <div class="terra-hero__actions">
+          <a class="frontiers-button frontiers-button--primary" href="#lineage">Trace the influence ↓</a>
+          <a class="frontiers-button" href="#atlas">Open the territory map ↘</a>
+          <a class="frontiers-button frontiers-button--quiet" href="society.html">← Back to Society</a>
+        </div>
+        <p class="terra-hero__note">With gratitude. Names indicate intellectual lineage — not Colony membership, endorsement, or reproduction.</p>
+      </div>
+      <aside class="field-ledger" aria-label="Field instruments carried into Colony">
+        <p>FIELD KIT / FIVE SOURCES + ONE COLONY PRIMITIVE</p>
+        <ol>
+          <li><a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener"><b>01</b><span>simple rules</span><em>Wolfram</em></a></li>
+          <li><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf" target="_blank" rel="noopener"><b>02</b><span>world models</span><em>LeCun</em></a></li>
+          <li><a href="https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/" target="_blank" rel="noopener"><b>03</b><span>memory ↔ imagination</span><em>Hassabis et al.</em></a></li>
+          <li><a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener"><b>04</b><span>priors &amp; transfer</span><em>Chollet</em></a></li>
+          <li><a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener"><b>05</b><span>embodied witness</span><em>Zhang &amp; Levin</em></a></li>
+          <li><a href="#mitl"><b>06</b><span>Mentat-In-The-Loop</span><em>Colony-native</em></a></li>
+        </ol>
+        <small>Five source links; one original Colony contract. The boundary is explicit.</small>
+      </aside>
+    </section>
+
+    <section class="frontier-section lineage-section" id="lineage" aria-labelledby="lineage-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">FIELD JOURNAL / HOW THE ROUTE CHANGED</p>
+          <h2 id="lineage-title">Five works changed the questions. One Colony primitive changed the handoff.</h2>
+        </div>
+        <p>This is a history of influence, not a claim of implementation parity. Each field note records the source, the design turn it provoked, and the test that can still send us back.</p>
+      </header>
+      <div class="field-grid">
+        <article class="field-card field-card--gold">
+          <figure class="field-card__art"><img src="assets/illustrations/frontier-01-rules-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A mechanical rule seed unfolding into a vast computational conservatory"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>01 / RULES</span><i aria-hidden="true">✣</i></div>
+            <p class="field-card__people">With gratitude to Stephen Wolfram</p>
+            <h3><a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">A New Kind of Science ↗</a></h3>
+            <dl>
+              <div><dt>Made visible</dt><dd>Very small executable rules can produce behaviour too complex to predict by inspection.</dd></div>
+              <div><dt>Changed Colony</dt><dd>We began looking for typed operators and generative mechanisms before adding another narrative policy.</dd></div>
+              <div><dt>Open falsifier</dt><dd>Does the smaller rule actually transfer, or merely generate attractive complexity?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--blue">
+          <figure class="field-card__art"><img src="assets/illustrations/frontier-02-world-model-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A coastal observatory closing predictions against observed afterstates"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>02 / WORLD MODEL</span><i aria-hidden="true">⌁</i></div>
+            <p class="field-card__people">With gratitude to Yann LeCun</p>
+            <h3><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf" target="_blank" rel="noopener">A Path Towards Autonomous Machine Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>Made visible</dt><dd>An agent needs predictive world models and planning across more than one time horizon.</dd></div>
+              <div><dt>Changed Colony</dt><dd>The core loop became hypothesis → prediction → bounded action → observed afterstate, not answer → applause.</dd></div>
+              <div><dt>Open falsifier</dt><dd>Does the model predict embodied change, or only describe it convincingly after the fact?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--red">
+          <figure class="field-card__art"><img src="assets/illustrations/frontier-03-memory-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A circular memory archive sending replay capsules into imagined futures"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>03 / MEMORY</span><i aria-hidden="true">◎</i></div>
+            <p class="field-card__people">With gratitude to Demis Hassabis, Dharshan Kumaran, Christopher Summerfield &amp; Matthew Botvinick</p>
+            <h3><a href="https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/" target="_blank" rel="noopener">Neuroscience-Inspired Artificial Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>Made visible</dt><dd>Memory is not only storage: it participates in planning, imagination, and learning what may happen next.</dd></div>
+              <div><dt>Changed Colony</dt><dd>Replay, working context, and durable memory became different organs with explicit provenance between them.</dd></div>
+              <div><dt>Open falsifier</dt><dd>Can useful experience transfer without stale routes or unsupported memories contaminating the next case?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--violet">
+          <figure class="field-card__art"><img src="assets/illustrations/frontier-04-transfer-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A transfer atelier extracting one bridge mechanism across three domains"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>04 / PRIORS</span><i aria-hidden="true">◇</i></div>
+            <p class="field-card__people">With gratitude to François Chollet</p>
+            <h3><a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener">On the Measure of Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>Made visible</dt><dd>Acquired skill is not intelligence; priors and experience must be accounted for when judging generalisation.</dd></div>
+              <div><dt>Changed Colony</dt><dd>ARC work separates priors, observation, action, replay, and the hidden evaluator instead of treating score as cognition.</dd></div>
+              <div><dt>Open falsifier</dt><dd>Does a mechanism survive an unseen task family without copying a route from the archive?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--green">
+          <figure class="field-card__art"><img src="assets/illustrations/frontier-05-embodiment-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="An embodied field robot acting above a bioelectric morphogenesis layer"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>05 / EMBODIMENT</span><i aria-hidden="true">↺</i></div>
+            <p class="field-card__people">With gratitude to Yanbo Zhang &amp; Michael Levin</p>
+            <h3><a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener">Language Game: Talking to Non-Human Systems ↗</a></h3>
+            <dl>
+              <div><dt>Made visible</dt><dd>A system should be probed through interaction with its own dynamics, not made to borrow a language model's persona.</dd></div>
+              <div><dt>Changed Colony</dt><dd>Embodied action and sealed afterstate became witnesses; narration remains advisory and can be contradicted by the world.</dd></div>
+              <div><dt>Open falsifier</dt><dd>Does the interface expose the system's dynamics, or project our preferred explanation onto them?</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--cyan" id="mitl">
+          <figure class="field-card__art"><img src="assets/illustrations/frontier-06-human-boundary-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A human field scientist and machine assistant co-planning through visible authority gates"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>06 / MENTAT IN THE LOOP</span><i aria-hidden="true">⊣</i></div>
+            <p class="field-card__people">Colony-native concept by Valentin Kalinin</p>
+            <h3>Mentat-In-The-Loop: a named mind before the motor.</h3>
+            <dl>
+              <div><dt>Role</dt><dd>A sponsor should not have to supervise every tool call. A named Mentat carries intent into the system, asks what is missing, and proposes the next bounded move.</dd></div>
+              <div><dt>Contract</dt><dd>Sponsor → Mentat → action contract → motor gate → observed afterstate. Authority and evidence remain visible at each handoff.</dd></div>
+              <div><dt>Open falsifier</dt><dd>Does the Mentat reduce ambiguity and authority drift — or merely add another opaque agent between intention and action?</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="terra-atlas" id="atlas" aria-labelledby="atlas-title">
+      <header class="terra-atlas__head">
+        <div>
+          <p class="frontiers-kicker">THE ATLAS / ELEVEN PAPER TRAILS</p>
+          <h2 id="atlas-title">Every paper holds a territory of meaning.</h2>
+        </div>
+        <p>The City is the shared context. Beyond its gate, each source takes one organ-territory: memory, handoff, oversight, evidence, orchestration, or the still-unknown edge.</p>
+      </header>
+      <figure class="terra-atlas__figure">
+        <img src="assets/illustrations/illustrate-paper-terra-incognita-atlas-v2-color.webp" alt="A colour technical-paper atlas with the City gate, twelve research territories, and dotted routes through a conceptual landscape" width="1536" height="1024" loading="lazy" decoding="async"/>
+        <nav class="atlas-markers" aria-label="Paper territory markers">
+          <a class="atlas-marker" style="--x:11.7%;--y:7%;" href="#paper-hola" aria-label="01 Memory Harbor — HOLA"><b>01</b><span>Memory Harbor</span></a>
+          <a class="atlas-marker" style="--x:41.8%;--y:5%;" href="#paper-mi9" aria-label="02 Governance Citadel — MI9"><b>02</b><span>Governance Citadel</span></a>
+          <a class="atlas-marker" style="--x:65%;--y:11%;" href="#paper-delegation" aria-label="03 Authority Bridge — Intelligent AI Delegation"><b>03</b><span>Authority Bridge</span></a>
+          <a class="atlas-marker" style="--x:83%;--y:6.5%;" href="#paper-hila" aria-label="04 Human Threshold Observatory — HILA"><b>04</b><span>Human Threshold</span></a>
+          <a class="atlas-marker" style="--x:85%;--y:37%;" href="#paper-memo" aria-label="05 Experience River — MemoHarness"><b>05</b><span>Experience River</span></a>
+          <a class="atlas-marker" style="--x:87%;--y:57%;" href="#paper-argus" aria-label="06 Evidence Archive — Argus"><b>06</b><span>Evidence Archive</span></a>
+          <a class="atlas-marker" style="--x:62.6%;--y:67%;" href="#paper-masfactory" aria-label="07 Orchestration Plateau — MASFactory"><b>07</b><span>Orchestration Plateau</span></a>
+          <a class="atlas-marker" style="--x:21%;--y:65%;" href="#paper-language" aria-label="08 Living Systems Garden — Language Game"><b>08</b><span>Living Systems Garden</span></a>
+          <a class="atlas-marker" style="--x:8%;--y:33%;" href="#paper-orchvis" aria-label="09 Visible Coordination Orrery — OrchVis"><b>09</b><span>Visible Coordination</span></a>
+          <a class="atlas-marker" style="--x:38%;--y:44%;" href="#paper-autoresearch" aria-label="10 Research Forge — AutoResearchClaw"><b>10</b><span>Research Forge</span></a>
+          <a class="atlas-marker" style="--x:56%;--y:43%;" href="#paper-overlay" aria-label="11 Scope Ridge — Overlaying Governance"><b>11</b><span>Scope Ridge</span></a>
+        </nav>
+        <figcaption>Choose a numbered territory to follow its paper trail. Colour groups the terrain; the papers remain the source.</figcaption>
+      </figure>
+      <ol class="atlas-legend" aria-label="Atlas legend">
+        <li><a href="#paper-hola"><b>01</b><span>Memory Harbor <em>HOLA</em></span></a></li>
+        <li><a href="#paper-mi9"><b>02</b><span>Governance Citadel <em>MI9</em></span></a></li>
+        <li><a href="#paper-delegation"><b>03</b><span>Authority Bridge <em>Delegation</em></span></a></li>
+        <li><a href="#paper-hila"><b>04</b><span>Human Threshold <em>HILA</em></span></a></li>
+        <li><a href="#paper-memo"><b>05</b><span>Experience River <em>MemoHarness</em></span></a></li>
+        <li><a href="#paper-argus"><b>06</b><span>Evidence Archive <em>Argus</em></span></a></li>
+        <li><a href="#paper-masfactory"><b>07</b><span>Orchestration Plateau <em>MASFactory</em></span></a></li>
+        <li><a href="#paper-language"><b>08</b><span>Living Systems Garden <em>Language Game</em></span></a></li>
+        <li><a href="#paper-orchvis"><b>09</b><span>Visible Coordination <em>OrchVis</em></span></a></li>
+        <li><a href="#paper-autoresearch"><b>10</b><span>Research Forge <em>AutoResearchClaw</em></span></a></li>
+        <li><a href="#paper-overlay"><b>11</b><span>Scope Ridge <em>Overlaying Governance</em></span></a></li>
+      </ol>
+    </section>
+
+    <section class="frontier-rule" aria-labelledby="rule-title">
+      <div>
+        <p class="frontiers-kicker">THE READING RULE</p>
+        <h2 id="rule-title">One paper.<br/><em>One organ. One open question.</em></h2>
+      </div>
+      <p>Research is not a mood board for the architecture. Every reference on this shelf has a named reader, a place where its pattern might transfer, and a question that can still prove us wrong.</p>
+    </section>
+
+    <section class="frontier-section" id="papers" aria-labelledby="papers-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">ARXIV / TRACKED SHELF</p>
+          <h2 id="papers-title">The papers currently wired into the map.</h2>
+        </div>
+        <p>Eleven primary references are surfaced from the current architect identity and technical-frontier reports. They are source links and transfer hypotheses — not proof that Colony has reproduced the papers.</p>
+      </header>
+
+      <div class="paper-grid">
+        <article class="paper-card paper-card--gold" id="paper-hola">
+          <div class="paper-meta"><span>ARXIV 2607.02303</span><span>MEMORY</span></div>
+          <h3>A Hippocampus for Linear Attention: An Exact Memory for What the Recurrent State Forgets</h3>
+          <p>HOLA pairs a compressive recurrent state with a bounded exact KV cache selected by surprise, giving the lost prefix somewhere precise to survive.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Scientist → Neocortex memory</strong><small>Test whether bounded episodic recall improves prediction without pretending to be a full archive.</small></div>
+          <a href="https://arxiv.org/abs/2607.02303" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-memo">
+          <div class="paper-meta"><span>ARXIV 2607.14159</span><span>EXPERIENCE</span></div>
+          <h3>MemoHarness: Agent Harnesses That Learn from Experience</h3>
+          <p>MemoHarness treats the harness itself as editable: execution diagnoses and a dual-layer experience bank adapt control to the case.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Scientist → repair memory</strong><small>Turn observed failure into a reusable correction while keeping attribution and transfer visible.</small></div>
+          <a href="https://arxiv.org/abs/2607.14159" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--red" id="paper-language">
+          <div class="paper-meta"><span>ARXIV 2605.16321</span><span>INTERFACE</span></div>
+          <h3>Language Game: Talking to Non-Human Systems</h3>
+          <p>A language game gives a non-neural system a route to express its own dynamics through action, instead of borrowing a model's voice.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Scientist → embodied interface</strong><small>Keep the system's behavior in the loop; do not confuse the narrator with the thing being observed.</small></div>
+          <a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--green" id="paper-mi9">
+          <div class="paper-meta"><span>ARXIV 2508.03858</span><span>GOVERNANCE</span></div>
+          <h3>MI9: An Integrated Runtime Governance Framework for Agentic AI</h3>
+          <p>MI9 frames runtime governance as continuous telemetry, authorization, conformance, drift detection, and graduated containment.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Steward + Inquisitor → runtime boundary</strong><small>Make permission, drift, and containment observable before an action becomes a claim.</small></div>
+          <a href="https://arxiv.org/abs/2508.03858" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--violet" id="paper-hila">
+          <div class="paper-meta"><span>ARXIV 2603.07972</span><span>DEFERRAL</span></div>
+          <h3>Adaptive Collaboration with Humans: Metacognitive Policy Optimization for Multi-Agent LLMs with Continual Learning</h3>
+          <p>HILA trains a policy to decide when an agent should solve and when it should defer, then uses expert feedback for continual learning.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>MITL Governor → escalation gate</strong><small>Make “ask a human” a learned, inspectable decision rather than a vague safety slogan.</small></div>
+          <a href="https://arxiv.org/abs/2603.07972" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--gold" id="paper-delegation">
+          <div class="paper-meta"><span>ARXIV 2602.11865</span><span>DELEGATION</span></div>
+          <h3>Intelligent AI Delegation</h3>
+          <p>Delegation is treated as a sequence of decisions with role boundaries, intent, authority, responsibility, accountability, and trust.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>AA Architect → authority map</strong><small>Keep a handoff typed: who can ask, who can act, who owns the afterstate.</small></div>
+          <a href="https://arxiv.org/abs/2602.11865" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-masfactory">
+          <div class="paper-meta"><span>ARXIV 2603.06007</span><span>ORCHESTRATION</span></div>
+          <h3>MASFactory: A Graph-centric Framework for Orchestrating LLM-Based Multi-Agent Systems with Vibe Graphing</h3>
+          <p>Natural-language intent compiles into an editable workflow graph with reusable components, topology preview, tracing, and human-in-the-loop interaction.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Nova → graph dispatch</strong><small>Let a route be inspectable before it runs, and let the handoff survive heterogeneous tools.</small></div>
+          <a href="https://arxiv.org/abs/2603.06007" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--red" id="paper-overlay">
+          <div class="paper-meta"><span>ARXIV 2606.03518</span><span>AUTHORIZATION</span></div>
+          <h3>Overlaying Governance: A Compositional Authorization Framework for Delegation and Scope in Agentic AI</h3>
+          <p>Compositional delegation and scope attenuation make authority a bounded contract that can be layered over existing policy.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>AA Architect + Inquisitor → scope contract</strong><small>Reduce an agent's envelope as work travels; never let a handoff silently widen authority.</small></div>
+          <a href="https://arxiv.org/abs/2606.03518" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--green" id="paper-orchvis">
+          <div class="paper-meta"><span>ARXIV 2510.24937</span><span>OVERSIGHT</span></div>
+          <h3>OrchVis: Hierarchical Multi-Agent Orchestration for Human Oversight</h3>
+          <p>OrchVis makes goal alignment, task assignment, dependencies, verification, and selective replanning visible to the supervising human.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Nova → visible replanning</strong><small>Expose a route before it runs, and let a sponsor inspect alternatives without micromanaging every step.</small></div>
+          <a href="https://arxiv.org/abs/2510.24937" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--gold" id="paper-autoresearch">
+          <div class="paper-meta"><span>ARXIV 2605.20025</span><span>RESEARCH LOOP</span></div>
+          <h3>AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration</h3>
+          <p>AutoResearchClaw turns failed experiments into information through debate, a self-healing executor, verifiable reporting, and targeted human intervention.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Scientist + Nova → pivot / refine</strong><small>Let a failed run improve the next run without laundering an unverified result into memory.</small></div>
+          <a href="https://arxiv.org/abs/2605.20025" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-argus">
+          <div class="paper-meta"><span>ARXIV 2605.16217</span><span>EVIDENCE</span></div>
+          <h3>Argus: Evidence Assembly for Scalable Deep Research Agents</h3>
+          <p>Argus pairs searchers with a navigator that keeps a shared evidence graph, dispatches missing pieces, and verifies the assembled answer.</p>
+          <div class="paper-lead"><span>COLONY TRANSFER / DECLARED OWNER</span><strong>Scientist + Steward → evidence graph</strong><small>Make research compositionally legible: source, gap, handoff, and final claim remain connected.</small></div>
+          <a href="https://arxiv.org/abs/2605.16217" target="_blank" rel="noopener">Read on arXiv ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="frontier-section persona-section" id="personas" aria-labelledby="personas-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">COLONY FIELD TEAM / DECLARED IDENTITIES</p>
+          <h2 id="personas-title">The named Colony seats behind the transfer.</h2>
+        </div>
+        <p>No invented job titles live here. These six identities already exist in Colony's configuration; the papers above supply questions, never substitute personalities.</p>
+      </header>
+      <div class="persona-grid">
+        <article class="persona-card persona-card--architect"><span>AA / DECLARED IDENTITY</span><h3>The Architect</h3><p>Owns meaning, priorities, development boundaries, and the roadmap.</p><a href="#paper-delegation">Questions: delegation &amp; scope ↗</a><strong>architecture &amp; transfer contracts</strong></article>
+        <article class="persona-card"><span>NOVA / DECLARED IDENTITY</span><h3>Nova</h3><p>Proposes and coordinates the next bounded cycle. She does not authorize, certify, or execute it.</p><a href="#paper-masfactory">Questions: orchestration &amp; replanning ↗</a><strong>coordination, not motor authority</strong></article>
+        <article class="persona-card"><span>SCIENTIST / DECLARED IDENTITY</span><h3>Scientist</h3><p>Reads primary sources, separates source claims from interpretation, and turns research into verifiable artifacts.</p><a href="#papers">Questions: memory, embodiment &amp; evidence ↗</a><strong>source-grounded research</strong></article>
+        <article class="persona-card"><span>STEWARD / DECLARED IDENTITY</span><h3>Steward</h3><p>Keeps names, provenance, Society Protocol events, and durable knowledge legible.</p><a href="#paper-argus">Questions: evidence &amp; memory ↗</a><strong>knowledge keeper</strong></article>
+        <article class="persona-card"><span>INQUISITOR / DECLARED IDENTITY</span><h3>Inquisitor</h3><p>Audits claims, authority, telemetry, and environment honesty; it may block but does not execute.</p><a href="#paper-mi9">Questions: governance &amp; falsification ↗</a><strong>truth gate</strong></article>
+        <article class="persona-card"><span>MITL / DECLARED IDENTITY</span><h3>MITL Governor</h3><p>Checks whether an execution packet is complete, still intermediate, or genuinely needs human escalation.</p><a href="#mitl">Contract: intent → evidence → afterstate ↗</a><strong>completion &amp; escalation</strong></article>
+      </div>
+    </section>
+
+    <section class="architect-section" id="architect" aria-labelledby="architect-title">
+      <div class="architect-section__copy">
+        <p class="frontiers-kicker">THE ARCHITECT'S DESK · AA_AI_ARCHITECT</p>
+        <h2 id="architect-title">Architecture is the art of keeping the meaning intact.</h2>
+        <p>The Architect owns priorities and development boundaries, then asks the harder question: what must remain true when a research pattern becomes a Colony primitive?</p>
+        <div class="architect-stamp">ADVISORY SEAT<br/><strong>NO ONLINE ACTION · NO PROTOCOL SIGNOFF</strong></div>
+      </div>
+      <div class="architect-principles">
+        <div><span>01</span><strong>Name the boundary.</strong><p>SWE, ML, ARC, research, and release each get an explicit surface.</p></div>
+        <div><span>02</span><strong>Compress the roadmap.</strong><p>A broad frontier becomes one meaningful next question, not a swarm of slogans.</p></div>
+        <div><span>03</span><strong>Protect the afterstate.</strong><p>A decision is not complete until the effect, authority, and remaining uncertainty are inspectable.</p></div>
+      </div>
+      <div class="architect-route" aria-label="The Architect's research route">
+        <span>paper</span><b>→</b><span>trade-off</span><b>→</b><span>Colony primitive</span><b>→</b><span>falsifier</span>
+      </div>
+    </section>
+
+    <p class="frontiers-footer-note">Read widely. Transfer narrowly. Keep the receipt.</p>
+  </main>
+
+  <footer class="site-footer">mind.glass · Research Frontiers · primary works → Colony transfer → open falsifier</footer>
+  <script src="shared/locale.js" data-locale="en"></script>
+</body>
+</html>

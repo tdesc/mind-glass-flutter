@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — 研究前沿</title>
+  <meta name="description" content="来自研究前沿的野外笔记:一手工作、它们如何改变了 Colony、有界技术角色与开放证伪器。"/>
+  <link rel="canonical" href="https://mind.glass/zh/frontiers.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/frontiers.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/frontiers.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/frontiers.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/frontiers.html"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/frontiers.css"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-shell-theme-v2"/>
+</head>
+<body class="frontiers-page">
+  <header class="site-header">
+    <div class="brand">mind<span>.glass</span></div>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">思想</a>
+      <a href="society.html">社会</a>
+      <a href="dota-copilot.html">Dota 2 Copilot</a>
+      <a href="arc-agi-3.html">ARC-AGI-3</a>
+      <a href="frontiers.html" class="active">前沿</a>
+    </nav>
+    <span class="claim-pill">研究索引 · 链接来源</span>
+  </header>
+
+  <main>
+    <section class="terra-hero" aria-labelledby="frontiers-title">
+      <div class="terra-hero__copy">
+        <p class="frontiers-kicker">致敬田野科学家 / 思想谱系</p>
+        <h1 id="frontiers-title">野外笔记，来自<br/><em>未知之地。</em></h1>
+        <p class="terra-hero__lead">Colony 不是从空白页开始的。它借来五件工具以看见规则、世界模型、记忆、先验与具身 —— 然后建起自己的 Mentat 边界，介于意图与行动之间。</p>
+        <ol class="city-rite" aria-label="进入研究前沿的仪式">
+          <li><b>01</b><span>读原始工作。</span></li>
+          <li><b>02</b><span>说出 Colony 中改变了什么。</span></li>
+          <li><b>03</b><span>保持一个证伪器开放。</span></li>
+        </ol>
+        <div class="terra-hero__actions">
+          <a class="frontiers-button frontiers-button--primary" href="#lineage">追踪影响 ↓</a>
+          <a class="frontiers-button" href="#atlas">打开领土地图 ↘</a>
+          <a class="frontiers-button frontiers-button--quiet" href="society.html">← 返回社会</a>
+        </div>
+        <p class="terra-hero__note">致以感谢。名字表示思想谱系 —— 不是 Colony 成员资格、背书或复现。</p>
+      </div>
+      <aside class="field-ledger" aria-label="带入 Colony 的田野工具">
+        <p>田野包 / 五个来源 + 一个 COLONY 原语</p>
+        <ol>
+          <li><a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener"><b>01</b><span>简单规则</span><em>Wolfram</em></a></li>
+          <li><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf" target="_blank" rel="noopener"><b>02</b><span>世界模型</span><em>LeCun</em></a></li>
+          <li><a href="https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/" target="_blank" rel="noopener"><b>03</b><span>记忆 ↔ 想象</span><em>Hassabis et al.</em></a></li>
+          <li><a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener"><b>04</b><span>priors &amp; transfer</span><em>Chollet</em></a></li>
+          <li><a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener"><b>05</b><span>具身见证</span><em>Zhang &amp; Levin</em></a></li>
+          <li><a href="#mitl"><b>06</b><span>Mentat-In-The-Loop</span><em>Colony 原生</em></a></li>
+        </ol>
+        <small>五条来源链接；一份原创 Colony 契约。边界是显式的。</small>
+      </aside>
+    </section>
+
+    <section class="frontier-section lineage-section" id="lineage" aria-labelledby="lineage-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">田野日志 / 路径如何改变</p>
+          <h2 id="lineage-title">五部工作改变了问题。一个 Colony 原语改变了交接。</h2>
+        </div>
+        <p>这是一部影响史，不是实现对等的主张。每条野外笔记记录来源、它引发的设计转向，以及仍能把我们送回去的检验。</p>
+      </header>
+      <div class="field-grid">
+        <article class="field-card field-card--gold">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-01-rules-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A mechanical rule seed unfolding into a vast computational conservatory"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>01 / RULES</span><i aria-hidden="true">✣</i></div>
+            <p class="field-card__people">致谢 Stephen Wolfram</p>
+            <h3><a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">A New Kind of Science ↗</a></h3>
+            <dl>
+              <div><dt>让它可见</dt><dd>非常小的可执行规则可以产生复杂到无法靠检视预测的行为。</dd></div>
+              <div><dt>改变了 Colony</dt><dd>我们开始在添加又一条叙事策略之前，先寻找类型化算子与生成机制。</dd></div>
+              <div><dt>开放证伪器</dt><dd>更小的规则真的迁移了，还是只生成有吸引力的复杂性？</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--blue">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-02-world-model-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A coastal observatory closing predictions against observed afterstates"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>02 / WORLD MODEL</span><i aria-hidden="true">⌁</i></div>
+            <p class="field-card__people">致谢 Yann LeCun</p>
+            <h3><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf" target="_blank" rel="noopener">A Path Towards Autonomous Machine Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>让它可见</dt><dd>智能体需要预测性世界模型与跨多个时间地平线的规划。</dd></div>
+              <div><dt>改变了 Colony</dt><dd>核心循环变成 假设 → 预测 → 有界动作 → 观察到的后状态，而不是 回答 → 掌声。</dd></div>
+              <div><dt>开放证伪器</dt><dd>模型预测具身变化，还是只在事后令人信服地描述它？</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--red">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-03-memory-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A circular memory archive sending replay capsules into imagined futures"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>03 / MEMORY</span><i aria-hidden="true">◎</i></div>
+            <p class="field-card__people">With gratitude to Demis Hassabis, Dharshan Kumaran, Christopher Summerfield &amp; Matthew Botvinick</p>
+            <h3><a href="https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/" target="_blank" rel="noopener">Neuroscience-Inspired Artificial Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>让它可见</dt><dd>记忆不只是存储：它参与规划、想象与学习接下来可能发生什么。</dd></div>
+              <div><dt>改变了 Colony</dt><dd>重放、工作上下文与持久记忆变成不同的器官，之间有显式谱系。</dd></div>
+              <div><dt>开放证伪器</dt><dd>有用的经验能否在旧路由或无支撑记忆不污染下一个案例的情况下迁移？</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--violet">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-04-transfer-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A transfer atelier extracting one bridge mechanism across three domains"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>04 / PRIORS</span><i aria-hidden="true">◇</i></div>
+            <p class="field-card__people">致谢 François Chollet</p>
+            <h3><a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener">On the Measure of Intelligence ↗</a></h3>
+            <dl>
+              <div><dt>让它可见</dt><dd>习得的技能不是智能；评判泛化时必须计入先验与经验。</dd></div>
+              <div><dt>改变了 Colony</dt><dd>ARC 工作把先验、观察、行动、重放与隐藏评估者分开，而不是把分数当认知。</dd></div>
+              <div><dt>开放证伪器</dt><dd>机制能否在不从档案复制路线的情况下，在未见任务族上幸存？</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--green">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-05-embodiment-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="An embodied field robot acting above a bioelectric morphogenesis layer"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>05 / EMBODIMENT</span><i aria-hidden="true">↺</i></div>
+            <p class="field-card__people">With gratitude to Yanbo Zhang &amp; Michael Levin</p>
+            <h3><a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener">Language Game: Talking to Non-Human Systems ↗</a></h3>
+            <dl>
+              <div><dt>让它可见</dt><dd>系统应通过与自身动力学的交互来探测，而不是被迫借用语言模型的人设。</dd></div>
+              <div><dt>改变了 Colony</dt><dd>具身行动与密封后状态成为见证；叙述仍是咨询，可被世界反驳。</dd></div>
+              <div><dt>开放证伪器</dt><dd>界面暴露系统的动力学，还是把我们偏好的解释投影其上？</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="field-card field-card--cyan" id="mitl">
+          <figure class="field-card__art"><img src="../assets/illustrations/frontier-06-human-boundary-v1.webp" width="1586" height="992" loading="lazy" decoding="async" alt="A human field scientist and machine assistant co-planning through visible authority gates"/></figure>
+          <div class="field-card__copy">
+            <div class="field-card__index"><span>06 / 环中的 MENTAT</span><i aria-hidden="true">⊣</i></div>
+            <p class="field-card__people">Colony 原生概念，出自 Valentin Kalinin</p>
+            <h3>Mentat-In-The-Loop：马达之前的一个具名心智。</h3>
+            <dl>
+              <div><dt>角色</dt><dd>赞助者不必监督每一次工具调用。具名 Mentat 把意图带入系统、追问缺什么、并提议下一个有界的动作。</dd></div>
+              <div><dt>契约</dt><dd>赞助者 → Mentat → 行动契约 → 行动门 → 观察到的后状态。每次交接中权限与证据保持可见。</dd></div>
+              <div><dt>开放证伪器</dt><dd>Mentat 减少了歧义与权限漂移 —— 还是只是在意图与行动之间又加了一个不透明代理？</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="terra-atlas" id="atlas" aria-labelledby="atlas-title">
+      <header class="terra-atlas__head">
+        <div>
+          <p class="frontiers-kicker">地图册 / 十一条论文足迹</p>
+          <h2 id="atlas-title">每篇论文占有一片意义领土。</h2>
+        </div>
+        <p>城市是共享的上下文。城门之外，每个来源占一片器官领土：记忆、交接、监督、证据、编排，或仍未知的边缘。</p>
+      </header>
+      <figure class="terra-atlas__figure">
+        <img src="../assets/illustrations/illustrate-paper-terra-incognita-atlas-v2-color.webp" alt="A colour technical-paper atlas with the City gate, twelve research territories, and dotted routes through a conceptual landscape" width="1536" height="1024" loading="lazy" decoding="async"/>
+        <nav class="atlas-markers" aria-label="Paper territory markers">
+          <a class="atlas-marker" style="--x:11.7%;--y:7%;" href="#paper-hola" aria-label="01 Memory Harbor — HOLA"><b>01</b><span>记忆港</span></a>
+          <a class="atlas-marker" style="--x:41.8%;--y:5%;" href="#paper-mi9" aria-label="02 Governance Citadel — MI9"><b>02</b><span>治理堡垒</span></a>
+          <a class="atlas-marker" style="--x:65%;--y:11%;" href="#paper-delegation" aria-label="03 Authority Bridge — Intelligent AI Delegation"><b>03</b><span>权限桥</span></a>
+          <a class="atlas-marker" style="--x:83%;--y:6.5%;" href="#paper-hila" aria-label="04 Human Threshold Observatory — HILA"><b>04</b><span>人类阈</span></a>
+          <a class="atlas-marker" style="--x:85%;--y:37%;" href="#paper-memo" aria-label="05 Experience River — MemoHarness"><b>05</b><span>经验河</span></a>
+          <a class="atlas-marker" style="--x:87%;--y:57%;" href="#paper-argus" aria-label="06 Evidence Archive — Argus"><b>06</b><span>证据档案馆</span></a>
+          <a class="atlas-marker" style="--x:62.6%;--y:67%;" href="#paper-masfactory" aria-label="07 Orchestration Plateau — MASFactory"><b>07</b><span>编排高原</span></a>
+          <a class="atlas-marker" style="--x:21%;--y:65%;" href="#paper-language" aria-label="08 Living Systems Garden — Language Game"><b>08</b><span>生命系统园</span></a>
+          <a class="atlas-marker" style="--x:8%;--y:33%;" href="#paper-orchvis" aria-label="09 Visible Coordination Orrery — OrchVis"><b>09</b><span>可见协调</span></a>
+          <a class="atlas-marker" style="--x:38%;--y:44%;" href="#paper-autoresearch" aria-label="10 Research Forge — AutoResearchClaw"><b>10</b><span>研究锻炉</span></a>
+          <a class="atlas-marker" style="--x:56%;--y:43%;" href="#paper-overlay" aria-label="11 Scope Ridge — Overlaying Governance"><b>11</b><span>范围岭</span></a>
+        </nav>
+        <figcaption>选择一个编号领土，追踪它的论文足迹。颜色划分地形；论文仍是源头。</figcaption>
+      </figure>
+      <ol class="atlas-legend" aria-label="Atlas legend">
+        <li><a href="#paper-hola"><b>01</b><span>记忆港 <em>HOLA</em></span></a></li>
+        <li><a href="#paper-mi9"><b>02</b><span>治理堡垒 <em>MI9</em></span></a></li>
+        <li><a href="#paper-delegation"><b>03</b><span>权限桥 <em>Delegation</em></span></a></li>
+        <li><a href="#paper-hila"><b>04</b><span>人类阈 <em>HILA</em></span></a></li>
+        <li><a href="#paper-memo"><b>05</b><span>经验河 <em>MemoHarness</em></span></a></li>
+        <li><a href="#paper-argus"><b>06</b><span>证据档案馆 <em>Argus</em></span></a></li>
+        <li><a href="#paper-masfactory"><b>07</b><span>编排高原 <em>MASFactory</em></span></a></li>
+        <li><a href="#paper-language"><b>08</b><span>生命系统园 <em>Language Game</em></span></a></li>
+        <li><a href="#paper-orchvis"><b>09</b><span>可见协调 <em>OrchVis</em></span></a></li>
+        <li><a href="#paper-autoresearch"><b>10</b><span>研究锻炉 <em>AutoResearchClaw</em></span></a></li>
+        <li><a href="#paper-overlay"><b>11</b><span>范围岭 <em>Overlaying Governance</em></span></a></li>
+      </ol>
+    </section>
+
+    <section class="frontier-rule" aria-labelledby="rule-title">
+      <div>
+        <p class="frontiers-kicker">阅读规则</p>
+        <h2 id="rule-title">一篇论文。<br/><em>一个器官。一个开放问题。</em></h2>
+      </div>
+      <p>研究不是架构的情绪板。书架上每条引用都有具名的读者、可能迁移的位置，以及仍能证明我们错了的问题。</p>
+    </section>
+
+    <section class="frontier-section" id="papers" aria-labelledby="papers-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">ARXIV / 追踪书架</p>
+          <h2 id="papers-title">当前接入地图的论文。</h2>
+        </div>
+        <p>十一条一手引用来自当前架构师身份与技术前沿报告。它们是来源链接与迁移假设 —— 不是 Colony 复现了论文的证明。</p>
+      </header>
+
+      <div class="paper-grid">
+        <article class="paper-card paper-card--gold" id="paper-hola">
+          <div class="paper-meta"><span>ARXIV 2607.02303</span><span>记忆</span></div>
+          <h3>A Hippocampus for Linear Attention: An Exact Memory for What the Recurrent State Forgets</h3>
+          <p>HOLA 把压缩的循环状态与按意外度选择的有界精确 KV 缓存配对，让丢失的前缀有一个精确的存活之处。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>科学家 → Neocortex 记忆</strong><small>检验有界的情节回忆是否改善预测，而不假装是完整档案。</small></div>
+          <a href="https://arxiv.org/abs/2607.02303" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-memo">
+          <div class="paper-meta"><span>ARXIV 2607.14159</span><span>经验</span></div>
+          <h3>MemoHarness: Agent Harnesses That Learn from Experience</h3>
+          <p>MemoHarness 把 harness 本身视为可编辑：执行诊断与双层经验库让控制适配个案。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>科学家 → 修复记忆</strong><small>把观察到的失败变成可复用的修正，同时保持归因与迁移可见。</small></div>
+          <a href="https://arxiv.org/abs/2607.14159" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--red" id="paper-language">
+          <div class="paper-meta"><span>ARXIV 2605.16321</span><span>界面</span></div>
+          <h3>Language Game: Talking to Non-Human Systems</h3>
+          <p>语言游戏给非神经系统一条通过行动表达自身动力学的路径，而不是借用模型的声音。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>科学家 → 具身界面</strong><small>让系统行为留在环内；不要把叙述者与被观察之物混淆。</small></div>
+          <a href="https://arxiv.org/abs/2605.16321" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--green" id="paper-mi9">
+          <div class="paper-meta"><span>ARXIV 2508.03858</span><span>治理</span></div>
+          <h3>MI9: An Integrated Runtime Governance Framework for Agentic AI</h3>
+          <p>MI9 把运行时治理框定为持续遥测、授权、合规、漂移侦测与分级遏制。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>Steward + Inquisitor → 运行时边界</strong><small>在动作变成断言之前，让许可、漂移与遏制可观察。</small></div>
+          <a href="https://arxiv.org/abs/2508.03858" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--violet" id="paper-hila">
+          <div class="paper-meta"><span>ARXIV 2603.07972</span><span>移交人类</span></div>
+          <h3>Adaptive Collaboration with Humans: Metacognitive Policy Optimization for Multi-Agent LLMs with Continual Learning</h3>
+          <p>HILA 训练一个策略来决定智能体何时自己解决、何时移交人类，并用专家反馈持续学习。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>MITL 治理者 → 升级门</strong><small>让「问人类」成为一个学到的、可检视的决策，而不是含糊的安全口号。</small></div>
+          <a href="https://arxiv.org/abs/2603.07972" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--gold" id="paper-delegation">
+          <div class="paper-meta"><span>ARXIV 2602.11865</span><span>委托</span></div>
+          <h3>Intelligent AI Delegation</h3>
+          <p>委托被视为一系列决策，带有角色边界、意图、权限、责任、问责与信任。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>AA 架构师 → 权限图</strong><small>让交接类型化：谁能请求、谁能行动、谁拥有后状态。</small></div>
+          <a href="https://arxiv.org/abs/2602.11865" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-masfactory">
+          <div class="paper-meta"><span>ARXIV 2603.06007</span><span>编排</span></div>
+          <h3>MASFactory: A Graph-centric Framework for Orchestrating LLM-Based Multi-Agent Systems with Vibe Graphing</h3>
+          <p>自然语言意图编译成可编辑的工作流图：可复用组件、拓扑预览、追踪与人在环交互。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>Nova → 图派发</strong><small>让路线在运行前可检视，让交接在异构工具间幸存。</small></div>
+          <a href="https://arxiv.org/abs/2603.06007" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--red" id="paper-overlay">
+          <div class="paper-meta"><span>ARXIV 2606.03518</span><span>授权</span></div>
+          <h3>Overlaying Governance: A Compositional Authorization Framework for Delegation and Scope in Agentic AI</h3>
+          <p>组合式委托与范围衰减把权限变成有界契约，可叠加在现有策略之上。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>AA 架构师 + Inquisitor → 范围契约</strong><small>随工作传递收窄智能体的权限包络；绝不让交接悄悄放宽权限。</small></div>
+          <a href="https://arxiv.org/abs/2606.03518" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--green" id="paper-orchvis">
+          <div class="paper-meta"><span>ARXIV 2510.24937</span><span>监督</span></div>
+          <h3>OrchVis: Hierarchical Multi-Agent Orchestration for Human Oversight</h3>
+          <p>OrchVis 让目标对齐、任务分配、依赖、验证与选择性重规划对监督人类可见。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>Nova → 可见重规划</strong><small>在运行前暴露路线，让赞助者检视备选而不必微管每一步。</small></div>
+          <a href="https://arxiv.org/abs/2510.24937" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--gold" id="paper-autoresearch">
+          <div class="paper-meta"><span>ARXIV 2605.20025</span><span>研究循环</span></div>
+          <h3>AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration</h3>
+          <p>AutoResearchClaw 通过辩论、自愈执行器、可验证报告与定向人类干预，把失败实验变成信息。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>科学家 + Nova → 转向 / 细化</strong><small>让失败的运行改进下一次运行，而不把未验证的结果洗入记忆。</small></div>
+          <a href="https://arxiv.org/abs/2605.20025" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+        <article class="paper-card paper-card--blue" id="paper-argus">
+          <div class="paper-meta"><span>ARXIV 2605.16217</span><span>证据</span></div>
+          <h3>Argus: Evidence Assembly for Scalable Deep Research Agents</h3>
+          <p>Argus 让搜索者与领航员配对：领航员维护共享证据图、派发缺失部分并验证组装的答案。</p>
+          <div class="paper-lead"><span>COLONY 迁移 / 声明负责人</span><strong>科学家 + Steward → 证据图</strong><small>让研究组合式可读：来源、缺口、交接与最终断言保持相连。</small></div>
+          <a href="https://arxiv.org/abs/2605.16217" target="_blank" rel="noopener">在 arXiv 上阅读 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="frontier-section persona-section" id="personas" aria-labelledby="personas-title">
+      <header class="frontier-section__head">
+        <div>
+          <p class="frontiers-kicker">COLONY 田野队 / 声明身份</p>
+          <h2 id="personas-title">迁移背后具名的 Colony 席位。</h2>
+        </div>
+        <p>这里没有虚构的职位。这六个身份已存在于 Colony 配置中；上面的论文供给问题，绝不替代人格。</p>
+      </header>
+      <div class="persona-grid">
+        <article class="persona-card persona-card--architect"><span>AA / 声明身份</span><h3>架构师</h3><p>掌管意义、优先级、开发边界与路线图。</p><a href="#paper-delegation">问题：委托与范围 ↗</a><strong>架构与迁移契约</strong></article>
+        <article class="persona-card"><span>NOVA / 声明身份</span><h3>Nova</h3><p>提议并协调下一个有界循环。她不授权、不认证、不执行。</p><a href="#paper-masfactory">问题：编排与重规划 ↗</a><strong>协调，而非行动权限</strong></article>
+        <article class="persona-card"><span>SCIENTIST / 声明身份</span><h3>Scientist</h3><p>阅读一手来源，把来源断言与解释分开，把研究变成可验证的成品。</p><a href="#papers">问题：记忆、具身与证据 ↗</a><strong>以来源为据的研究</strong></article>
+        <article class="persona-card"><span>STEWARD / 声明身份</span><h3>Steward</h3><p>保持名字、谱系、Society Protocol 事件与持久知识的可读性。</p><a href="#paper-argus">问题：证据与记忆 ↗</a><strong>知识守护者</strong></article>
+        <article class="persona-card"><span>INQUISITOR / 声明身份</span><h3>Inquisitor</h3><p>审计断言、权限、遥测与环境诚实；可阻止但不执行。</p><a href="#paper-mi9">问题：治理与证伪 ↗</a><strong>真理门</strong></article>
+        <article class="persona-card"><span>MITL / 声明身份</span><h3>MITL 治理者</h3><p>检查执行包是已完成、仍是中间态，还是真的需要人类升级。</p><a href="#mitl">契约：意图 → 证据 → 后状态 ↗</a><strong>完成与升级</strong></article>
+      </div>
+    </section>
+
+    <section class="architect-section" id="architect" aria-labelledby="architect-title">
+      <div class="architect-section__copy">
+        <p class="frontiers-kicker">架构师之桌 · AA_AI_ARCHITECT</p>
+        <h2 id="architect-title">架构是保持意义完整的艺术。</h2>
+        <p>架构师掌管优先级与开发边界，然后问更难的问题：当研究模式变成 Colony 原语时，什么必须保持为真？</p>
+        <div class="architect-stamp">咨询席位<br/><strong>无在线动作 · 无协议签署</strong></div>
+      </div>
+      <div class="architect-principles">
+        <div><span>01</span><strong>命名边界。</strong><p>SWE、ML、ARC、研究与发布各自获得显式表面。</p></div>
+        <div><span>02</span><strong>压缩路线图。</strong><p>广阔的前沿变成一个有意义的下一个问题，而不是口号群。</p></div>
+        <div><span>03</span><strong>保护后状态。</strong><p>直到效果、权限与剩余不确定性都可检视，决策才算完成。</p></div>
+      </div>
+      <div class="architect-route" aria-label="The Architect's research route">
+        <span>论文</span><b>→</b><span>权衡</span><b>→</b><span>Colony 原语</span><b>→</b><span>证伪器</span>
+      </div>
+    </section>
+
+    <p class="frontiers-footer-note">广泛地读。窄窄地迁移。保留回执。</p>
+  </main>
+
+  <footer class="site-footer">mind.glass · 研究前沿 · 一手工作 → Colony 迁移 → 开放证伪器</footer>
+  <script src="../shared/locale.js" data-locale="zh"></script>
+</body>
+</html>

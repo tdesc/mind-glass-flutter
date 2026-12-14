@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-puzzle-image]').forEach(image=>{const ready=()=>{if(image.naturalWidth)image.closest('.glass-instrument__plate').dataset.imageReady='true';};image.addEventListener('load',ready);if(image.complete)ready();});

@@ -1,0 +1,93 @@
+<section id="neocortex" aria-labelledby="neo-title">
+  <div class="neo-intro">
+    <div class="neo-tag">Colony　/　NeoCortex</div>
+    <h2 id="neo-title">[[Will AI spot its mistake?|ИИ заметит ошибку?|AI 能发现自己错了吗？]]</h2>
+    <p>[[Your child is asleep. You want to read. Ask the assistant to turn on just the reading lamp.|Ребёнок спит. Попросите ИИ включить только лампу для чтения.|孩子睡着了，你想看会儿书。请助手只打开台灯。]]</p>
+  </div>
+  <div class="neo-room" data-lights="0" role="group" aria-labelledby="neo-title">
+    <div class="neo-scene">ROOM_ART</div>
+    <div class="neo-desk">
+      <div class="neo-switches">
+        <button type="button" aria-pressed="false" data-side="1"><span></span>[[Left switch|Левая|左开关]]</button>
+        <button type="button" aria-pressed="false" data-side="2"><span></span>[[Right switch|Правая|右开关]]</button>
+      </div>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <div class="neo-line">
+        <button type="button" class="neo-step">[[Let the assistant try|Дать ИИ попробовать|让助手试试]]</button>
+        <button type="button" class="neo-reset">[[Reset|Сначала|重置]]</button>
+      </div>
+    </div>
+  </div>
+  <div class="neo-notes">
+    <h3>[[What changed after the first click?|Что изменилось после нажатия?|按下开关后，什么变了？]]</h3>
+    <p>[[In Colony, a team of AI agents, we use NeoCortex to compare a prediction with what actually happened. Suppose the assistant turns the ceiling light on, then off again. The room is dark again. Has the assistant changed its mind about the switches? Watch what it does next.|Colony — команда ИИ-агентов. С помощью NeoCortex мы сравниваем прогноз агента с результатом его действия. Допустим, помощник включил верхний свет и тут же его погасил. В комнате снова темно. Изменилось ли его представление о выключателях? Это покажет следующий ход.|Colony 是一个由 AI 智能体组成的团队。我们用 NeoCortex 比较智能体的预测和实际结果。假设助手打开了顶灯，又把它关掉。房间又暗了。助手对开关的判断变了吗？看看它下一步会怎么做。]]</p>
+    <details>
+      <summary>[[What does the model remember?|Какую роль играет память?|记忆有什么作用？]]</summary>
+      <p>[[“Left worked yesterday” is a useful memory. “Left always works” is a risky rule. In Colony we use NS-IR to write down a rule together with the conditions for using it. In this example, the room number matters.|«Вчера помогла левая клавиша» — полезное воспоминание. «Всегда нажимай левую» — рискованное правило. В Colony мы используем NS-IR, чтобы записать правило вместе с условиями, при которых оно действует. Здесь важно, в каком номере его проверили.|“昨天左键有用”是一段有用的记忆。“永远按左键”却是一条冒险的规则。在 Colony 中，我们用 NS-IR 记录规则及其适用条件。这里要考虑的是在哪个房间验证过这条规则。]]</p>
+    </details>
+    <details>
+      <summary>[[What counts as noticing a mistake?|Что значит «заметить ошибку»?|怎样才算发现错误？]]</summary>
+      <p>[[The assistant’s world model predicts which light will come on. To check its own reasoning, the assistant also needs a record of what it expected before the click. Otherwise it could explain either outcome after the fact. We can then check whether the mismatch changed the next move.|Модель мира подсказывает, какой свет включится. Чтобы проверить ход мысли помощника, мы записываем его прогноз до нажатия. Задним числом легко объяснить любой исход. А с записью можно проверить, повлияла ли ошибка на следующий шаг. Так мы изучаем один из аспектов самонаблюдения ИИ.|世界模型预测哪盏灯会亮。为了检验助手的判断，我们在按开关之前记录预测。事后总能为任何结果找到解释。有了事先的记录，我们才能检查预测错误是否改变了下一步行动。]]</p>
+    </details>
+    <p class="neo-limit">[[The room is an illustration. The switches and the assistant follow fixed rules in your browser.|Комната — учебный пример. Клавиши и помощник работают по заданным в браузере правилам.|房间是教学示例。开关和助手都按浏览器里的固定规则运行。]]</p>
+  </div>
+  <div class="neo-evidence">
+    <div>
+      <div class="neo-tag">[[From the lab|Из лаборатории|实验记录]]　/　Glass Mind</div>
+      <h3>[[The agent stopped a bad plan. Did it solve the puzzle?|А что случилось в эксперименте?|真实实验中发生了什么？]]</h3>
+    </div>
+    <div>
+      <p>[[We followed an agent through eight moves in a puzzle. When a prediction failed, it cancelled the rest of its plan. The level stayed unsolved. We found a mistake in our own records too. We had marked the observation as faulty. The agent had seen exactly what happened. It was the prediction that failed.|Мы проследили за восемью ходами агента в головоломке. Когда прогноз не сбылся, агент отменил оставшиеся ходы плана. Уровень он так и не прошёл. А в наших записях нашлась ещё одна ошибка. Мы пометили наблюдение как недостоверное, хотя агент точно зафиксировал результат. Ошибся он в прогнозе.|我们记录了智能体解谜时的八步操作。预测落空后，它取消了余下的计划，最终也没能通关。我们还发现自己的记录里有个错误。我们把这次观察标成了不可靠。其实智能体准确记录了发生的事，出错的是预测。]]</p>
+      <a href="glass-mind.html#s41">[[Read the experiment notes|Запись эксперимента|查看实验记录]] · § 9.2</a>
+    </div>
+  </div>
+</section>
+<script>
+{
+ const room=document.querySelector('#neocortex .neo-room')
+ const switches=room.querySelectorAll('[data-side]')
+ const step=room.querySelector('.neo-step')
+ const status=room.querySelector('output')
+ const messages=[
+  '[[The left switch lit the reading lamp in our last hotel room. I’ll try it here.|В прошлом номере я включал лампу левой клавишей. Попробую ещё раз.|上个房间的左键能打开台灯。这里我也先试左键。]]',
+  '[[I expected the reading lamp. The ceiling light came on! I’ll turn it off.|Я ошибся. Загорелся верхний свет. Сейчас его выключу.|我以为会打开台灯，结果顶灯亮了！我先关掉它。]]',
+  '[[Just the reading lamp is on. The right switch does what I expected the left one to do.|Горит только настольная лампа. В этом номере её включает правая клавиша.|只有台灯亮着。这个房间里，控制台灯的是右键。]]',
+  '[[Both lights are on. I’ll switch off the ceiling light on the left.|Горят обе лампы. Левой клавишей выключу верхний свет.|两盏灯都亮着。我要用左键关掉顶灯。]]',
+  '[[Both lights are off. The left switch controls the ceiling light. I’ll try the right one.|Теперь темно. Левая клавиша включает верхний свет. Попробую правую.|灯都关了。左键控制顶灯，这次试试右键。]]',
+  '[[Both lights are off. The right switch worked here a moment ago. I’ll use it again.|Обе лампы погасли. Только что правая клавиша включала свет над книгой. Нажму её ещё раз.|两盏灯都灭了。刚才右键打开了台灯，我再按一次。]]'
+ ]
+ const first=step.textContent
+ const next='[[Assistant’s next move|Следующий ход ИИ|助手的下一步]]'
+ const repeat='[[Replay the example|Повторить пример|再试一次]]'
+ let lights=0, tried=0
+ function render(){
+  room.dataset.lights=lights
+  for(const key of switches)key.setAttribute('aria-pressed',String(Boolean(lights & Number(key.dataset.side))))
+  const index=lights || (tried & 2 ? 5 : tried ? 4 : 0)
+  status.textContent='[[AI|ИИ|助手]] — '+messages[index]
+  step.textContent=lights===2?repeat:tried?next:first
+ }
+ function press(side){
+  lights^=side
+  tried|=side
+  render()
+  // Keep the visual result and controls together on a short screen.
+  const rect=room.getBoundingClientRect()
+  const header=document.querySelector('#mg-head')?.getBoundingClientRect().bottom || 0
+  const dock=document.querySelector('#mg-tabs')
+  const bottom=dock && getComputedStyle(dock).position==='fixed'?dock.getBoundingClientRect().top:innerHeight
+  const spare=bottom-header-rect.height
+  if(spare>=0 && (rect.top<header || rect.bottom>bottom))
+   window.scrollBy({top:rect.top-header-spare/2,behavior:'instant'})
+ }
+ function reset(){lights=0;tried=0;render()}
+ for(const key of switches)key.onclick=()=>press(Number(key.dataset.side))
+ room.querySelector('.neo-reset').onclick=reset
+ step.onclick=()=>{
+  if(lights===2)return reset()
+  const useLeft = (lights & 1) || !tried
+  press(useLeft ? 1 : 2)
+ }
+ render()
+}
+</script>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — ARC-AGI-3 / Colony 方法</title>
+  <meta name="description" content="Colony 如何走进 Kaggle:一个图解的 ARC-AGI-3 循环,涵盖观察、假设、行动、后状态、重放与迁移。"/>
+  <link rel="canonical" href="https://mind.glass/zh/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/arc-agi-3.html"/>
+  <script src="../shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="../shared/tokens.css"/>
+  <link rel="stylesheet" href="../shared/layout.css"/>
+  <link rel="stylesheet" href="../shared/paper-objects.css"/>
+  <link rel="stylesheet" href="../shared/arc-agi-3.css"/>
+  <link rel="stylesheet" href="../shared/site-shell.css?v=20260829-shell-theme-v2"/>
+</head>
+<body class="arc-document">
+  <header class="site-header">
+    <div class="brand">mind<span>.glass</span></div>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">思想</a>
+      <a href="society.html">社会</a>
+      <a href="dota-copilot.html">Dota 2 Copilot</a>
+      <a href="arc-agi-3.html" class="active">ARC-AGI-3</a>
+      <a href="frontiers.html">前沿</a>
+    </nav>
+    <span class="claim-pill">仅插图</span>
+  </header>
+
+  <main class="page-simple arc-page">
+    <section class="arc-hero" aria-labelledby="arc-title">
+      <div class="arc-hero__copy">
+        <p class="arc-kicker">ARC‑AGI‑3 · NEOCORTEX 野外笔记 01</p>
+        <h1 id="arc-title">Colony 如何<br/><em>走进 Kaggle。</em></h1>
+        <p class="arc-hero__lead">一个小而可检视的循环把谜题变成证据：看见场景、保持多个假设、选择一个有界的动作，并只从实际到达的后状态中学习。</p>
+        <div class="arc-status" aria-label="Research status">
+          <span>仅插图</span>
+          <span>咨询层</span>
+          <span>不做分数断言</span>
+        </div>
+        <a class="cta" href="#loop">追踪六个动作 ↓</a>
+      </div>
+      <figure class="arc-hero__plate">
+        <div class="arc-hero__plate-meta"><span>板 01 / 观察</span><span>边界：可见状态</span></div>
+        <img src="../assets/arc-agi-3/observation-v1.webp" alt="Technical paper plate showing a colored grid examined through a magnifying glass" width="1254" height="1254" fetchpriority="high"/>
+        <figcaption>Colony 从可见之物开始 —— 而不是从「那里应该有什么」的故事开始。</figcaption>
+      </figure>
+    </section>
+
+    <section class="arc-section arc-loop" id="loop" aria-labelledby="loop-title">
+      <div class="arc-section-head arc-section-head--split">
+        <div>
+          <p class="arc-kicker">工作室 / 六块板</p>
+          <h2 id="loop-title">一个循环，画出<br/>作为一条回执链。</h2>
+          <p>每块板是一种不同的责任。合在一起，它们构成从原始网格到可携带提交包的清晰路径。</p>
+        </div>
+        <div class="arc-stamp-stack" aria-label="Method boundaries">
+          <span>一次一个动作</span>
+          <span>后状态即权威</span>
+          <span>不确定性保持可见</span>
+        </div>
+      </div>
+
+      <div class="arc-illustration-grid">
+        <figure class="arc-illustration-card arc-illustration-card--blue">
+          <div class="arc-illustration-card__image"><img src="../assets/arc-agi-3/observation-v1.webp" alt="Colored ARC grid under a magnifying glass" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">01 / 观察</span><strong>让场景显式化。</strong><p>对象、关系、可供性以及当前帧进入记录。</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--gold">
+          <div class="arc-illustration-card__image"><img src="../assets/arc-agi-3/hypothesis-v1.webp" alt="Several bounded hypotheses branching from a puzzle grid" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">02 / 假设</span><strong>让分支保持有界。</strong><p>在选择一个动作之前先比较候选解释。</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--red">
+          <div class="arc-illustration-card__image"><img src="../assets/arc-agi-3/motor-gate-v1.webp" alt="Mechanical motor gate allowing one safe action" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">03 / 行动门</span><strong>让门敢于拒绝。</strong><p>不安全或无支撑的动作停在边界，而不是变成传说。</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--green">
+          <div class="arc-illustration-card__image"><img src="../assets/arc-agi-3/afterstate-v1.webp" alt="Before and after puzzle grids compared with a caliper" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">04 / 后状态</span><strong>测量改变了什么。</strong><p>观察到的结果高于预测。差值就是课。</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--violet">
+          <div class="arc-illustration-card__image"><img src="../assets/arc-agi-3/replay-memory-v1.webp" alt="Replay receipts joined by blue threads around a memory graph" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">05 / 重放</span><strong>把伤痕带向前。</strong><p>谱系、残余不确定性与有用的失败保持附着在episode上。</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--tide">
+          <div class="arc-illustration-card__image"><img src="../assets/arc-agi-3/kaggle-transfer-v1.webp" alt="Sealed evidence packet moving through an official frame toward a pixel grid" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">06 / 迁移</span><strong>只打包挣得的东西。</strong><p>Colony 带着一个有界、携带谱系的包进入正式框。</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="arc-section arc-transfer" aria-labelledby="transfer-title">
+      <div class="arc-transfer__intro">
+        <p class="arc-kicker">交接 / COLONY → KAGGLE</p>
+        <h2 id="transfer-title">结果不是一条路线。<br/><em>它是一条可辩护的痕迹。</em></h2>
+        <p>ARC‑AGI‑3 在此作为认知的压力测试：系统能否在从探索性 Colony 进入官方沙盒时保持意图、行动、证据与不确定性？</p>
+      </div>
+      <div class="arc-ledger" aria-label="Evidence ledger">
+        <div><strong>01</strong><span>场景 / 已观察</span></div>
+        <div><strong>02</strong><span>假设 / 有界</span></div>
+        <div><strong>03</strong><span>动作 / 过门</span></div>
+        <div><strong>04</strong><span>后状态 / 已比对</span></div>
+        <div><strong>05</strong><span>记忆 / 可重放</span></div>
+        <div><strong>06</strong><span>包 / 可归因</span></div>
+      </div>
+    </section>
+
+    <p class="arc-footer-note">先让记忆语义化、可执行；再扩大梦境的地平线。</p>
+    <a class="cta" href="index.html">返回思想 →</a>
+  </main>
+
+  <footer class="site-footer">mind.glass · ARC-AGI-3 · 仅插图 · 咨询层，非行动权限</footer>
+  <script src="../shared/locale.js" data-locale="zh"></script>
+</body>
+</html>

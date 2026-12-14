@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbf8ef"/>
+      <stop offset=".55" stop-color="#f3eddf"/>
+      <stop offset="1" stop-color="#e9dfcd"/>
+    </linearGradient>
+    <pattern id="fiber" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <path d="M0 8h48M0 32h48" stroke="#bcae98" stroke-opacity=".08"/>
+      <circle cx="10" cy="20" r="1" fill="#a89982" fill-opacity=".08"/>
+      <circle cx="38" cy="42" r="1" fill="#a89982" fill-opacity=".06"/>
+    </pattern>
+    <filter id="soft-shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur"/>
+      <feOffset dy="12" result="offset"/>
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.13 0 0 0 0 0.08 0 0 0 .18 0"/>
+      <feBlend in="SourceGraphic"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m0 0 10 5-10 5" stroke="#756d61" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <g id="boundary" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="120" cy="90" rx="66" ry="54" stroke-width="4" stroke-dasharray="12 9"/>
+      <circle cx="120" cy="90" r="7" fill="#5b574f" stroke="none"/>
+      <path d="M120 20v18M120 142v18M50 90h18M172 90h18" stroke-width="3" opacity=".6"/>
+    </g>
+    <g id="observe" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 90c26-37 56-54 92-54s66 17 92 54c-26 37-56 54-92 54S54 127 28 90Z" stroke-width="4"/>
+      <circle cx="120" cy="90" r="29" stroke-width="4"/>
+      <circle cx="120" cy="90" r="12" fill="#5b574f" stroke="none"/>
+      <circle cx="125" cy="84" r="4" fill="#fbf8ef" stroke="none"/>
+      <path d="M62 55 48 42M178 55l14-13" stroke-width="3"/>
+    </g>
+    <g id="model" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 124 91 68l55 39 46-56M48 124l43-56M91 68l55 39M146 107l46-56" stroke-width="4"/>
+      <circle cx="48" cy="124" r="12" fill="#f3eddf" stroke-width="4"/>
+      <circle cx="91" cy="68" r="12" fill="#f3eddf" stroke-width="4"/>
+      <circle cx="146" cy="107" r="12" fill="#f3eddf" stroke-width="4"/>
+      <circle cx="192" cy="51" r="12" fill="#f3eddf" stroke-width="4"/>
+      <path d="m182 48 8-3 1 9" stroke-width="3"/>
+    </g>
+    <g id="remember" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M65 28h111v126H65z" stroke-width="4"/>
+      <path d="M82 48h77M82 72h77M82 96h58M82 120h67" stroke-width="3" opacity=".68"/>
+      <path d="M65 28c-12 0-18 8-18 18v101c0 9 7 15 18 15M176 28c12 0 18 8 18 18v101c0 9-7 15-18 15" stroke-width="3" opacity=".6"/>
+      <path d="M55 52h10M55 76h10M55 100h10M55 124h10" stroke-width="3"/>
+    </g>
+    <g id="reflect" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="120" cy="79" rx="52" ry="64" stroke-width="4"/>
+      <path d="M120 143v16M91 159h58M82 165h76" stroke-width="4"/>
+      <path d="M100 42c13-15 32-21 47-13M101 118c12 10 29 13 43 7" stroke-width="3" opacity=".6"/>
+    </g>
+    <g id="select" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="120" cy="88" r="53" stroke-width="4"/>
+      <path d="m120 37 12 49-12 56-12-56 12-49Z" fill="#f3eddf" stroke-width="4"/>
+      <path d="M69 88h39M132 88h39M120 37v20M120 119v20" stroke-width="3" opacity=".68"/>
+      <circle cx="120" cy="88" r="7" fill="#5b574f" stroke="none"/>
+    </g>
+    <g id="act" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M86 143c-13-14-17-31-12-46l11-37c2-7 12-7 14 0l-3 29 9-53c1-8 12-8 14 0l-4 52 9-63c1-8 12-8 14 0l-4 65 9-48c2-8 13-7 14 1l-5 65 9-24c3-7 13-5 14 3 2 14-5 35-17 48-9 10-20 13-35 13-11 0-20-1-23-5Z" stroke-width="4"/>
+      <path d="M96 157h69" stroke-width="4" opacity=".6"/>
+    </g>
+    <g id="afterstate" stroke="#5b574f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62 40v101M62 40h40M62 141h40M178 40v101M178 40h-40M178 141h-40" stroke-width="4"/>
+      <path d="M78 71h82M78 110h82" stroke-width="3" stroke-dasharray="7 8" opacity=".6"/>
+      <path d="m105 90 28-16v32l-28-16Z" fill="#f3eddf" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <rect x="14" y="14" width="1172" height="872" rx="28" fill="url(#paper)" stroke="#aaa08e" stroke-width="2"/>
+  <rect x="14" y="14" width="1172" height="872" rx="28" fill="url(#fiber)"/>
+  <path d="M91 173C205 70 356 58 493 90" stroke="#a99b87" stroke-width="2" stroke-dasharray="5 12" opacity=".5" marker-end="url(#arrow)"/>
+  <path d="M707 91c146-35 286 31 361 143" stroke="#a99b87" stroke-width="2" stroke-dasharray="5 12" opacity=".5" marker-end="url(#arrow)"/>
+  <path d="M1066 514c-20 111-111 203-211 241" stroke="#a99b87" stroke-width="2" stroke-dasharray="5 12" opacity=".5" marker-end="url(#arrow)"/>
+  <path d="M495 758c-128 40-250 15-329-75" stroke="#a99b87" stroke-width="2" stroke-dasharray="5 12" opacity=".5" marker-end="url(#arrow)"/>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="399" y="216" width="402" height="478" rx="20" fill="#f8f4e9" stroke="#5b574f" stroke-width="5"/>
+    <rect x="416" y="233" width="368" height="444" rx="12" fill="#f4efe3" stroke="#a49a88" stroke-width="2"/>
+    <path d="M448 281 753 263M447 330 748 312M449 385 756 363M452 447 745 427M451 518 759 496M449 590 749 567M459 641 739 624" stroke="#c1b5a2" stroke-width="2" opacity=".28"/>
+    <path d="M435 252c58 61 75 111 80 173M761 257c-55 53-72 108-78 170" stroke="#fffdf7" stroke-width="3" opacity=".7"/>
+  </g>
+
+  <g transform="translate(485 34) scale(.9)"><use href="#boundary"/></g>
+  <g transform="translate(876 67) scale(.83)"><use href="#observe"/></g>
+  <g transform="translate(895 321) scale(.76)"><use href="#model"/></g>
+  <g transform="translate(887 610) scale(.72)"><use href="#remember"/></g>
+  <g transform="translate(502 716) scale(.7)"><use href="#reflect"/></g>
+  <g transform="translate(204 700) scale(.72)"><use href="#select"/></g>
+  <g transform="translate(67 426) scale(.76)"><use href="#act"/></g>
+  <g transform="translate(174 100) scale(.75)"><use href="#afterstate"/></g>
+</svg>

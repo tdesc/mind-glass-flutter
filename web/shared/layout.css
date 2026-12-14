@@ -1,0 +1,12 @@
+.frontiers-page img{display:block;max-width:100%;height:auto}
+.frontiers-page .nav a{min-height:32px;display:inline-flex;align-items:center}
+.frontiers-page .nav a:last-child{color:var(--gold)}
+.frontiers-page .site-header{gap:1rem}
+.frontiers-page [id]{scroll-margin-top:8rem}
+@media(max-width:850px){
+.frontiers-page .site-header{position:relative;display:flex;flex-wrap:wrap;padding:16px}
+.frontiers-page .nav{gap:4px 14px;order:2;width:100%}
+.frontiers-page .claim-pill{display:none}
+.frontiers-page .terra-hero{padding-top:2rem}
+.frontiers-page h1,.frontiers-page h2{overflow-wrap:anywhere}
+}

@@ -1,0 +1,106 @@
+/* The covers keep their own palettes. An open experiment uses a dark stage. */
+body:has(#lab),.surface:has(#lab){background:#0b1115;color:#e5ebe8;transition:none}
+body:has(#lab):after{display:none}
+.page:has(#lab){--ink:#f2eee3;--paper:#0e151a;--signal:#e2bf86;background:radial-gradient(ellipse at 75% 40%,#203039 0%,transparent 65%)}
+.page:has(#lab) .logo{font:800 30px/1 system-ui;letter-spacing:-.07em;transform:none;-webkit-text-stroke:0}
+.page:has(#lab) nav button[aria-pressed=true],.page:has(#lab) #about,.page:has(#lab) .languages a[aria-current]{background:none;color:var(--signal);box-shadow:none;padding-inline:0}
+.page:has(#lab) .languages a[aria-current]{padding-inline:7px}
+.page:has(#lab) .languages{border-color:#ffffff30}
+.page:has(#lab) footer{background:none;border-color:#ffffff24}
+.page:has(#lab) footer .pick:not([aria-pressed=true]){opacity:.63;filter:saturate(.6)}
+.page:has(#lab) footer .pick[aria-pressed=true]:after{background:var(--signal)}
+.page main.experiment{max-width:1450px;padding-inline:2%}
+#lab{--ink:#eff5f0;grid-template-columns:37% 58%;gap:0 5%;font-family:system-ui}
+#lab[data-scene="3"]{grid-template-columns:30% 66%;gap:0 4%}
+#lab .topline{border-top:1px solid #d5c9ad45;color:var(--signal);margin-bottom:1.6vw}
+#lab .topline strong,#lab .stamp{letter-spacing:.13em;font-weight:600}
+#lab .topline button,#lab a{font-weight:550;text-decoration:none;color:#b9c9c8}
+#lab h2{transform:none;font:500 clamp(38px,4.2vw,72px)/1.05 Georgia,serif;text-transform:none;letter-spacing:-.045em;color:#fff4da;outline:none}
+#lab p{font-size:clamp(16px,1.3vw,20px);color:#bfcccf;line-height:1.48}
+#lab .plot{background:linear-gradient(145deg,#172931,#101b23);border:1px solid #accac439;border-radius:4px;box-shadow:0 18px 48px #0004}
+#lab[data-scene="3"] .plot{border-color:#dbb67369}
+#lab .readout{border-top:1px solid #d3dddb30;background:#ffffff05;color:#d4dfde;font-weight:450;line-height:1.45;font-size:clamp(16px,1.32vw,20px)}
+#lab .stamp{color:#e0c58e}
+#lab .row button{font:500 15px/1.2 system-ui;border-radius:4px;border:1px solid #ffffff3d;color:#dfe6e2}
+#lab .row button[aria-pressed=true]{color:#a0f4dc;background:#25403e;border-color:#72c6aa87}
+#lab .row button.run,#lab .links a:first-child{background:linear-gradient(120deg,#efd299,#d3aa6b);color:#192223;padding:13px 18px;border:0;border-radius:3px;font-weight:650}
+#lab .links button{border:none}
+#lab .row button:hover{box-shadow:none;border-color:#e0c58e}
+#lab .links{gap:12px}
+#lab .links a:not(:first-child){color:#e6cca2}
+#lab label{font-weight:500;color:#d4dfde}
+#lab input{accent-color:#e0bb7a}
+#lab .steps button{padding-inline:0}
+#lab svg{background:radial-gradient(ellipse at 50% 30%,#2d4d534a,transparent 70%);font-family:system-ui;font-weight:550}
+#lab svg text{letter-spacing:.015em}
+#lab svg path,#lab svg circle,#lab svg rect{stroke-width:1}
+#lab svg rect[stroke-width="0"]{stroke:none}
+#lab svg circle,#lab svg rect{rx:4px}
+#lab svg circle{filter:drop-shadow(0 1px 5px #0005)}
+#lab svg [fill="#fffaef"],#lab svg [fill="#fff"]{fill:#111d26}
+#lab svg [fill="#eee8df"],#lab svg [fill="#eee9df"],#lab svg [fill="#e9e5da"],#lab svg [fill="#c9c4c0"]{fill:#30454d}
+#lab svg [fill="#d7c9f8"]{fill:#485673}
+#lab svg [stroke="var(--ink)"]:not(path){stroke:#accac45e}
+#lab svg [stroke="var(--ink)"]:is(path){stroke:#dfc594}
+#lab svg [fill="#ff9cb8"]{fill:#793f4f}
+#lab svg [fill="#84e7be"]{fill:#20564e}
+#lab svg [fill="#ffd464"]{fill:#84602b}
+#lab svg [fill="#fffaf0"]{fill:#101b23}
+@media(max-width:780px){
+ .page:has(#lab) .logo{font-size:clamp(20px,5vw,25px)}
+ .page main.experiment{padding-inline:4%}
+ #lab .topline{margin-bottom:6px;padding-bottom:0}
+ #lab h2{font-size:clamp(25px,6.6vw,36px);margin-bottom:5px}
+ #lab p{font-size:15px;line-height:1.34;margin-bottom:12px}
+ #lab .plot{width:min(100%,500px)}
+ #lab .readout{font-size:15px;line-height:1.28}
+ #lab .row button{font-size:14px}
+ #lab .links a:first-child{font-size:14px;padding:12px}
+ #lab .links{gap:12px}
+ #lab .stamp{font-size:10px}
+ #lab .row button.run{padding:10px 12px}
+ #lab .links button{min-height:36px}
+}
+#lab #labtitle:focus{outline:none}
+.page:has(#lab) .logo{-webkit-text-stroke:0}
+.page:has(#lab) header{gap:4px}
+.page:has(#lab) .languages a[lang]{padding-inline:6px}
+#lab:not([data-scene="3"]) .intro .emblem{display:block;width:clamp(90px,9vw,145px);margin:0 0 15px;filter:drop-shadow(0 6px 24px #91e5de30)}
+#lab[data-scene="0"] .emblem{filter:sepia(.4);opacity:.85}
+#lab .plot svg{background-image:linear-gradient(#abcfd308 1px,transparent 1px),linear-gradient(90deg,#abcfd308 1px,transparent 1px),radial-gradient(ellipse at 50% 30%,#31505555,transparent 70%);background-size:22px 22px,22px 22px,auto}
+#lab .plot svg rect{rx:3px}
+#lab[data-scene="4"] .plot svg rect{rx:35px}
+@media(max-width:780px){
+ #lab:not([data-scene="3"]) .intro .emblem{float:right;width:60px;margin:0 0 6px 9px}
+ #lab:not([data-scene="3"]) .intro{display:flow-root}
+ #lab:not([data-scene="3"]) p{font-size:14px;line-height:1.28;margin-bottom:8px}
+ #lab:not([data-scene="3"]) .links a:first-child{background:none;color:#edce9b;padding:6px 0;font-weight:550}
+ #lab:not([data-scene="3"]) .links{gap:16px}
+ #lab:not([data-scene="3"]) .readout{font-size:14px}
+ #lab:not([data-scene="3"]) .row button{min-height:40px}
+ #lab:not([data-scene="3"]) .row .run{padding:9px 13px}
+}
+#lab .topline{border-top:2px solid var(--cover);color:var(--cover)}
+#lab .controls .run{background:var(--cover);color:#111820}
+#lab .stamp{color:var(--cover)}
+#lab .evidence button[aria-pressed=true]{border-color:var(--cover);color:var(--cover)}
+@media(max-width:780px){
+ #lab[data-scene="4"] .plot svg{max-height:23svh}
+ #lab[data-scene="4"] .controls{gap:7px}
+ #lab[data-scene="4"] .readout{min-height:0;padding:9px}
+}
+#lab .controls .row button[aria-pressed=true]{background:var(--cover);color:#101821;border-color:var(--cover);font-weight:750}
+@media(max-width:780px){
+ #lab:not([data-scene="3"]) .plot svg{max-height:23svh}
+ #lab:not([data-scene="3"]) .readout{min-height:0;padding:8px 11px}
+ #lab .controls{margin-top:9px;gap:7px}
+ #lab[data-scene="3"] .intro p{font-size:14px;line-height:1.28;margin-bottom:8px}
+ #lab[data-scene="3"] .links{margin-top:0}
+ #lab .topline{margin-bottom:3px}
+ #lab .links{padding-bottom:10px}
+ .page #source:has(.feature) a.feature{margin-inline:0}
+}
+
+#lab .controls button[hidden]{display:none}
+#lab[data-scene="0"] .row{flex-wrap:wrap}
+#lab[data-scene="0"] .row button{min-height:44px}

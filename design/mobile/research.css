@@ -1,0 +1,79 @@
+.hero-map:after{display:none}
+#neocortex{
+ --neo-gap:clamp(32px,5.3vw,110px);
+ background:var(--blue);border-block:2px solid;color:var(--ink);
+ padding:clamp(36px,4.6vw,82px) max(5.5%,(100% - 1400px)/2);
+ display:grid;grid-template-columns:1fr 1.05fr;
+ grid-template-areas:"intro room" "notes room" "evidence evidence";
+ gap:24px var(--neo-gap);align-items:start;
+ font:450 clamp(17px,1.3vw,21px)/1.45 "Helvetica Neue",Arial,sans-serif;
+ overflow-wrap:normal;hyphens:none
+}
+#neocortex>*{min-width:0}
+#neocortex .neo-intro{grid-area:intro;align-self:end}
+#neocortex .neo-tag{font:700 13px/1.3 Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}
+#neocortex h2{
+ font:800 clamp(38px,4.3vw,70px)/1.02 "Helvetica Neue",Arial,sans-serif;
+ text-transform:none;letter-spacing:-.05em;transform:none;
+ text-wrap:balance;margin:18px 0
+}
+#neocortex h3{font:750 clamp(22px,1.8vw,30px)/1.12 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
+#neocortex p{margin:0;text-wrap:pretty;max-width:60ch}
+#neocortex .neo-notes{grid-area:notes}
+#neocortex details{font-size:.92em;border-bottom:1px solid #22165e40}
+#neocortex details:first-of-type{border-top:1px solid #22165e40;margin-top:22px}
+#neocortex summary{cursor:pointer;list-style:none;padding:13px 0;display:flex;align-items:center;justify-content:space-between;font-weight:650;gap:12px}
+#neocortex summary::-webkit-details-marker{display:none}
+#neocortex summary:after{content:"+";font:500 24px/1 Arial}
+#neocortex details[open] summary:after{content:"−"}
+#neocortex details p{padding:0 0 18px}
+#neocortex .neo-limit{margin-top:16px;font-size:15px;line-height:1.4;color:#433d68}
+#neocortex .neo-room{
+ grid-area:room;align-self:start;
+ background:#fff9ed;border-radius:22px;overflow:hidden;
+ box-shadow:0 10px 24px #29145314;
+ border:2px solid var(--ink)
+}
+#neocortex .neo-room[data-lights="1"],#neocortex .neo-room[data-lights="3"]{--bulb:#fffad7;--wood:#a86648;--page:#fff0c1}
+#neocortex .neo-room[data-lights="2"],#neocortex .neo-room[data-lights="3"]{--lamp:#ffface;--shade:#f16e41;--page:#fffad7}
+#neocortex .neo-scene svg{width:100%;height:auto;display:block}
+#neocortex .neo-scene .neo-reading,#neocortex .neo-scene .neo-overhead{opacity:0}
+#neocortex [data-lights="1"] .neo-overhead,#neocortex [data-lights="2"] .neo-reading,#neocortex [data-lights="3"] .neo-reading,#neocortex [data-lights="3"] .neo-overhead{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #neocortex .neo-scene g{transition:opacity .25s ease}
+}
+#neocortex .neo-desk{padding:22px clamp(18px,2vw,34px) 24px}
+#neocortex .neo-line{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+#neocortex button{font:650 16px/1.18 "Helvetica Neue",Arial,sans-serif;cursor:pointer;background:transparent;color:inherit;min-height:44px;padding:0;border:0;touch-action:manipulation}
+#neocortex :is(button,summary):focus-visible{outline:3px solid #7851ca;outline-offset:3px}
+#neocortex .neo-reset{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#neocortex .neo-switches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 17px}
+#neocortex [data-side]{display:flex;align-items:center;justify-content:center;gap:10px;background:#f8eed9;border:1.5px solid var(--ink);border-radius:11px;box-shadow:0 3px var(--ink);height:52px}
+#neocortex [data-side] span{width:20px;height:26px;border:1.6px solid;border-radius:4px;background:#fffdf6;box-shadow:inset 0 -7px #cfc0b6}
+#neocortex [aria-pressed=true]{background:var(--yellow);transform:translateY(2px);box-shadow:0 1px var(--ink)}
+#neocortex [aria-pressed=true] span{box-shadow:inset 0 7px #d79646}
+#neocortex output{display:block;min-height:2.72em;font-size:clamp(16px,1.18vw,19px);line-height:1.36;text-wrap:pretty}
+#neocortex .neo-step{color:var(--cream);background:var(--ink);border-radius:28px;padding:12px 22px}
+#neocortex .neo-step:hover{background:#40358c}
+#neocortex .neo-evidence{grid-area:evidence;display:grid;grid-template-columns:1fr 1.05fr;gap:var(--neo-gap);border-top:2px solid;padding-top:30px;margin-top:16px}
+#neocortex .neo-evidence h3{font-size:clamp(28px,2.4vw,40px);margin:12px 0}
+#neocortex .neo-evidence a{display:inline-block;padding:12px 0}
+@media(max-width:850px){
+ #neocortex{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "room" "notes" "evidence";padding:28px max(5%,(100% - 600px)/2);gap:22px;font-size:17px}
+ #neocortex .neo-evidence{grid-template-columns:1fr;gap:0;margin-top:2px;padding-top:20px}
+ #neocortex h2{margin:10px 0 12px;font-size:clamp(30px,7vw,44px)}
+}
+@media(max-width:500px){
+ #neocortex{padding:10px 4.5% 30px;gap:10px;font-size:16px;line-height:1.32}
+ #neocortex h2{margin:5px 0 6px;font-size:clamp(25px,7vw,32px)}
+ #neocortex .neo-room{border-radius:16px}
+ #neocortex .neo-tag{font-size:12px}
+ #neocortex .neo-line{gap:8px;margin-top:4px}
+ #neocortex .neo-reset{padding:0 5px}
+ #neocortex .neo-desk{padding:11px 12px}
+ #neocortex .neo-switches{margin:0 0 11px;gap:9px}
+ #neocortex [data-side]{height:44px;font-size:15px;gap:7px}
+ #neocortex output{min-height:4.08em;font-size:15px}
+ #neocortex .neo-step{flex:1;font-size:15px;padding:8px 9px}
+ #neocortex .neo-notes{margin-top:10px}
+}

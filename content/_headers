@@ -1,0 +1,22 @@
+/*
+ X-Content-Type-Options: nosniff
+ Referrer-Policy: strict-origin-when-cross-origin
+ Permissions-Policy: camera=(), microphone=(), geolocation=()
+*/
+
+/index.html
+  Cache-Control: public, max-age=300
+
+/shared/*
+  Cache-Control: public, max-age=86400
+
+/papers/*
+  Cache-Control: public, max-age=3600
+  Content-Type: text/markdown; charset=utf-8
+
+/llms.txt
+  Cache-Control: public, max-age=300
+  Content-Type: text/plain; charset=utf-8
+
+/layers/*
+  Cache-Control: public, max-age=86400

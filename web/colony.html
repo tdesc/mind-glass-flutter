@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet Colony · mind.glass</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:500 18px/1.45 "Helvetica Neue",Arial,sans-serif;color:var(--ink,#123f39);background:var(--paper,#91edc3)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{padding:24px 6vw;flex-wrap:wrap}a{color:inherit;font-weight:700;text-underline-offset:5px}
+header a:first-child{font:bold italic 32px Arial;letter-spacing:-.08em;text-decoration:none;transform:rotate(-4deg)}
+main{margin:auto;max-width:1450px;padding:3vh 6vw}
+.row{min-height:65svh}.copy{width:53%}small{font:bold 14px monospace;letter-spacing:.1em;text-transform:uppercase}
+h1{font:900 clamp(54px,7vw,114px)/.93 Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:-.035em;margin:.28em 0;transform:rotate(-2deg)}
+p{max-width:32em;font-size:clamp(18px,1.6vw,26px);letter-spacing:-.025em}
+.art{width:44%;aspect-ratio:1.095;background:url(atlas.png) 0 0/200% 219% no-repeat}
+#nova .art{background-position:100% 0}
+#test .art,#decision .art{aspect-ratio:1;background:url(crew.webp) 0 0/300% 200% no-repeat}
+#decision .art{background-position:50% 100%;clip-path:inset(0 5% 0 0)}
+footer a{text-decoration:none;display:inline-block;padding:10px 16px;border:2px solid;border-radius:28px}
+footer a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav{display:flex;gap:6px}footer{justify-content:center}section[hidden]{display:none}
+@media(max-width:760px){.row{flex-direction:column;justify-content:center;gap:6px}.copy{width:100%}.art{width:min(72vw,32svh)}footer a{padding:8px 11px}footer{gap:8px;padding:16px 2vw}header{font-size:15px}h1{font-size:clamp(48px,12vw,76px)}}
+.choices{display:flex;flex-wrap:wrap;gap:8px}button{background:var(--ink);color:var(--paper);font:bold 16px Arial;cursor:pointer;padding:14px 18px;border:0;border-radius:32px}button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}#reply{font-size:18px;font-weight:bold}h1{font-size:clamp(48px,6vw,96px);overflow-wrap:anywhere}#colony h1{font-size:clamp(42px,5.25vw,86px)}
+</style>
+<header><a href="index.html#colony">mind.glass</a><a href="frontiers.html">Frontiers ↗</a></header>
+<main aria-live="polite">
+<section id="colony" class="row"><div class="copy"><small>01 / 04 · Thought in Colony</small><h1>Can memory change a choice?</h1><p>Imagine an agent placing an order. It sends a request, waits, then hears nothing. Should it try again?</p><p>Nova gives three agents different jobs. One records a prediction, one finds the evidence and one challenges the conclusion.</p><a href="#nova">Follow Nova’s experiment →</a></div><div class="art" role="img" aria-label="Colony’s interconnected observatories"></div></section>
+<section id="nova" class="row"><div class="copy"><small>02 / 04 · Nova coordinates the study</small><h1>Nova’s test</h1><p>Nova asks the team to predict the result before opening the log. The first hypothesis is simple. If the server stayed silent, the order never arrived.</p><p>Which observation would change your mind?</p><div class="choices"><button data-response="Silence tells us about the connection. We still need evidence from the server.">Another timeout</button><button data-response="A matching launch would contradict the prediction. Now check order 17.">A matching launch</button></div><p id="reply" role="status"></p><a href="#test">Reveal the observation →</a></div><div class="art" role="img" aria-label="Nova, Colony’s research coordinator"></div></section>
+<section id="test" class="row"><div class="copy"><small>03 / 04 · Observation · simulated log</small><h1>It started.</h1><p><strong>10:02:11</strong> · Request sent for order 17<br><strong>10:02:12</strong> · Server started job A<br><strong>10:02:21</strong> · Client timed out</p><p>The missing reply concealed a launch. Retrying could duplicate the job. The team records a better rule. Look up the order ID before retrying.</p><a href="#decision">Does the rule transfer? →</a></div><div class="art" role="img" aria-label="Glass Factory builder"></div></section>
+<section id="decision" class="row"><div class="copy"><small>04 / 04 · Open research question</small><h1>Try order 18.</h1><p>Another timeout. This time the log is empty. Does the agent check whether the log is current, or blindly repeat the last answer?</p><p>Run the same cases with and without access to the earlier memory. Count duplicate launches and missed orders. This is a proposed experiment. No live jobs were submitted.</p><a href="frontiers.html#paper-hola">Explore the memory research ↗</a><br><a href="index.html#glass-mind">See the Glass Mind cycle ↗</a></div><div class="art" role="img" aria-label="Glass Mind"></div></section>
+</main>
+<footer><a id="prev" href="#colony" aria-label="Previous slide">←</a><nav aria-label="Slides"><a href="#colony">1</a><a href="#nova">2</a><a href="#test">3</a><a href="#decision">4</a></nav><a id="next" href="#nova" aria-label="Next slide">→</a></footer>
+<script>
+const slides=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')]
+const prev=document.querySelector('#prev'),next=document.querySelector('#next')
+function render(){
+ const i=Math.max(0,links.findIndex(a=>a.hash===location.hash))
+ slides.forEach((s,j)=>{s.hidden=i!==j;links[j].removeAttribute('aria-current')})
+ links[i].setAttribute('aria-current','step')
+ const [paper,ink]=[['#91edc3','#123f39'],['#95d6ff','#152570'],['#ffe456','#22165e'],['#c5f3ff','#20204d']][i]
+ document.body.style.setProperty('--paper',paper)
+ document.body.style.setProperty('--ink',ink)
+ prev.href=links[(i+3)%4].href
+ next.href=links[(i+1)%4].href
+ window.scrollTo(0,0)
+}
+for(const b of document.querySelectorAll('button')) b.onclick=()=>{
+ for(const option of document.querySelectorAll('button'))option.setAttribute('aria-pressed',option===b)
+ document.getElementById('reply').textContent=b.dataset.response
+}
+onhashchange=render
+onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()}
+render()
+</script></html>

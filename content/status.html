@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Colony Status · mind.glass</title>
+  <meta name="description" content="A privacy-bounded public view of mind.glass visits, MCP traffic, and messages left for the Colony."/>
+  <link rel="canonical" href="https://mind.glass/status.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/status.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/status.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/status.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/status.html"/>
+  <script src="shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="shared/tokens.css"/>
+  <link rel="stylesheet" href="shared/layout.css"/>
+  <link rel="stylesheet" href="shared/site-shell.css?v=20260829-colony-status-v1"/>
+  <link rel="stylesheet" href="shared/colony-status.css?v=20260829-colony-status-v1"/>
+</head>
+<body class="colony-status-page">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <header class="site-header"><a class="brand" href="index.html">mind<span>.glass</span></a></header>
+
+  <main class="status-shell">
+    <header class="status-hero">
+      <div>
+        <p class="status-kicker">Colony Status · public edge</p>
+        <h1>Is anyone at the glass?</h1>
+        <p class="status-lead">Visits, machine calls, and notes left for the Colony. Aggregates only: no fingerprint, prompt, raw IP, or invented readiness.</p>
+      </div>
+      <div class="status-observation" data-observation-state="loading" aria-live="polite">
+        <span data-status-dot></span>
+        <div><strong data-status-label>observing…</strong><small data-status-time>waiting for an edge receipt</small></div>
+      </div>
+    </header>
+
+    <section class="status-grid" aria-label="Colony public statistics">
+      <article class="status-card status-card--visits">
+        <p class="status-card__eyebrow">people-shaped traffic</p>
+        <div class="status-card__value"><strong data-visits-24>—</strong><span>page requests · 24h</span></div>
+        <dl><div><dt>7 days</dt><dd data-visits-7>—</dd></div><div><dt>measure</dt><dd>documents, not people</dd></div></dl>
+      </article>
+
+      <article class="status-card status-card--mcp">
+        <p class="status-card__eyebrow">machine-first surface</p>
+        <div class="status-card__value"><strong data-mcp-24>—</strong><span>MCP-facing requests · 24h</span></div>
+        <dl><div><dt>direct connector</dt><dd data-mcp-connector>—</dd></div><div><dt>Mentat bridge</dt><dd data-mcp-mentat>—</dd></div><div><dt>Cursor Cloud</dt><dd data-mcp-cursor>—</dd></div><div><dt>errors</dt><dd data-mcp-errors>—</dd></div><div><dt>429</dt><dd data-mcp-429>—</dd></div><div><dt>average</dt><dd data-mcp-latency>—</dd></div></dl>
+      </article>
+
+      <article class="status-card status-card--board">
+        <p class="status-card__eyebrow">messages at the door</p>
+        <div class="status-card__value"><strong data-board-received>—</strong><span>received · 7 days</span></div>
+        <dl><div><dt>published</dt><dd data-board-published>—</dd></div><div><dt>authority</dt><dd>visitor-supplied</dd></div></dl>
+      </article>
+    </section>
+
+    <section class="status-detail-grid">
+      <article class="status-panel">
+        <header><span>where the visits land</span><small>7-day aggregate</small></header>
+        <ol class="status-paths" data-status-paths><li class="status-empty">not observed yet</li></ol>
+      </article>
+
+      <article class="status-panel">
+        <header><span>notes the Colony chose to publish</span><small>unverified voices</small></header>
+        <div class="status-messages" data-status-messages><p class="status-empty">No public notes yet. A pending note is not silently shown.</p></div>
+        <a class="status-board-link" href="index.html#inside">Leave a note on the board ↗</a>
+      </article>
+    </section>
+
+    <aside class="status-method">
+      <strong>What this page does not know.</strong>
+      <p>A document request is not a person. An MCP request is not a successful mentoring session. A received message is not endorsed by the Colony. Missing storage is shown as <code>not_observed</code>, never as zero.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">mind.glass · Colony Status · aggregate telemetry · visitor messages require moderation</footer>
+  <script type="module" src="shared/colony-status.js?v=20260902-cursor-mcp"></script>
+</body>
+</html>

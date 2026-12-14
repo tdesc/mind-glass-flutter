@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>mind.glass — Meet the Colony</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.35 "Helvetica Neue",Arial,sans-serif;transition:background .45s,color .45s}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.page{margin:auto;max-width:1640px;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 5%}
+button,a{color:inherit;cursor:pointer;font-family:inherit;font-weight:700;font-size:1rem;text-decoration:none;background:none;border:0;padding:0;transition:transform .2s}
+button:hover,a:hover{transform:translateY(-3px)}header,nav,footer,.tag,.pill{display:flex;align-items:center}header{justify-content:space-between;padding:18px 0}
+.logo{font:1000 italic clamp(28px,3vw,48px)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.085em;-webkit-text-stroke:.04em;transform:rotate(-4deg)}
+nav{gap:3vw}nav button{padding:10px 0}nav [aria-pressed=true]{text-decoration:underline wavy 2px;text-underline-offset:8px}
+.pill{background:var(--ink);color:var(--paper);border-radius:50px;gap:12px;padding:15px 24px;justify-content:center}
+main{display:grid;grid-template-columns:45% 55%;align-items:center;padding:1% 2.4%}
+.tag{gap:14px;font:bold .82rem/1 monospace;letter-spacing:.11em;text-transform:uppercase}.tag:before{content:"✳";font:bold 26px/1 Arial}.tag i{width:42px;border-top:2px solid}
+h1{margin:18px 0 21px;position:relative;transform:rotate(-3deg);width:min(97%,64vh)}
+h1 svg{display:block;width:100%;overflow:visible;fill:currentColor;font:1000 145px Impact,"Arial Black",sans-serif;stroke:currentColor;stroke-width:3}
+.seal{display:grid;place-items:center;position:absolute;left:77%;top:3%;width:24%;aspect-ratio:1;background:var(--accent);transform:rotate(15deg);clip-path:polygon(100% 50%,92.34673337952495% 57.466871639678004%,96.98463103929542% 67.10100716628344%,87.23909236273087% 71.5%,88.3022221559489% 82.13938048432696%,77.6398672165212% 82.93991105411605%,75% 93.30127018922192%,64.70686616300375% 90.40678269379406%,58.68240888334652% 99.2403876506104%,50% 93%,41.31759111665349% 99.2403876506104%,35.293133836996255% 90.40678269379407%,25.00000000000001% 93.30127018922194%,22.360132783478807% 82.93991105411605%,11.697777844051103% 82.13938048432698%,12.760907637269142% 71.50000000000001%,3.015368960704585% 67.10100716628344%,7.653266620475058% 57.466871639678004%,0% 50.00000000000001%,7.653266620475051% 42.53312836032201%,3.0153689607045777% 32.89899283371656%,12.760907637269142% 28.499999999999996%,11.697777844051082% 17.86061951567305%,22.360132783478804% 17.060088945883948%,24.99999999999998% 6.698729810778083%,35.293133836996255% 9.593217306205936%,41.31759111665348% 0.7596123493895988%,49.99999999999999% 7%,58.6824088833465% 0.7596123493895917%,64.70686616300377% 9.593217306205943%,74.99999999999997% 6.6987298107780475%,77.6398672165212% 17.06008894588394%,88.3022221559489% 17.860619515673022%,87.23909236273087% 28.500000000000014%,96.98463103929542% 32.89899283371657%,92.34673337952495% 42.533128360321996%);font:normal min(2.1vw,3.55vh)/.96 Impact,"Arial Black",sans-serif;text-align:center}
+p{max-width:24em;margin:0 0 18px;letter-spacing:-.02em}.link{text-decoration:underline;text-underline-offset:4px}.cta{margin-top:24px;padding:17px 30px}.cta span{border-left:1px solid;padding-left:14px}
+.bot{clip-path:inset(-12% var(--trim,0%) -22% 0);background:url(../assets/crew.webp) var(--pos)/300% 200% no-repeat;aspect-ratio:1}
+#hero{width:min(46vw,68svh,740px);justify-self:center;animation:float 5s ease-in-out infinite;position:relative}
+#hero:after{content:"";position:absolute;bottom:-4%;left:18%;width:65%;height:4%;background:radial-gradient(closest-side,#51230b38,transparent);filter:blur(4px)}
+footer{justify-content:center;gap:20px;padding:18px 0 26px}
+.round{width:48px;height:48px;border:2px solid;border-radius:50%;font:32px/1 Arial}
+.pick{width:clamp(54px,5vw,86px);position:relative;transform:rotate(var(--angle));filter:drop-shadow(0 5px 3px #311b1225)}
+.pick[aria-pressed=true]{transform:translateY(-7px) scale(1.19) rotate(-8deg)}
+.pick[aria-pressed=true]:after{content:"";position:absolute;bottom:-9px;left:22%;width:56%;border-top:4px solid;border-radius:100%}
+dialog{background:var(--paper);color:inherit;border:3px solid;border-radius:30px;padding:32px;width:min(92%,510px);box-shadow:7px 8px var(--ink)}
+dialog::backdrop{background:#130d374d;backdrop-filter:blur(6px)}dialog .round{float:right}h2{font-size:2rem;line-height:1.04;letter-spacing:-.045em;margin:25px 0 18px}dialog small{font:bold .82rem monospace;text-transform:uppercase}dialog a{display:inline-block;margin:12px 0}#answers{display:flex;gap:10px;flex-wrap:wrap}#result{margin:18px 0 0}
+@keyframes float{50%{transform:translateY(-2%) rotate(2deg)}}
+@media(max-width:950px){nav{gap:15px}nav button{font-size:.875rem}.pill{padding:13px 18px}}
+@media(max-width:780px){
+.page{padding:0 5%;max-width:540px}header{padding:15px 0;flex-wrap:wrap}header .pill{font-size:.86rem;padding:10px 15px}nav{order:3;justify-content:space-between;width:100%;margin-top:9px;gap:3px}nav button{font-size:clamp(.75rem,3.4vw,.95rem)}
+main{grid-template-columns:100%;padding:0;text-align:center}article{display:contents}.tag{justify-content:center;gap:9px;font-size:.75rem}
+h1{margin:8px auto;width:min(60vw,29svh)}.seal{font-size:min(3.4vw,1.65svh)}
+#hero{grid-row:3;width:min(69vw,34svh);margin:7px auto 16px}p{font-size:1rem;margin:5px auto 10px}.link{font-size:.9rem}.cta{margin:14px auto 0}footer{gap:3vw;padding:26px 0 24px}.pick{width:min(13vw,60px)}.round{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+nav{gap:clamp(16px,2.1vw,38px)}
+#about[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+#source{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+#source a{font-size:.92rem;margin:0;text-decoration:underline;text-underline-offset:4px}
+#source:empty{display:none}
+#sketch{display:block;width:100%;background:#fffaf0;border:2px solid;border-radius:12px;touch-action:none;cursor:crosshair}
+#steps{display:flex;gap:5px;width:100%;margin-bottom:10px}
+#steps button{min-width:0;flex:1;padding:8px 0;border-radius:10px;border:1px solid}
+#steps [aria-current=step]{background:var(--ink);color:var(--paper)}
+@media(max-width:1100px){nav{gap:14px}nav button{font-size:.86rem}header .pill{padding:10px 15px}}
+@media(max-width:890px){header{flex-wrap:wrap}nav{width:100%;order:3;justify-content:center;margin-top:8px}}
+@media(max-width:780px){nav{justify-content:space-between;gap:2px}nav button{font-size:clamp(.75rem,2.92vw,.91rem)}footer{gap:1.55vw}.pick{width:min(10.5vw,56px)}.round{width:35px;height:35px;flex-shrink:0}.tag{margin-top:5px}dialog{padding:20px}#source{justify-content:center}}
+@media(max-width:390px){nav{flex-wrap:wrap;justify-content:center;column-gap:12px}nav button{padding:7px 0}footer{gap:1vw}.pick{width:10vw}}
+
+.bot[data-tile]{background:none}
+.bot[data-tile]:before{content:"";position:absolute;inset:10% 6%;background:url(../assets/atlas.png) no-repeat;background-size:200% 219%;background-position:0 0}
+.bot[data-tile="0"]:before{inset:0;background:#fffaf0 url(thought-loop.webp) center/100% 100% no-repeat;border-radius:50%;box-shadow:0 0 0 3px var(--ink),0 10px 0 var(--ink)}
+#hero[data-tile="0"]{clip-path:none;width:min(42vw,62svh,670px);margin:auto}
+#hero[data-tile="0"]:after{content:"MAKE THE\A MIND VISIBLE";white-space:pre;display:grid;place-items:center;inset:31% 29% 33%;height:auto;width:auto;filter:none;background:var(--ink);color:var(--paper);font:clamp(20px,3vw,54px)/.96 Impact,sans-serif;transform:rotate(-7deg);border-radius:50%;text-align:center}
+@media(max-width:780px){#hero[data-tile="0"]{width:min(65vw,32svh);margin:14px auto 25px}#hero[data-tile="0"]:after{font-size:min(5vw,2.4svh)}}
+.bot[data-tile="3"]:before,.bot[data-tile="5"]:before{inset:2% 6%;background-size:200% 184.4%;background-position:0 100%}
+.bot[data-tile="5"]:before{background-position:100% 100%}
+#source a.feature{display:inline-flex;align-items:center;background:var(--accent);border:2px solid;border-radius:28px;padding:10px 18px;text-decoration:none}
+#source{align-items:center}
+nav a{font-size:inherit;white-space:nowrap}nav{font-size:1rem}
+@media(max-width:1100px){nav a{font-size:.86rem}}
+@media(max-width:780px){nav a{font-size:clamp(.75rem,2.92vw,.91rem)}nav{flex-wrap:wrap;justify-content:center;column-gap:12px;row-gap:8px}nav a{padding:7px 0}}
+</style>
+<body style="--paper:#ffe456;--ink:#22165e;--accent:#ff8baa">
+<div class="page">
+<header><button class="logo" onclick="show(0)">mind.glass</button><nav aria-label="Worlds"></nav><button class="pill" id="about">About me <span>✳</span></button></header>
+<main><article aria-live="polite">
+<div class="tag">Research<i></i><span id="count"></span></div>
+<h1><svg viewBox="0 0 500 264" aria-hidden="true"><text x="0" y="124" textLength="359" lengthAdjust="spacingAndGlyphs"></text><text x="0" y="257" textLength="495" lengthAdjust="spacingAndGlyphs"></text></svg><span class="seal" aria-hidden="true"></span></h1>
+<p id="intro"></p><button class="link" id="more">How it works ＋</button>
+<button class="pill cta" id="play"></button><div id="source"></div></article>
+<div class="bot" id="hero" role="img"></div></main>
+<footer aria-label="Choose a chapter"><button class="round" aria-label="Previous chapter" id="prev">‹</button><button class="round" aria-label="Next chapter" id="next">›</button></footer>
+</div>
+<dialog aria-labelledby="heading"><button class="round" aria-label="Close" onclick="this.parentNode.close()">×</button><small></small><h2 id="heading"></h2><p id="detail"></p><div id="answers"></div><p id="result" aria-live="polite"></p></dialog>
+<script>
+const worlds=[["Thought", "A SINGLE", "THOUGHT", "TEST<br>IT!", "#ffdc94", "#301951", "#ff91b1", "A prediction travels from observation to action and back to the observer", "Can an agent tell when it was wrong? Start with a prediction. Change one thing. Watch what the agent does with the evidence.", "Test a prediction", "Visual Honesty starts with a record anyone can challenge. Write down what the agent expects before it acts. Keep the observation, even if it breaks the prediction. Then ask whether the agent changes its next decision. That last step is the research question behind Glass Mind.", "One click. No reply.", "An agent predicts that a silent server received nothing. The reply never arrives. Which observation could prove the agent wrong?", ["More silence", "A matching launch ID"], 1, "The server recorded order 17 before the connection dropped. A second click could duplicate it. The agent should now check the existing job. Would it make that choice next time?"], ["Colony", "MEET", "COLONY", "TEAM<br>UP!", "#91edc3", "#123f39", "#ffc16d", "A floating city of connected observatories", "Nova brings a team together to test one idea. Can a memory change the next decision? Follow the prediction, the experiment and the result.", "Test the team", "Nova asks one specialist to predict what a silent server means. A second checks the order log. A third repeats the test with a different order. You can compare their evidence and decide whether the first lesson transferred.", "Is the fix ready?", "The builder says a double click now launches one job. Which record would let a reviewer check that claim?", ["The launch log", "A second opinion"], 0, "A reviewer can replay the two clicks and count launches for the same order. Agreement alone leaves the original claim untested."], ["Glass Factory", "GLASS", "FACTORY", "LET’S<br>BUILD!", "#ffe456", "#22165e", "#ff8baa", "A builder with a wrench and flying bolts", "Give a team of agents a brief. Follow the build from the first sketch to the test that proves it works.", "Check a build", "Nova turns a brief into a plan and assigns the work. A reviewer checks the result against the original request. Each handoff leaves a record you can inspect.", "One order, two clicks", "A customer clicks twice. The brief says each order should launch once. Which record would you check?", ["Two replies", "Launch log"], 1, "Two replies can describe the same launch. The log shows one launch under the order ID, so this test passes."], ["Gabi", "GABI", "DOTA 2", "PLAY<br>BACK", "#dab7ff", "#421759", "#ffce60", "Gabi wearing a headset and studying a glowing tactical map", "Gabi is your Dota 2 copilot. Pick a team fight, rewind to first contact and find one decision to practise in your next match.", "Review a fight", "Gabi helps you compare what you remember with what was visible in the replay. Start with one question. When the fight began, could you see your nearest teammate? This example uses a fictional match.", "Gabi · Dota 2 replay", "“We lost the fight because I arrived late.” What would help you check that idea in a replay?", ["Check the timeline", "Count total losses"], 0, "Compare your arrival with the first teammate falling. If you were already there, look at positioning before blaming timing."], ["Glass Mind", "GLASS", "MIND", "LOOK<br>IN!", "#c5f3ff", "#20204d", "#ffaccc", "A crystal head filled with golden connections", "What did the agent expect? What actually changed? Glass Mind puts both on the same timeline so you can challenge its next decision.", "Explore 8 steps", "Visual Honesty began with making decisions visible. Glass Mind takes that idea further. An agent keeps a record of what it predicted, what it did and which evidence changed its next action. This operational self-model makes no claim about consciousness."], ["About me", "VALENTIN", "KALININ", "WORLD<br>MODEL", "#ffe1b9", "#422330", "#ff9273", "An open model of Earth with a glowing core and orbital rings", "I’m Valentin Kalinin. I work on Neocortex and NS-IR. How can an agent tell what changed in the world, and what it changed itself?", "Open my sketchbook", "I study self-awareness through a practical test. Can an agent recall its own prediction, compare it with the outcome and change its next move? A world model gives it a prediction. Neocortex and NS-IR help connect the result to the next decision."]]
+const sources=[[],[['Society of Minds','society.html']],[['ARC-AGI-3 field note','arc-agi-3.html'],['Research frontiers','frontiers.html']],[['Gabi · Dota 2 Copilot','dota-copilot.html']],[['Read the paper · EN','glass-mind.html'],['Статья · RU','ru/glass-mind.html']],[['Visual Honesty',''],['My paper','glass-mind.html']]]
+const $=s=>document.querySelector(s), dialog=$('dialog'),positions=['0 0','50% 0','0 0','0 100%','50% 100%','100% 100%']
+let current=0
+worlds.forEach((w,i)=>{
+let b=document.createElement('button');b.textContent=w[0];b.onclick=()=>show(i);if(i<5)$('nav').append(b)
+let t=document.createElement('button');t.className='pick bot';t.style.cssText='--pos:'+positions[i]+';--trim:'+(i===4?'5%':'0%')+';--angle:'+(i*4-10)+'deg';t.setAttribute('aria-label',w[0]);if([0,1,3,5].includes(i))t.setAttribute('data-tile',i);t.onclick=b.onclick;$('#next').before(t)
+})
+const frontier=document.createElement('a');frontier.href='frontiers.html';frontier.textContent='Frontiers ↗';$('nav').append(frontier)
+function show(i){
+current=(i+6)%6;const w=worlds[current]
+;['paper','ink','accent'].forEach((k,j)=>document.body.style.setProperty('--'+k,w[j+4]))
+document.querySelectorAll('nav button,#about,.pick').forEach((b,j)=>b.setAttribute('aria-pressed',j%6===current))
+$('#count').textContent='0'+(current+1)+' / 06'
+$('h1').setAttribute('aria-label',w[0]);document.querySelectorAll('text').forEach((t,j)=>t.textContent=w[j+1])
+$('#more').textContent=current===5?'My story ＋':'How it works ＋'
+$('#source').replaceChildren()
+for(const [title,path] of sources[current]){let a=document.createElement('a');a.textContent=title;if(path.startsWith('colony.html')||path==='maker.html')a.className='feature';a.href='https://mind.glass/'+path;$('#source').append(a)}
+$('.seal').innerHTML=w[3];$('#intro').textContent=w[8];$('#play').innerHTML=w[9]+' <span>▷</span>'
+if([0,1,3,5].includes(current))$('#hero').setAttribute('data-tile',current);else $('#hero').removeAttribute('data-tile')
+$('#hero').style.setProperty('--trim',current===4?'5%':'0%');$('#hero').style.setProperty('--pos',positions[current]);$('#hero').setAttribute('aria-label',w[7])
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#hero').animate([{opacity:0,transform:'translateX(10%) rotate(10deg)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
+}
+function openPanel(label,title,body){
+$('small').textContent=label;$('#heading').textContent=title;$('#detail').textContent=body;$('#result').textContent='';$('#answers').replaceChildren();dialog.showModal()
+}
+$('#about').onclick=()=>show(5)
+const phases=[
+['Boundary','A customer asks for one build. The agent can check the order log. Starting a second build requires a new request.'],
+['Observe','The agent submitted order 17. The connection closed before a confirmation arrived.'],
+['Model','Two explanations fit. The factory may have missed the order, or the confirmation may have been lost.'],
+['Remember','The agent saved the order ID and the expected confirmation before sending. It can look up this exact request.'],
+['Reflect','The first guess was “the build failed”. A silent connection tells us only that the reply is missing.'],
+['Select','Check order 17 in the factory log. A second submission could create a duplicate.'],
+['Act','The agent reads the log. It finds one launch for order 17.'],
+['Afterstate','One launch is confirmed. Completion is still unknown. The agent changes its next move from resubmitting to tracking the existing build.']
+]
+function action(title,fn,parent=$('#answers')){
+let b=document.createElement('button');b.textContent=title;b.className='pill';b.onclick=fn;parent.append(b);return b
+}
+function step(i){
+if(!dialog.open)openPanel('Interactive example','','')
+$('small').textContent='Glass Mind · Example '+(i+1)+' / 8'
+$('#heading').textContent=phases[i][0];$('#detail').textContent=phases[i][1]
+$('#answers').replaceChildren()
+let row=document.createElement('div');row.id='steps';$('#answers').append(row)
+phases.forEach(([name],j)=>{let b=action(j+1,()=>step(j),row);b.className='';b.setAttribute('aria-label',name);if(i===j)b.setAttribute('aria-current','step')})
+if(i)action('Back',()=>step(i-1))
+action(i===7?'Start again':'Next step',()=>step((i+1)%8)).focus()
+}
+function sketch(){
+openPanel('Valentin’s sketchbook','Draw the return path','Sketch an action and the observation that would tell you it worked. Save a copy before closing. Your sketch stays on this device.')
+let c=document.createElement('canvas');c.width=900;c.height=500;c.id='sketch';c.setAttribute('aria-label','Draw with a finger or mouse');$('#answers').append(c)
+let ctx=c.getContext('2d'),down=false
+function clear(){ctx.fillStyle='#fffaf0';ctx.fillRect(0,0,900,500)}
+clear();ctx.lineWidth=6;ctx.strokeStyle='#422330';ctx.lineCap='round'
+function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*500/r.height]}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=true;ctx.beginPath();ctx.moveTo(...point(e))}
+c.onpointermove=e=>{if(down){ctx.lineTo(...point(e));ctx.stroke()}}
+c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>down=false
+action('Clear',clear);action('Save PNG',()=>{let a=document.createElement('a');a.download='mind-glass-sketch.png';a.href=c.toDataURL();a.click()})
+}
+$('#more').onclick=()=>{let w=worlds[current];openPanel(current===5?'About me':'How it works',current===5?'Valentin Kalinin':w[0],w[10]);let b=$('#play').cloneNode(true);b.removeAttribute('id');b.onclick=()=>{dialog.close();$('#play').click()};$('#answers').append(b)}
+$('#play').onclick=()=>{if(current===4)return step(0);if(current===5)return sketch();let w=worlds[current];openPanel('Interactive example · '+w[0],w[11],w[12]);w[13].forEach((v,i)=>{let b=document.createElement('button');b.className='pill';b.textContent=v;b.onclick=()=>{$('#result').textContent=(i===w[14]?'Exactly. ':'Take another look. ')+w[15]};$('#answers').append(b)})}
+$('#prev').onclick=()=>show(current-1);$('#next').onclick=()=>show(current+1)
+onkeydown=e=>{if(!dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(current+(e.key==='ArrowLeft'?-1:1))}
+let start;$('main').ontouchstart=e=>start=e.touches[0];$('main').ontouchend=e=>{let p=e.changedTouches[0],dx=p.clientX-start.clientX;if(Math.abs(dx)>Math.max(50,Math.abs(p.clientY-start.clientY)))show(current-Math.sign(dx))}
+show(0)
+</script></body></html>

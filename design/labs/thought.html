@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="LANG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[How a thought changes|Как меняется мысль|想法如何改变]] · mind.glass</title>
+<script>
+function oldThoughtLink(){
+ if(/^#(board=|(?:greet|thought-notes|rabbit-hole|walk-title|inside|colony-[a-z-]+|claim|catalog|thesis-panel)$)/.test(location.hash))
+   location.replace('workshop.html'+location.search+location.hash)
+}
+oldThoughtLink()
+addEventListener('hashchange',oldThoughtLink)
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9ed;color:#241a46;font:18px/1.53 system-ui}
+main{width:min(700px,89%);margin:0 auto;padding:clamp(28px,6vw,84px) 0}
+h1,h2{font:500 clamp(38px,6vw,72px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:12px 0 22px;text-wrap:balance}
+h2{font-size:clamp(29px,4vw,43px)}
+p{margin:0 0 1em}
+small{font:600 13px monospace;letter-spacing:.11em}
+section+section,footer{margin-top:32px;padding-top:24px;border-top:1px solid #241a4636}
+dl{background:#ffedc5;padding:6px 6%;border-radius:16px;margin:24px 0}
+dt{font-weight:750;padding-top:13px;font-size:.86em}
+dd{margin:0;padding:2px 0 14px}
+dd+dt{border-top:1px solid #241a4622}
+a{color:inherit;text-underline-offset:.2em}
+main a{display:inline-block;font-size:16px;font-weight:650;padding:10px 0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:540px){body{font-size:16px}}
+</style></head>
+<body><header></header>
+<main><article>
+<section id="stop">
+<small>[[THOUGHT　 /　 FIELD NOTE|МЫСЛЬ　 /　 НАБЛЮДЕНИЕ|思想　 /　 观察]]</small>
+<h1>[[Who was late?|Кто опоздал?|谁迟到了？]]</h1>
+<p>[[It’s 8:05. The bus was due at 8:03. Nobody is waiting. You’re about to walk. But how do you know the bus has gone?|Сейчас 8:05. По расписанию автобус приходит в 8:03. На остановке пусто. Вы уже собираетесь идти пешком. Откуда вы знаете, что автобус ушёл?|现在是 8:05，公交车原定 8:03 到站。站台上空无一人。你正准备步行。可你怎么知道车已经开走了？]]</p>
+<dl>
+<dt>[[What you saw|Что вы видели|看到的事实]]</dt><dd>[[An empty stop.|Пустую остановку.|站台上没有人。]]</dd>
+<dt>[[What you assumed|Что вы предположили|你的猜测]]</dt><dd>[[The other passengers have already left on the bus.|Все уже уехали на этом автобусе.|大家都坐这班车走了。]]</dd>
+<dt>[[What the map tells you|Что меняет карта|地图告诉你什么]]</dt><dd>[[Two stops away? You wait. Two stops past? You walk.|Автобус в двух остановках от вас. Если он ещё едет к вам, вы ждёте. Если уже проехал, идёте пешком.|车还有两站才到？留下等车。车已开过两站？那就步行。]]</dd>
+</dl>
+<p>[[The stop is still empty. Your decision changed because you found one fact that could tell two explanations apart.|Остановка по-прежнему пустая. Решение изменилось, потому что вы нашли способ отличить одно объяснение от другого.|站台依然空无一人。你改变了决定，因为你找到了能区分两种解释的证据。]]</p>
+<a href="./?demo#thought">[[Try both outcomes|Посмотреть оба исхода|体验两种结果]]</a>
+</section>
+<section id="question"><h2>[[How could we tell if an AI learned from this?|Как узнать, чему научился ИИ?|如何判断 AI 学到了什么？]]</h2>
+<p>[[Imagine a travel assistant that told you to walk. You show it the map and it changes its advice. Tomorrow, at a different stop, will it check the bus position on its own?|Представьте, что идти пешком посоветовал ИИ. Вы показали ему карту, и он изменил совет. Завтра на другой остановке он сам проверит, где автобус?|假设是 AI 建议你步行。你给它看了地图，它就改变了建议。明天换个车站，它会主动查看公交车的位置吗？]]</p>
+<p>[[That’s the question behind Glass Mind. We want to see which assumption led to a mistake and whether correcting it changes the next decision.|Это один из вопросов Glass Mind. Нас интересует, какое предположение привело к ошибке и повлияет ли её разбор на следующее решение.|这是 Glass Mind 研究的问题之一。我们想知道哪个假设导致了错误，以及纠正错误能否改变下一次决策。]]</p>
+</section>
+<section id="method"><h2>[[How to test it|Как это проверить|如何验证]]</h2>
+<p>[[Give the assistant two new trips. Both stops are empty. In one case the bus is approaching, in the other it has passed. Record whether the assistant checks the map before giving advice, and what it recommends each time.|Дадим помощнику две новые поездки. Обе остановки пусты. В одном случае автобус подъезжает, в другом уже проехал. Запишем, посмотрел ли помощник на карту до совета и что предложил в каждом случае.|让助手处理两次新行程。两个站台都没有人。一辆车即将到站，另一辆已经开走。记录助手在给出建议之前是否查看地图，以及每次提出的建议。]]</p>
+<p>[[If it always says “wait”, it may just be repeating the last answer. If the map is offline, can it say what it still needs to know? The demo illustrates this test. It provides no measurements of a real model.|Если он всегда советует ждать, возможно, он просто повторяет прошлый ответ. А если карта недоступна, сможет ли он сказать, каких данных ему не хватает? Демо показывает идею такой проверки. Результатов испытаний модели в нём нет.|如果它总是建议等待，也许只是重复上次的答案。如果地图无法使用，它能说出还缺什么信息吗？这个示例展示了验证思路，未测量真实模型的表现。]]</p>
+<a href="glass-mind.html#s5">[[Glass Mind · How we define a self-model|Glass Mind · Что такое модель себя|Glass Mind · 什么是自我模型]]</a>
+</section>
+</article><footer><a href="workshop.html#greet">[[Digital mirror|Цифровое зеркало|数字镜子]]</a><a href="workshop.html#inside">[[Open sketchbook|Открыть блокнот|打开画板]]</a></footer>
+</main></body></html>

@@ -1,0 +1,94 @@
+<svg viewBox="0 0 640 342" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="neo-wall" x2="0.8" y2="1">
+   <stop stop-color="#1b214c"/><stop offset="1" stop-color="#555488"/>
+  </linearGradient>
+  <linearGradient id="neo-night" x2="0" y2="1">
+   <stop stop-color="#172456"/><stop offset=".68" stop-color="#546aaf"/><stop offset="1" stop-color="#db9ac0"/>
+  </linearGradient>
+  <linearGradient id="neo-beam" x2="0" y2="1">
+   <stop stop-color="#ffdc90" stop-opacity=".85"/><stop offset="1" stop-color="#ffa644" stop-opacity=".06"/>
+  </linearGradient>
+  <radialGradient id="neo-light">
+   <stop stop-color="#ffefa6"/><stop offset=".57" stop-color="#ffbf5d" stop-opacity=".52"/><stop offset="1" stop-color="#ff9e43" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="neo-windows" width="21" height="29" patternUnits="userSpaceOnUse">
+   <path fill="#f3c881" d="M2 3h4v6H2zm10 14h4v6h-4z"/>
+   <path fill="#5965a6" d="M12 3h4v6h-4zM2 17h4v6H2z"/>
+  </pattern>
+  <path id="neo-skyline" d="M45 156h39v-28h29v42h15v-25h20v42h12v-80h36v47h14v-25h42v40h27v70H45z"/>
+  <path id="neo-page" d="M0 0Q-16-14-77-10l-18 29q62-7 95 6z"/>
+  <g id="neo-lines" stroke="#483861" fill="none" stroke-width="2.2" stroke-linecap="round" opacity=".58">
+   <path d="M-70-3q36-2 57 5M-73 3q35-2 59 5M-76 9q38-2 61 5"/>
+  </g>
+ </defs>
+ <path fill="url(#neo-wall)" d="M0 0h640v342H0z"/>
+ <path d="M288 0v272M313 0v272M568 0v272M598 0v272" stroke="#b1b1e6" opacity=".13" stroke-width="2"/>
+ <g class="neo-overhead">
+  <path fill="#ffc47d" opacity=".51" d="M0 0h640v342H0z"/>
+  <circle cx="383" cy="73" r="290" fill="url(#neo-light)"/>
+  <path fill="url(#neo-beam)" d="M325 80h116l155 195H138z"/>
+ </g>
+ <!-- Window, skyline, crescent and curtains -->
+ <path d="M35 0h242v242H35z" fill="#121837"/>
+ <path d="M51 0h210v228H51z" fill="url(#neo-night)"/>
+ <g fill="#fff1bc">
+  <path d="M204 22a27 27 0 1 0 28 40 29 29 0 0 1-28-40"/>
+  <circle cx="93" cy="36" r="2"/><circle cx="134" cy="66" r="1.8"/><circle cx="174" cy="15" r="1.7"/><circle cx="232" cy="92" r="1.6"/>
+  <path d="m108 81 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm128-63 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+ </g>
+ <path d="M40 190h32v-8h32v-31h23v-37h20v54h13v-34h79v-18h24v114H40z" fill="#40518c"/>
+ <use href="#neo-skyline" fill="#242d57"/><use href="#neo-skyline" fill="url(#neo-windows)" opacity=".8"/>
+ <path fill="#151c3d" d="M170 107v-6h17v6zm8-6V87h2v14zM51 194h65v11h37v-15h60v15h51v29H51z"/>
+ <path stroke="#151b3d" stroke-width="10" d="M155 0v231M50 104h218"/>
+ <path d="M0 0h98Q82 152 51 174q21 34 22 107H0z" fill="#615b9b"/>
+ <path d="M18 0v265h24l-4-89Q69 53 60 0M81 0Q68 138 43 171q24-8 43-171" fill="#37336d"/>
+ <path d="M2 165q25 11 57 2l-1 12q-23 9-56-2" fill="#be8754"/>
+ <path d="M62 226h218v11H62z" fill="#9184ad"/><path d="M63 237h217v8H63z" fill="#242445"/>
+ <!-- Pendant -->
+ <path d="M383 0v42" stroke="#171835" stroke-width="5"/>
+ <rect x="370" y="32" width="26" height="22" rx="6" fill="#b57b4e"/>
+ <circle cx="383" cy="81" r="16" fill="var(--bulb,#9d8fa1)"/>
+ <path d="M319 82q5-40 64-40t64 40Z" fill="#163c4e" stroke="#142342" stroke-width="3"/>
+ <path d="M345 62q12-14 40-15" stroke="#597d84" stroke-linecap="round" stroke-width="4" fill="none"/>
+ <path d="M318 82h130" stroke="#e99962" stroke-width="5" stroke-linecap="round"/>
+ <!-- A framed landscape -->
+ <path d="M482 29h107v101H482z" fill="#232041"/><path d="M489 36h93v87h-93z" fill="#c6a9a0"/>
+ <path d="M498 45h75v69h-75z" fill="#83749e"/><circle cx="549" cy="67" r="13" fill="#ffc089"/>
+ <path d="m498 86 23-22 30 26 22-13v37h-75z" fill="#4a537c"/><path d="m498 96 24-7 18 7 33-11v29h-75z" fill="#293554"/>
+ <!-- Desk and task light -->
+ <path d="M0 269h640v73H0z" fill="var(--wood,#594568)"/>
+ <path d="M0 269h640M0 328h640" stroke="#31233f" stroke-width="5"/>
+ <path d="M0 284h105m28 0h119m203 26h185m-620 8h147m240-33h225" stroke="#241934" stroke-width="2" opacity=".39"/>
+ <g class="neo-reading">
+  <ellipse cx="432" cy="223" rx="222" ry="182" fill="url(#neo-light)"/>
+  <path fill="url(#neo-beam)" d="M362 188h100l-3 116H211z"/>
+  <ellipse cx="349" cy="289" rx="169" ry="46" fill="url(#neo-light)"/>
+ </g>
+ <ellipse cx="512" cy="286" rx="71" ry="8" fill="#201936" opacity=".52"/>
+ <path d="M508 278l28-90-104-30" fill="none" stroke="#201836" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M508 278l28-90-104-30" fill="none" stroke="#cd8961" stroke-width="6" stroke-linejoin="round"/>
+ <circle cx="536" cy="188" r="11" fill="#251e40"/><circle cx="536" cy="188" r="5" fill="#dda16d"/>
+ <path d="M461 284q3-18 47-18t47 18z" fill="#a55359" stroke="#261f43" stroke-width="3"/>
+ <g transform="rotate(19 413 177)">
+  <rect x="400" y="120" width="26" height="29" rx="8" fill="#853f52"/>
+  <circle cx="413" cy="191" r="17" fill="var(--lamp,#c4a292)"/>
+  <path d="M357 189q7-54 56-54t56 54Z" fill="var(--shade,#b6515a)" stroke="#352041" stroke-width="3"/>
+  <path d="M370 173q9-22 33-29" fill="none" stroke="#ffb182" stroke-width="5" stroke-linecap="round"/>
+  <path d="M356 189h114" stroke="#ffad72" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <!-- Books, tea and an open page -->
+ <ellipse cx="131" cy="295" rx="106" ry="9" fill="#291b3f" opacity=".47"/>
+ <path d="M43 268h149v24H43z" fill="#344b68"/><path d="M52 273h140v13H52z" fill="#ada1ac"/>
+ <path d="M33 251h142v18H33z" fill="#9c575f"/><path d="M45 255h130v9H45z" fill="#d0a8a0"/>
+ <path d="M96 205q-34-8-26 16 6 13 34 13" fill="none" stroke="#75a6ac" stroke-width="8"/>
+ <path d="M83 200h65q-2 49-21 51h-24q-19-3-20-51" fill="#74a4a8"/>
+ <ellipse cx="115" cy="200" rx="33" ry="6" fill="#b7c8c0"/><ellipse cx="115" cy="201" rx="27" ry="4" fill="#412c3d"/>
+ <g transform="translate(317 278)">
+  <path d="M-105 27l18-32H85l23 32L0 36Z" fill="#221a3e"/>
+  <use href="#neo-page" y="6" fill="#ac8285"/><use href="#neo-page" y="6" transform="scale(-1 1)" fill="#ac8285"/>
+  <use href="#neo-page" fill="var(--page,#c3b0ae)"/><use href="#neo-page" transform="scale(-1 1)" fill="var(--page,#c3b0ae)"/>
+  <use href="#neo-lines"/><use href="#neo-lines" transform="scale(-1 1)"/>
+  <path d="m32 18 12 1 10 29-8-5-4 7z" fill="#e9575e"/>
+ </g>
+</svg>

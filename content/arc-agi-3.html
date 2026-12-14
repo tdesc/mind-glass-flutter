@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mind.glass — ARC-AGI-3 / Colony Method</title>
+  <meta name="description" content="How the colony moves into Kaggle: an illustrated ARC-AGI-3 loop for observation, hypotheses, action, afterstate, replay, and transfer."/>
+  <link rel="canonical" href="https://mind.glass/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="en" href="https://mind.glass/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="ru" href="https://mind.glass/ru/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="zh" href="https://mind.glass/zh/arc-agi-3.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://mind.glass/arc-agi-3.html"/>
+  <script src="shared/site-shell.js?v=20261001-dota"></script>
+  <link rel="stylesheet" href="shared/tokens.css"/>
+  <link rel="stylesheet" href="shared/layout.css"/>
+  <link rel="stylesheet" href="shared/paper-objects.css"/>
+  <link rel="stylesheet" href="shared/arc-agi-3.css"/>
+  <link rel="stylesheet" href="shared/site-shell.css?v=20260829-shell-theme-v2"/>
+</head>
+<body class="arc-document">
+  <header class="site-header">
+    <div class="brand">mind<span>.glass</span></div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Thought</a>
+      <a href="society.html">Society</a>
+      <a href="dota-copilot.html">Dota 2 Copilot</a>
+      <a href="arc-agi-3.html" class="active">ARC-AGI-3</a>
+      <a href="frontiers.html">Frontiers</a>
+    </nav>
+    <span class="claim-pill">illustration_only</span>
+  </header>
+
+  <main class="page-simple arc-page">
+    <section class="arc-hero" aria-labelledby="arc-title">
+      <div class="arc-hero__copy">
+        <p class="arc-kicker">ARC‑AGI‑3 · NEOCORTEX FIELD NOTE 01</p>
+        <h1 id="arc-title">How the colony<br/><em>moves into Kaggle.</em></h1>
+        <p class="arc-hero__lead">A small, inspectable loop turns a puzzle into evidence: see the scene, keep several hypotheses alive, choose one bounded move, and learn only from the afterstate that actually arrived.</p>
+        <div class="arc-status" aria-label="Research status">
+          <span>illustration only</span>
+          <span>advisory layer</span>
+          <span>no score claim</span>
+        </div>
+        <a class="cta" href="#loop">Trace the six moves ↓</a>
+      </div>
+      <figure class="arc-hero__plate">
+        <div class="arc-hero__plate-meta"><span>PLATE 01 / OBSERVE</span><span>BOUNDARY: VISIBLE STATE</span></div>
+        <img src="assets/arc-agi-3/observation-v1.webp" alt="Technical paper plate showing a colored grid examined through a magnifying glass" width="1254" height="1254" fetchpriority="high"/>
+        <figcaption>The colony begins with what can be seen — not with a story about what should be there.</figcaption>
+      </figure>
+    </section>
+
+    <section class="arc-section arc-loop" id="loop" aria-labelledby="loop-title">
+      <div class="arc-section-head arc-section-head--split">
+        <div>
+          <p class="arc-kicker">THE WORKING ROOM / SIX PLATES</p>
+          <h2 id="loop-title">One loop, drawn<br/>as a chain of receipts.</h2>
+          <p>Every plate is a different responsibility. Together they make a legible path from a raw grid to a portable submission packet.</p>
+        </div>
+        <div class="arc-stamp-stack" aria-label="Method boundaries">
+          <span>one action at a time</span>
+          <span>afterstate is authority</span>
+          <span>uncertainty stays visible</span>
+        </div>
+      </div>
+
+      <div class="arc-illustration-grid">
+        <figure class="arc-illustration-card arc-illustration-card--blue">
+          <div class="arc-illustration-card__image"><img src="assets/arc-agi-3/observation-v1.webp" alt="Colored ARC grid under a magnifying glass" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">01 / OBSERVE</span><strong>Make the scene explicit.</strong><p>Objects, relations, affordances, and the current frame enter the record.</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--gold">
+          <div class="arc-illustration-card__image"><img src="assets/arc-agi-3/hypothesis-v1.webp" alt="Several bounded hypotheses branching from a puzzle grid" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">02 / HYPOTHESIZE</span><strong>Keep the branches bounded.</strong><p>Candidate explanations are compared before one move is selected.</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--red">
+          <div class="arc-illustration-card__image"><img src="assets/arc-agi-3/motor-gate-v1.webp" alt="Mechanical motor gate allowing one safe action" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">03 / MOTOR GATE</span><strong>Let the gate refuse.</strong><p>An unsafe or unsupported action stops at the boundary instead of becoming folklore.</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--green">
+          <div class="arc-illustration-card__image"><img src="assets/arc-agi-3/afterstate-v1.webp" alt="Before and after puzzle grids compared with a caliper" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">04 / AFTERSTATE</span><strong>Measure what changed.</strong><p>The observed result outranks the prediction. Delta is the lesson.</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--violet">
+          <div class="arc-illustration-card__image"><img src="assets/arc-agi-3/replay-memory-v1.webp" alt="Replay receipts joined by blue threads around a memory graph" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">05 / REPLAY</span><strong>Carry the scar forward.</strong><p>Lineage, residual uncertainty, and useful failures remain attached to the episode.</p></figcaption>
+        </figure>
+        <figure class="arc-illustration-card arc-illustration-card--tide">
+          <div class="arc-illustration-card__image"><img src="assets/arc-agi-3/kaggle-transfer-v1.webp" alt="Sealed evidence packet moving through an official frame toward a pixel grid" width="1254" height="1254" loading="lazy" decoding="async"/></div>
+          <figcaption><span class="arc-step">06 / TRANSFER</span><strong>Package only what is earned.</strong><p>The colony reaches the official frame with a bounded, provenance-carrying packet.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="arc-section arc-transfer" aria-labelledby="transfer-title">
+      <div class="arc-transfer__intro">
+        <p class="arc-kicker">THE HANDOFF / COLONY → KAGGLE</p>
+        <h2 id="transfer-title">The result is not a route.<br/><em>It is a defensible trace.</em></h2>
+        <p>ARC‑AGI‑3 is useful here as a pressure test for cognition: can a system preserve intent, action, evidence, and uncertainty while moving from an exploratory colony into an official sandbox?</p>
+      </div>
+      <div class="arc-ledger" aria-label="Evidence ledger">
+        <div><strong>01</strong><span>scene / observed</span></div>
+        <div><strong>02</strong><span>hypothesis / bounded</span></div>
+        <div><strong>03</strong><span>action / gated</span></div>
+        <div><strong>04</strong><span>afterstate / compared</span></div>
+        <div><strong>05</strong><span>memory / replayable</span></div>
+        <div><strong>06</strong><span>packet / attributable</span></div>
+      </div>
+    </section>
+
+    <p class="arc-footer-note">First make memory semantic and executable; then increase the dream horizon.</p>
+    <a class="cta" href="index.html">Return to Thought →</a>
+  </main>
+
+  <footer class="site-footer">mind.glass · ARC-AGI-3 · illustration_only · advisory, not motor authority</footer>
+  <script src="shared/locale.js" data-locale="en"></script>
+</body>
+</html>

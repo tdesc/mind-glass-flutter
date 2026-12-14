@@ -1,0 +1,14 @@
+.dart_tool/
+build/
+.flutter-plugins*
+.idea/
+*.iml
+.DS_Store
+.env*
+
+.wrangler/
+
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/

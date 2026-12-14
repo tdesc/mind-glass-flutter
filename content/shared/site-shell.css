@@ -1,0 +1,653 @@
+:root {
+  --shell-bg: rgba(5, 9, 14, 0.88);
+  --shell-ink: #e9f3f4;
+  --shell-mute: #91a4ad;
+  --shell-line: rgba(157, 207, 217, 0.2);
+  --shell-hover: rgba(88, 214, 225, 0.09);
+  --shell-mark: #7bd8e3;
+}
+
+html[data-theme="light"] {
+  --bg0: #f3efe4;
+  --bg1: #e7ecdf;
+  --panel: rgba(255, 253, 246, 0.82);
+  --panel-glass: rgba(255, 253, 246, 0.7);
+  --foam: #173842;
+  --tide: #087f91;
+  --gold: #9c6412;
+  --ember: #bf4d35;
+  --violet: #68509f;
+  --ok: #246d4e;
+  --ink: #172a31;
+  --mute: #5e6e73;
+  --border: rgba(32, 69, 78, 0.17);
+  --border-light: rgba(32, 69, 78, 0.32);
+  --shell-bg: rgba(248, 245, 235, 0.9);
+  --shell-ink: #182c32;
+  --shell-mute: #62747a;
+  --shell-line: rgba(31, 68, 77, 0.18);
+  --shell-hover: rgba(4, 127, 145, 0.08);
+  --shell-mark: #087f91;
+}
+
+html[data-theme="dark"] {
+  --bg0: #04070b;
+  --bg1: #0a1118;
+}
+
+body { background-color: var(--bg0); }
+body.site-shell-injected { padding-top: 5.2rem; }
+body.landing-page { overflow-x: clip; }
+
+.site-header.site-header--shell {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 2.2rem);
+  min-height: 4.85rem;
+  padding: 0.55rem clamp(0.8rem, 2.2vw, 2rem);
+  border: 0;
+  border-bottom: 1px solid var(--shell-line);
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  box-shadow: 0 0.75rem 2rem rgba(4, 8, 12, 0.08);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+/* Navigation is an instrument, so it remains available during the opening beat. */
+body[data-film="table"] .site-header.site-header--shell {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.site-header--shell .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--shell-ink);
+  font: 650 0.84rem/1 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.site-header--shell .brand:hover { color: var(--shell-ink); }
+.site-header--shell .brand-mark {
+  display: block;
+  width: 3.7rem;
+  height: 3.7rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: none;
+}
+.site-header--shell .brand-word { color: var(--shell-ink); }
+.site-header--shell .brand-word b { color: var(--gold); font-weight: inherit; }
+
+.site-header--shell .nav--site-shell {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-header--shell .nav--site-shell::-webkit-scrollbar { display: none; }
+.site-header--shell .nav--site-shell a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex: 0 0 auto;
+  min-height: 2.45rem;
+  padding: 0.45rem 0.68rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--shell-mute);
+  background: transparent;
+  font: 520 0.7rem/1 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.035em;
+  text-shadow: none;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.site-header--shell .nav--site-shell a i {
+  width: 1rem;
+  color: var(--shell-mark);
+  font: 500 0.76rem/1 "IBM Plex Mono", Menlo, monospace;
+  text-align: center;
+}
+.site-header--shell .nav--site-shell a:hover,
+.site-header--shell .nav--site-shell a.active {
+  border-color: var(--shell-line);
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+  text-shadow: none;
+}
+.site-header--shell .nav--site-shell a.active::after {
+  content: "";
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.22rem;
+  left: 0.7rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.site-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.site-header--shell .claim-pill,
+.site-header--shell .header-action {
+  display: none;
+}
+.site-header--shell .locale-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 600 0.58rem/1 "IBM Plex Mono", Menlo, monospace;
+  letter-spacing: 0.06em;
+}
+.site-header--shell .locale-switch a,
+.site-header--shell .locale-switch b {
+  min-width: 1.78rem;
+  padding: 0.35rem 0.32rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--shell-mute);
+  background: transparent;
+  text-align: center;
+}
+.site-header--shell .locale-switch a:hover { border-color: var(--shell-line); color: var(--shell-ink); }
+.site-header--shell .locale-switch b { color: var(--bg0); background: var(--shell-ink); }
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--shell-line);
+  border-radius: 999px;
+  color: var(--shell-mute);
+  background: transparent;
+  font: 600 0.55rem/1 "IBM Plex Mono", Menlo, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.theme-switch:hover { color: var(--shell-ink); background: var(--shell-hover); }
+.theme-switch [data-theme-icon] { color: var(--gold); font-size: 0.86rem; }
+
+/* Site-wide day/night contract. Page art may keep its material identity, but
+   the surrounding field, reading surfaces and type follow one shared mode. */
+html[data-theme] body,
+html[data-theme] main,
+html[data-theme] section,
+html[data-theme] article,
+html[data-theme] aside,
+html[data-theme] footer {
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+/* Thought: paper by day, graphite studio by night. */
+html[data-theme="dark"] body.landing-page {
+  --landing-paper: #171b1d;
+  --landing-ink: #e6eceb;
+  --landing-muted: #98a4a1;
+  --landing-line: rgba(224, 235, 232, 0.17);
+  color: var(--landing-ink);
+  background: radial-gradient(circle at 50% 0%, rgba(57, 92, 102, 0.26), transparent 45rem), #080c0f;
+}
+html[data-theme="dark"] body.landing-page .telemetry-hud,
+html[data-theme="dark"] body.landing-page .depth-navigator,
+html[data-theme="dark"] body.landing-page .rabbit-card {
+  color: var(--landing-muted);
+  border-color: var(--landing-line);
+  background: rgba(13, 19, 22, 0.88);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+}
+html[data-theme="dark"] body.landing-page .rabbit-card h2,
+html[data-theme="dark"] body.landing-page .rabbit-card p,
+html[data-theme="dark"] body.landing-page .maker-card h3 { color: var(--landing-ink); }
+html[data-theme="dark"] body.landing-page .maker-reveal__panel,
+html[data-theme="dark"] body.landing-page .maker-card { color: var(--landing-ink); border-color: var(--landing-line); background: rgba(17, 23, 25, .94); }
+
+/* Thought keeps the paper legible at night instead of leaving its daylight
+   typography painted dark-on-dark around the cinematic gate. */
+html[data-theme="dark"] body.landing-page .greet-copy h1,
+html[data-theme="dark"] body.landing-page .claim h2,
+html[data-theme="dark"] body.landing-page .sheet-intro h1,
+html[data-theme="dark"] body.landing-page .sheet-intro h2,
+html[data-theme="dark"] body.landing-page .colony-board__intro h2 {
+  color: var(--landing-ink);
+}
+html[data-theme="dark"] body.landing-page .greet-copy .sheet-lead,
+html[data-theme="dark"] body.landing-page .claim .sheet-lead,
+html[data-theme="dark"] body.landing-page .sheet-intro .sheet-lead,
+html[data-theme="dark"] body.landing-page .colony-board__intro > p:last-child,
+html[data-theme="dark"] body.landing-page .colony-board__route p {
+  color: var(--landing-muted);
+}
+html[data-theme="dark"] body.landing-page .greet-copy .sheet-lead a,
+html[data-theme="dark"] body.landing-page .greet-more a {
+  color: #7bd8e3;
+}
+html[data-theme="dark"] body.landing-page .greet-solution,
+html[data-theme="dark"] body.landing-page .sheet-kicker,
+html[data-theme="dark"] body.landing-page .colony-board__route span {
+  color: #ef8e72;
+}
+html[data-theme="dark"] body.landing-page .colony-board::before {
+  opacity: 0.24;
+}
+
+/* Thought's gate is a daylight technical table in light mode. The images keep
+   their cinematic depth, but the surrounding field and evidence type must no
+   longer remain black when the shared theme switch says "day". */
+html[data-theme="light"] body.landing-page .backward-walk {
+  color: #29383a;
+  background: #e8dfcf;
+  box-shadow: 0 -1px 0 rgba(72, 55, 34, 0.14), 0 1px 0 rgba(72, 55, 34, 0.12);
+}
+html[data-theme="light"] body.landing-page .backward-stage {
+  background:
+    radial-gradient(circle at 74% 46%, rgba(76, 148, 163, 0.18), transparent 43%),
+    radial-gradient(circle at 18% 16%, rgba(219, 171, 89, 0.16), transparent 31%),
+    linear-gradient(135deg, #f4efe4 0%, #e9e1d3 56%, #dcd7ca 100%);
+}
+
+/* The first contact is now one illustrated sheet in both themes. The copy is
+   an annotation on that sheet, so it must keep paper ink contrast even when
+   the surrounding site is in night mode. */
+html[data-theme="light"] body.landing-page .greet--overlay .greet-copy h1 {
+  color: #241f1b;
+}
+html[data-theme="light"] body.landing-page .greet--overlay .greet-copy .sheet-kicker,
+html[data-theme="light"] body.landing-page .greet--overlay .greet-solution {
+  color: #a04c38;
+}
+html[data-theme="light"] body.landing-page .greet--overlay .greet-copy .sheet-lead {
+  color: #5c564e;
+}
+html[data-theme="light"] body.landing-page .greet--overlay .greet-copy .greet-more a,
+html[data-theme="light"] body.landing-page .greet--overlay .greet-copy .greet-paper-link {
+  color: #21627e;
+}
+html[data-theme="light"] body.landing-page .greet--overlay .greet-paper-link {
+  border-left-color: #21627e;
+  background: rgba(255, 252, 244, .64);
+}
+html[data-theme="light"] body.landing-page .greet--overlay .greet-paper-link span {
+  color: #a04c38;
+}
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-copy h1 { color: var(--landing-ink); }
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-copy .sheet-kicker,
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-solution { color: #ef8e72; }
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-copy .sheet-lead { color: var(--landing-muted); }
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-copy .greet-more a { color: #7bd8e3; }
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-paper-link {
+  color: #dbe9eb;
+  border-left-color: #66d5e6;
+  background: rgba(7,16,22,.58);
+}
+html[data-theme="dark"] body.landing-page .greet--overlay .greet-paper-link span { color: #ef8e72; }
+html[data-theme="light"] body.landing-page .backward-stage::after {
+  background:
+    linear-gradient(90deg, rgba(244, 239, 228, 0.99) 0%, rgba(244, 239, 228, 0.94) 23%, rgba(244, 239, 228, 0.52) 48%, transparent 74%),
+    linear-gradient(0deg, rgba(228, 220, 205, 0.72) 0%, transparent 29%, transparent 78%, rgba(239, 233, 221, 0.46) 100%);
+}
+html[data-theme="light"] body.landing-page .gate-cinema {
+  filter: saturate(0.84) contrast(0.96) brightness(1.08) drop-shadow(0 2rem 4rem rgba(72, 55, 34, 0.22));
+}
+html[data-theme="light"] body.landing-page .gate-scene__image {
+  background-color: #e8dfcf;
+}
+html[data-theme="light"] body.landing-page .gate-scene__vignette {
+  background: linear-gradient(90deg, rgba(241, 235, 223, 0.64), transparent 42%);
+  box-shadow: inset 0 0 5rem 1rem rgba(80, 58, 34, 0.18);
+}
+html[data-theme="light"] body.landing-page .gate-cinema__caption {
+  color: rgba(49, 61, 61, 0.62);
+}
+html[data-theme="light"] body.landing-page .backward-copy h2 {
+  color: #263b40;
+  text-shadow: 0 0.2rem 1.5rem rgba(255, 252, 244, 0.8);
+}
+html[data-theme="light"] body.landing-page .backward-lead {
+  color: #596562;
+  text-shadow: 0 0.1rem 0.8rem rgba(255, 252, 244, 0.82);
+}
+html[data-theme="light"] body.landing-page .backward-status,
+html[data-theme="light"] body.landing-page .backward-receipt dt {
+  color: #63797e;
+}
+html[data-theme="light"] body.landing-page .backward-receipt {
+  border-top-color: rgba(53, 72, 73, 0.2);
+}
+html[data-theme="light"] body.landing-page .backward-receipt dd {
+  color: #4f5a58;
+}
+html[data-theme="light"] body.landing-page .gate-index button {
+  color: rgba(45, 60, 61, 0.5);
+}
+html[data-theme="light"] body.landing-page .gate-index button span {
+  color: rgba(45, 60, 61, 0.36);
+}
+html[data-theme="light"] body.landing-page .gate-index button[aria-current="step"] {
+  color: #9c6412;
+}
+html[data-theme="light"] body.landing-page .gate-index button:hover,
+html[data-theme="light"] body.landing-page .gate-index button:focus-visible {
+  color: #173842;
+}
+html[data-theme="light"] body.landing-page .backward-arrival {
+  color: #81561d;
+  border-color: rgba(156, 100, 18, 0.42);
+  background: rgba(156, 100, 18, 0.07);
+}
+html[data-theme="light"] body.landing-page .gate-scroll-cue {
+  color: rgba(48, 62, 62, 0.5);
+}
+
+/* Society: the sunny city remains the light mode; night mode is blue-hour,
+   not black-on-black. Diagrams and evidence cards retain readable contrast. */
+html[data-theme="dark"] body.society-page {
+  --ink: #dce9e9;
+  --foam: #b8f3ff;
+  --mute: #9bb0b7;
+  --border: rgba(184,243,255,.17);
+  --border-light: rgba(184,243,255,.32);
+  --tide: #66d6e8;
+  --gold: #f0c36a;
+  --ember: #ff8b70;
+  --violet: #c8b4ff;
+  --ok: #79dba8;
+  color: var(--ink);
+  background: #091015;
+}
+html[data-theme="dark"] .society-opening { background: radial-gradient(circle at 83% 16%, rgba(240,195,106,.2), transparent 20rem), radial-gradient(circle at 76% 45%, rgba(93,188,203,.14), transparent 28rem), linear-gradient(135deg,rgba(255,255,255,.035),transparent 46%), #0b151a; }
+html[data-theme="dark"] .society-opening__lead,
+html[data-theme="dark"] .society-opening blockquote,
+html[data-theme="dark"] .ceiling-card blockquote,
+html[data-theme="dark"] .ceiling-card p,
+html[data-theme="dark"] .society-layers header > p:last-child,
+html[data-theme="dark"] .society-colony__head > p,
+html[data-theme="dark"] .society-mome header > p:last-child,
+html[data-theme="dark"] .society-protocol__head > p { color: var(--mute); }
+html[data-theme="dark"] .city-plate,
+html[data-theme="dark"] .layer-card,
+html[data-theme="dark"] .layer-card dl div,
+html[data-theme="dark"] .organ-ledger article,
+html[data-theme="dark"] .mome-notes article,
+html[data-theme="dark"] .protocol-laws article,
+html[data-theme="dark"] .mome-flow li,
+html[data-theme="dark"] .protocol-flow li,
+html[data-theme="dark"] .seat-grid,
+html[data-theme="dark"] .seat-grid li,
+html[data-theme="dark"] .colony-law { background: rgba(15,27,31,.78); }
+html[data-theme="dark"] .city-stack__foot { background: rgba(240,195,106,.08); }
+html[data-theme="dark"] .society-layers { background: radial-gradient(circle at 12% 18%, rgba(93,188,203,.1), transparent 24rem), #0b1216; }
+html[data-theme="dark"] .society-colony { background: linear-gradient(rgba(126,195,207,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(126,195,207,.04) 1px,transparent 1px),#0a1412; }
+html[data-theme="dark"] .society-mome { background: radial-gradient(circle at 86% 18%, rgba(114,88,168,.16), transparent 26rem), #0c1016; }
+html[data-theme="dark"] .society-protocol { background: radial-gradient(circle at 8% 80%, rgba(201,133,36,.1), transparent 24rem), linear-gradient(180deg,#0d191d,#111813 52%); }
+html[data-theme="dark"] .society-contour { background: linear-gradient(rgba(126,195,207,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(126,195,207,.035) 1px,transparent 1px),radial-gradient(circle at 84% 72%,rgba(114,88,168,.15),transparent 28rem),#0a1116; }
+html[data-theme="dark"] .contour-equation code,
+html[data-theme="dark"] .manifest-card,
+html[data-theme="dark"] .micro-diagram,
+html[data-theme="dark"] .micro-diagram span,
+html[data-theme="dark"] .micro-diagram strong,
+html[data-theme="dark"] .stage-ledger article,
+html[data-theme="dark"] .ceiling-card,
+html[data-theme="dark"] .ceiling-card code,
+html[data-theme="dark"] .society-invitation__links a { background: rgba(15,27,31,.78); }
+html[data-theme="dark"] .society-manifestation { background: #0b1216; }
+html[data-theme="dark"] .society-stages { background: linear-gradient(180deg,#0d191d,#111813 54%); }
+html[data-theme="dark"] .society-ceiling { background: radial-gradient(circle at 15% 30%,rgba(255,195,73,.12),transparent 30rem),#17150f; }
+html[data-theme="dark"] .society-invitation,
+html[data-theme="dark"] body.society-page .site-footer { color: var(--ink); background: #0a1516; }
+
+/* Mentat English: day mode is a sunlit language atelier. Paper exercises stay
+   paper in both modes; the surrounding rooms, controls and image plates follow
+   the shared switch instead of retaining their midnight palette. */
+html[data-theme="light"] body.english-mentat-page {
+  --mentat-paper: #f1eadc;
+  --mentat-paper-deep: #e5dccb;
+  --mentat-ink: #1d292b;
+  color: #26383d;
+  background: #f2ecdf;
+}
+html[data-theme="light"] .mentat-hero {
+  background:
+    radial-gradient(circle at 76% 48%,rgba(101,150,165,.15),transparent 34rem),
+    radial-gradient(circle at 16% 12%,rgba(230,185,109,.12),transparent 25rem),
+    linear-gradient(135deg,#edf2ec,#f5efe3 60%,#e8e0d2);
+}
+html[data-theme="light"] .mentat-hero::before {
+  opacity: .42;
+  background-image:
+    linear-gradient(rgba(39,68,73,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(39,68,73,.055) 1px,transparent 1px);
+}
+html[data-theme="light"] .mentat-hero::after { opacity: .48; }
+html[data-theme="light"] .mentat-hero h1,
+html[data-theme="light"] .mentat-hero__lead,
+html[data-theme="light"] .mentor-opening blockquote,
+html[data-theme="light"] .mentat-section-head--dark h2,
+html[data-theme="light"] .relationship-grid h3,
+html[data-theme="light"] .mentat-method__copy h2,
+html[data-theme="light"] .mentor-society h2,
+html[data-theme="light"] .target-room h2,
+html[data-theme="light"] .target-reading h3 { color: #24383d; }
+html[data-theme="light"] .mentat-hero__lead { color: #52666a; }
+html[data-theme="light"] .mentat-promises {
+  border-color: rgba(41,74,79,.18);
+}
+html[data-theme="light"] .mentat-promises li,
+html[data-theme="light"] .quick-map-step span,
+html[data-theme="light"] .mentat-hero__scroll { color: #66787a; }
+html[data-theme="light"] .mentat-quick-map {
+  border-color: rgba(41,74,79,.2);
+  background: rgba(255,252,244,.38);
+}
+html[data-theme="light"] .mentat-button:not(.mentat-button--primary):not(.mentat-button--ink) {
+  color: #30484c;
+  border-color: rgba(41,74,79,.3);
+  background: rgba(255,252,244,.34);
+}
+html[data-theme="light"] .mentat-button:not(.mentat-button--primary):not(.mentat-button--ink):hover,
+html[data-theme="light"] .mentat-button:not(.mentat-button--primary):not(.mentat-button--ink):focus-visible {
+  color: #173842;
+  border-color: #9c6412;
+  background: rgba(230,185,109,.18);
+}
+html[data-theme="light"] .mentat-hero__portrait::before { border-color: rgba(95,75,45,.25); }
+html[data-theme="light"] .mentat-hero__portrait img {
+  filter: sepia(.06) contrast(1.01) brightness(1.02);
+  box-shadow: 0 2.2rem 5rem rgba(65,55,39,.22);
+}
+html[data-theme="light"] .mentor-opening {
+  color: #34484d;
+  background: radial-gradient(circle at 80% 20%,rgba(75,122,138,.14),transparent 16rem),#dde7e2;
+}
+html[data-theme="light"] .mentat-relationship,
+html[data-theme="light"] .mentor-society,
+html[data-theme="light"] .target-room {
+  color: #34484d;
+  background: radial-gradient(circle at 78% 20%,rgba(98,160,171,.13),transparent 24rem),#e8eee6;
+}
+html[data-theme="light"] .mentor-opening h3,
+html[data-theme="light"] .mentor-opening dd,
+html[data-theme="light"] .mentat-section-head--dark > p:last-child,
+html[data-theme="light"] .relationship-grid p,
+html[data-theme="light"] .mentat-method__copy li span,
+html[data-theme="light"] .mentor-society > p:not(.mentat-kicker),
+html[data-theme="light"] .mentor-names span,
+html[data-theme="light"] .target-room__copy > p:last-child,
+html[data-theme="light"] .target-reading p { color: #607276; }
+html[data-theme="light"] .mentor-opening dl { border-color: rgba(41,74,79,.18); }
+html[data-theme="light"] .mentor-opening dt { color: #547078; }
+html[data-theme="light"] .relationship-grid,
+html[data-theme="light"] .relationship-grid article,
+html[data-theme="light"] .mentor-names,
+html[data-theme="light"] .mentor-names span { border-color: rgba(41,74,79,.16); }
+html[data-theme="light"] .mentat-method__copy li { border-color: rgba(41,74,79,.14); }
+html[data-theme="light"] .mentat-method__image img {
+  filter: sepia(.04) contrast(1.01) brightness(1.02);
+  box-shadow: 0 2rem 4rem rgba(65,55,39,.18);
+}
+html[data-theme="light"] .honest-seal { background: #e5dccb; }
+html[data-theme="light"] .mentor-society__drawing {
+  border-color: rgba(156,100,18,.24);
+  background: #f1eadc;
+  box-shadow: 0 1.4rem 3rem rgba(65,55,39,.18);
+}
+html[data-theme="light"] .mentor-society__drawing img { filter: sepia(.04) contrast(1.02) brightness(.98); }
+html[data-theme="light"] .mentor-society__drawing figcaption {
+  color: #607276;
+  background: #f1eadc;
+}
+html[data-theme="light"] .target-picker__buttons button {
+  color: #536a6d;
+  border-color: rgba(41,74,79,.24);
+  background: rgba(255,252,244,.32);
+}
+html[data-theme="light"] .target-reading {
+  color: #26383d;
+  border-color: rgba(156,100,18,.3);
+  background: rgba(255,252,244,.72);
+  box-shadow: 0 1.2rem 3rem rgba(65,55,39,.1);
+}
+html[data-theme="light"] .target-reading small { border-color: rgba(156,100,18,.26); color: #9a5b43; }
+html[data-theme="light"] body.english-mentat-page .site-footer {
+  color: #607276;
+  border-color: rgba(41,74,79,.17);
+  background: #e7e1d5;
+}
+
+/* ARC surfaces: interface chrome follows the mode; paper plates stay
+   warm so diagrams never invert or lose scientific legibility. */
+html[data-theme="light"] body.arc-document { background: radial-gradient(circle at 78% 13%,rgba(8,127,145,.1),transparent 28rem),radial-gradient(circle at 12% 56%,rgba(156,100,18,.08),transparent 32rem),#f3efe4; }
+html[data-theme="light"] .arc-hero__plate { background: linear-gradient(140deg,rgba(180,129,42,.13),rgba(255,253,246,.8)); box-shadow: 0 2rem 5rem rgba(72,55,31,.14); }
+html[data-theme="light"] .arc-illustration-card,
+html[data-theme="light"] .arc-memory-tile,
+html[data-theme="light"] .arc-proof-card { background: rgba(255,253,246,.72); }
+html[data-theme="light"] .arc-generated-paper,
+html[data-theme="light"] .arc-page__select { background: #eee6d7; box-shadow: 0 1.4rem 3.5rem rgba(72,55,31,.14); }
+html[data-theme="dark"] .page-simple { color: var(--ink); }
+
+@media (max-width: 1280px) {
+  .site-header--shell .nav--site-shell a i { display: none; }
+  .site-header--shell .nav--site-shell a { padding-inline: 0.55rem; }
+}
+
+@media (max-width: 940px) {
+  .site-header.site-header--shell {
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.7rem;
+    padding-block: 0.48rem;
+  }
+  .site-header--shell .nav--site-shell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .site-tools { grid-column: 2; grid-row: 1; }
+  body.site-shell-injected { padding-top: 6.8rem; }
+}
+
+@media (max-width: 560px) {
+  .site-header--shell .brand { gap: 0.42rem; font-size: 0.72rem; letter-spacing: 0.12em; }
+  .site-header--shell .brand-mark { width: 2.7rem; height: 2.7rem; }
+  .site-header--shell .nav--site-shell a { min-height: 2.1rem; padding: 0.34rem 0.5rem; font-size: 0.64rem; }
+  .site-header--shell .nav--site-shell a i { display: none; }
+  .theme-switch [data-theme-label] { display: none; }
+  .theme-switch { min-width: 2rem; justify-content: center; padding-inline: 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header--shell *, .theme-switch { transition: none !important; }
+}
+
+/* The landing cut predates the shared shell and has a broad `.site-header`
+   rule in landing-light.css. Keep the homepage chrome on the same contract as
+   every other page in both modes. The extra scope is intentional: it wins the
+   legacy landing selector without using !important. */
+html[data-theme] body.landing-page .site-header.site-header--shell {
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  border-bottom-color: var(--shell-line);
+  box-shadow: 0 0.75rem 2rem rgba(4, 8, 12, 0.08);
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .brand,
+html[data-theme] body.landing-page .site-header.site-header--shell .brand:hover,
+html[data-theme] body.landing-page .site-header.site-header--shell .brand-word {
+  color: var(--shell-ink);
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .brand-word b {
+  color: var(--gold);
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .nav--site-shell a {
+  color: var(--shell-mute);
+  text-shadow: none;
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .nav--site-shell a:hover,
+html[data-theme] body.landing-page .site-header.site-header--shell .nav--site-shell a.active {
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+  text-shadow: none;
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .nav--site-shell a i {
+  color: var(--shell-mark);
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .locale-switch a,
+html[data-theme] body.landing-page .site-header.site-header--shell .locale-switch b,
+html[data-theme] body.landing-page .site-header.site-header--shell .theme-switch {
+  color: var(--shell-mute);
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .locale-switch b {
+  color: var(--bg0);
+  background: var(--shell-ink);
+}
+html[data-theme] body.landing-page .site-header.site-header--shell .theme-switch:hover,
+html[data-theme] body.landing-page .site-header.site-header--shell .theme-switch:focus-visible,
+html[data-theme] body.landing-page .site-header.site-header--shell .locale-switch a:hover {
+  color: var(--shell-ink);
+  border-color: var(--shell-line);
+  background: var(--shell-hover);
+}
+
+/* Scroll enters a new story, not a new colour system. Match the first walk
+   frame to the landing field and let the cinematic treatment fade in over a
+   short threshold instead of exposing a hard background seam. */
+html[data-theme="dark"] body.landing-page .backward-walk {
+  background: linear-gradient(180deg, #080c0f 0, #080b0d 7rem, #080b0d 100%);
+}
+html[data-theme="dark"] body.landing-page .backward-stage {
+  background:
+    linear-gradient(180deg, rgba(8, 12, 15, 0.96) 0, transparent 9rem),
+    radial-gradient(circle at 72% 47%, rgba(47, 88, 112, 0.2), transparent 42%),
+    linear-gradient(135deg, #11171c 0%, #090c0f 54%, #060809 100%);
+}
+html[data-theme="light"] body.landing-page .backward-walk {
+  background: linear-gradient(180deg, #d8cfc1 0, #e8dfcf 7rem, #e8dfcf 100%);
+}
+html[data-theme="light"] body.landing-page .backward-stage {
+  background:
+    linear-gradient(180deg, rgba(216, 207, 193, 0.9) 0, transparent 9rem),
+    radial-gradient(circle at 74% 46%, rgba(76, 148, 163, 0.18), transparent 43%),
+    radial-gradient(circle at 18% 16%, rgba(219, 171, 89, 0.16), transparent 31%),
+    linear-gradient(135deg, #f4efe4 0%, #e9e1d3 56%, #dcd7ca 100%);
+}

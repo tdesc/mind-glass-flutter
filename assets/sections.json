@@ -1,0 +1,243 @@
+[
+  {
+    "id": "thought",
+    "title": "Thought",
+    "background": "#ffdc94",
+    "ink": "#301951",
+    "alt": "A prediction travels from observation to action and back to the observer",
+    "intro": "Can an agent tell when it was wrong? Start with a prediction. Change one thing. Watch what the agent does with the evidence.",
+    "detail": "Visual Honesty starts with a record anyone can challenge. Write down what the agent expects before it acts. Keep the observation, even if it breaks the prediction. Then ask whether the agent changes its next decision. That last step is the research question behind Glass Mind.",
+    "status": "illustration",
+    "steps": [],
+    "pages": [
+      "colony.html#nova",
+      "glass-mind.html",
+      "frontiers.html"
+    ],
+    "links": [
+      {
+        "label": "Nova’s experiment",
+        "url": "colony.html#nova"
+      },
+      {
+        "label": "Read Glass Mind",
+        "url": "https://mind.glass/glass-mind.html"
+      },
+      {
+        "label": "Research frontiers",
+        "url": "https://mind.glass/frontiers.html"
+      }
+    ],
+    "quiz": {
+      "button": "Test a prediction",
+      "title": "One click. No reply.",
+      "question": "An agent predicts that a silent server received nothing. The reply never arrives. Which observation could prove the agent wrong?",
+      "options": [
+        "More silence",
+        "A matching launch ID"
+      ],
+      "answer": 1,
+      "feedback": "The server recorded order 17 before the connection dropped. A second click could duplicate it. The agent should now check the existing job. Would it make that choice next time?"
+    }
+  },
+  {
+    "id": "colony",
+    "title": "Colony",
+    "background": "#91edc3",
+    "ink": "#123f39",
+    "alt": "A floating city of connected observatories",
+    "intro": "Nova brings a team together to test one idea. Can a memory change the next decision? Follow the prediction, the experiment and the result.",
+    "detail": "Nova asks one specialist to predict what a silent server means. A second checks the order log. A third repeats the test with a different order. You can compare their evidence and decide whether the first lesson transferred.",
+    "status": "abridged",
+    "links": [
+      {
+        "label": "Meet Nova · Open the study →",
+        "url": "colony.html#nova"
+      },
+      {
+        "label": "Society of Minds",
+        "url": "https://mind.glass/society.html"
+      },
+      {
+        "label": "Threshold",
+        "url": "https://mind.glass/threshold.html"
+      }
+    ],
+    "steps": [],
+    "quiz": {
+      "button": "Test the team",
+      "title": "Is the fix ready?",
+      "question": "The builder says a double click now launches one job. Which record would let a reviewer check that claim?",
+      "options": [
+        "The launch log",
+        "A second opinion"
+      ],
+      "answer": 0,
+      "feedback": "A reviewer can replay the two clicks and count launches for the same order. Agreement alone leaves the original claim untested."
+    },
+    "pages": [
+      "colony.html#nova",
+      "society.html",
+      "threshold.html"
+    ]
+  },
+  {
+    "id": "factory",
+    "title": "Glass Factory",
+    "background": "#ffe456",
+    "ink": "#22165e",
+    "alt": "A builder with a wrench and flying bolts",
+    "intro": "Give a team of agents a brief. Follow the build from the first sketch to the test that proves it works.",
+    "detail": "Nova turns a brief into a plan and assigns the work. A reviewer checks the result against the original request. Each handoff leaves a record you can inspect.",
+    "status": "illustration",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "factory.html"
+      },
+      {
+        "label": "ARC-AGI-3 field note",
+        "url": "https://mind.glass/arc-agi-3.html"
+      }
+    ],
+    "steps": [],
+    "quiz": {
+      "button": "Check a build",
+      "title": "One order, two clicks",
+      "question": "A customer clicks twice. The brief says each order should launch once. Which record would you check?",
+      "options": [
+        "Two replies",
+        "Launch log"
+      ],
+      "answer": 1,
+      "feedback": "Two replies can describe the same launch. The log shows one launch under the order ID, so this test passes."
+    },
+    "pages": [
+      "factory.html",
+      "arc-agi-3.html"
+    ]
+  },
+  {
+    "id": "gabi",
+    "title": "Gabi",
+    "background": "#dab7ff",
+    "ink": "#421759",
+    "alt": "Gabi wearing a headset and studying a glowing tactical map",
+    "intro": "Gabi is your Dota 2 copilot. Pick a team fight, rewind to first contact and find one decision to practise in your next match.",
+    "detail": "Gabi helps you compare what you remember with what was visible in the replay. Start with one question. When the fight began, could you see your nearest teammate? This example uses a fictional match.",
+    "status": "abridged",
+    "links": [
+      {
+        "label": "Gabi · Dota 2 Copilot",
+        "url": "https://mind.glass/dota-copilot.html"
+      }
+    ],
+    "steps": [],
+    "quiz": {
+      "button": "Review a fight",
+      "title": "Gabi · Dota 2 replay",
+      "question": "“We lost the fight because I arrived late.” What would help you check that idea in a replay?",
+      "options": [
+        "Check the timeline",
+        "Count total losses"
+      ],
+      "answer": 0,
+      "feedback": "Compare your arrival with the first teammate falling. If you were already there, look at positioning before blaming timing."
+    },
+    "pages": [
+      "dota-copilot.html"
+    ]
+  },
+  {
+    "id": "glass-mind",
+    "title": "Glass Mind",
+    "background": "#c5f3ff",
+    "ink": "#20204d",
+    "alt": "A crystal head filled with golden connections",
+    "intro": "What did the agent expect? What actually changed? Glass Mind puts both on the same timeline so you can challenge its next decision.",
+    "detail": "Visual Honesty began with making decisions visible. Glass Mind takes that idea further. An agent keeps a record of what it predicted, what it did and which evidence changed its next action. This operational self-model makes no claim about consciousness.",
+    "status": "source-verified",
+    "links": [
+      {
+        "label": "Read the paper · EN",
+        "url": "https://mind.glass/glass-mind.html"
+      },
+      {
+        "label": "Статья · RU",
+        "url": "https://mind.glass/ru/glass-mind.html"
+      },
+      {
+        "label": "Visual Honesty",
+        "url": "https://mind.glass/"
+      }
+    ],
+    "steps": [
+      [
+        "Boundary",
+        "A customer asks for one build. The agent can check the order log. Starting a second build requires a new request."
+      ],
+      [
+        "Observe",
+        "The agent submitted order 17. The connection closed before a confirmation arrived."
+      ],
+      [
+        "Model",
+        "Two explanations fit. The factory may have missed the order, or the confirmation may have been lost."
+      ],
+      [
+        "Remember",
+        "The agent saved the order ID and the expected confirmation before sending. It can look up this exact request."
+      ],
+      [
+        "Reflect",
+        "The first guess was “the build failed”. A silent connection tells us only that the reply is missing."
+      ],
+      [
+        "Select",
+        "Check order 17 in the factory log. A second submission could create a duplicate."
+      ],
+      [
+        "Act",
+        "The agent reads the log. It finds one launch for order 17."
+      ],
+      [
+        "Afterstate",
+        "One launch is confirmed. Completion is still unknown. The agent changes its next move from resubmitting to tracking the existing build."
+      ]
+    ],
+    "pages": [
+      "glass-mind.html",
+      "ru/glass-mind.html"
+    ]
+  },
+  {
+    "id": "maker",
+    "title": "Valentin Kalinin",
+    "background": "#ffe1b9",
+    "ink": "#422330",
+    "alt": "An open model of Earth with a glowing core and orbital rings",
+    "intro": "I’m Valentin Kalinin. I work on Neocortex and NS-IR. How can an agent tell what changed in the world, and what it changed itself?",
+    "detail": "I study self-awareness through a practical test. Can an agent recall its own prediction, compare it with the outcome and change its next move? A world model gives it a prediction. Neocortex and NS-IR help connect the result to the next decision.",
+    "status": "abridged",
+    "links": [
+      {
+        "label": "My research",
+        "url": "https://mind.glass/"
+      },
+      {
+        "label": "My paper",
+        "url": "https://mind.glass/glass-mind.html"
+      },
+      {
+        "label": "Frontiers",
+        "url": "https://mind.glass/frontiers.html"
+      }
+    ],
+    "steps": [],
+    "pages": [
+      "maker.html",
+      "glass-mind.html",
+      "frontiers.html"
+    ]
+  }
+]
