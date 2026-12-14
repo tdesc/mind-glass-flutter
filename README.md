@@ -1,12 +1,35 @@
 # mind.glass · Flutter Web
 
-This branch is a local Flutter Web preview of the multilingual research gallery. Flutter renders the covers, demos, research chapters, diagrams, sketchbook and replay controls. Each public URL starts with a static HTML document for first paint and indexing. Its markup and styles are removed on the first Flutter frame. The production site is managed separately.
+[English](https://mind.glass/) · [Русский](https://mind.glass/ru/) · [中文](https://mind.glass/zh/)
 
-## Build and preview
+How does an AI agent notice a mistake and change its next move? Explore that question through six interactive demos, an animated eight-stage mirror and the [research notebook](https://mind.glass/frontiers.html).
 
-Use Flutter 3.50.1, Dart 3.14, Python 3.10+, Node 22+, Git and the WebP command-line encoder cwebp. On macOS install the encoder with Homebrew.
+[![The Thought gallery and the eight-stage digital mirror on mind.glass](docs/gallery.png)](https://mind.glass/)
+
+## Try the demos
+
+| Demo | What to try |
+| --- | --- |
+| [Thought](https://mind.glass/#demo-thought) | Check whether the bus has already passed your stop. |
+| [Colony](https://mind.glass/#demo-colony) | Give Nova's teams the same missing reply and compare their decisions with and without memory. |
+| [Glass Factory](https://mind.glass/#demo-factory) | Send several requests for one order and see how many builds start. |
+| [Gabi](https://mind.glass/#demo-gabi) | Replay four coaching cues or [review a public Dota 2 match](https://mind.glass/gabi.html#review). |
+| [Glass Mind](https://mind.glass/#demo-glass-mind) | Change the evidence and trace the decision through eight stages. |
+| [Memory and rules](https://mind.glass/#demo-maker) | Compare similarity matching with an explicit order ID check. |
+
+## How the site loads
+
+Each public URL serves static HTML for first paint and indexing. When Flutter draws its first frame, the startup script removes that markup and its styles. Dart widgets handle navigation, language switching, animation and interaction. The build compiles the multilingual editorial sources into `native.json`.
+
+The [production source snapshot](https://github.com/tdesc/mind-glass-flutter/tree/a912196cf4c1a80066243fc33738cad102d43b7d) includes the compact iPhone layout. The repository contains the web client. The Colony API, Gabi Live, account services and Mac installer are hosted separately.
+
+## Build and run locally
+
+The build was tested with Flutter 3.50.1, Dart 3.14, Python 3.10+, Node.js 22+ and the WebP encoder `cwebp`. On macOS, install the encoder with `brew install webp`.
 
 ```sh
+git clone https://github.com/tdesc/mind-glass-flutter.git
+cd mind-glass-flutter
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r tool/requirements.txt
@@ -16,23 +39,34 @@ npx playwright install chromium
 node tool/serve_native.cjs
 ```
 
-Open [the English gallery](http://127.0.0.1:19384/), [Russian gallery](http://127.0.0.1:19384/ru/) or [Chinese gallery](http://127.0.0.1:19384/zh/). The server binds to loopback. Run the operator tests from a second shell.
+Open [English](http://127.0.0.1:19384/), [Russian](http://127.0.0.1:19384/ru/) or [Chinese](http://127.0.0.1:19384/zh/) on the local server. It listens on loopback only.
+
+**Serve `build/native/` for the complete site.** Flutter's intermediate `build/web/` output lacks the compiled editorial data and localized HTML pages. Run `./tool/build_native.sh` to rebuild after editing.
+
+## Verify the site
+
+The verification script runs static analysis, Flutter tests, the release build and checks for 56 pages and their local links. With the local server running, use a second terminal in the repository to exercise the UI.
 
 ```sh
 node tool/native_operator.cjs
+node tool/check_motion.cjs
 node tool/native_extra.cjs
 ```
 
-Set WK to a Playwright WebKit executable to repeat the navigation checks in WebKit. The extra tests use synthetic Source 2 metadata and a mocked OpenDota response. Local previews do not send Colony messages. The hosted Gabi account, download, live service and Colony endpoints operate separately.
+- The operator check opens the pages and exercises all six demos. Set `WK` to a Playwright WebKit executable to repeat it in WebKit.
+- The motion check compares frames for each mirror phase.
+- The extra checks cover NeoCortex, drawing and Undo, mana alerts and a synthetic replay with a mocked OpenDota response.
+- To query a real public match through the UI, run `node tool/live_review.cjs`. This requires network access. The browser reads the match ID locally from a selected replay and sends only the ID to OpenDota when you request a review.
 
-## Project map
+## Source guide
 
-- lib/main.dart handles navigation, layouts, deep links and portraits.
-- lib/labs.dart contains the mirror, six demos and match replay controls for the demo timeline.
-- lib/reader.dart and lib/workshop.dart render articles, diagrams, the workshop, notes and Gabi review.
-- lib/replay.dart decodes match IDs from bounded replay metadata. Replay files stay on the device.
-- tool/build_native.sh assembles the complete site in build/native. Only that directory contains the full app with its content and SEO pages. The intermediate Flutter output in build/web lacks the editorial data.
-- tool/native.cjs compiles the original editorial sources and localized illustrations at build time. The old gallery scripts are only build inputs.
-- assets/Oswald.ttf and assets/MindSC.ttf are Oswald and a subset of Noto Sans SC from Google Fonts. See the accompanying OFL licenses. Regenerate the subset when adding Chinese text.
+| Path | Contents |
+| --- | --- |
+| [lib/main.dart](lib/main.dart) | Routes, responsive covers, languages and navigation |
+| [lib/labs.dart](lib/labs.dart) and [lib/motion.dart](lib/motion.dart) | Interactive demos and animated mirror drawings |
+| [lib/reader.dart](lib/reader.dart) and [lib/workshop.dart](lib/workshop.dart) | Chapters, diagrams, sketchbook and Gabi review |
+| [lib/replay.dart](lib/replay.dart) | Bounded Source 2 metadata reader |
+| [tool/native.cjs](tool/native.cjs) | Build-time conversion of HTML sources into Flutter data and static first-paint pages |
+| [assets](assets/) | Artwork, Oswald and a Noto Sans SC subset |
 
-The operator tests exercise representative paths. They do not establish pixel parity or cover every animation, real match, or hosted service.
+Font licenses are included for [Oswald](assets/OFL.txt) and [Noto Sans SC](assets/Noto-OFL.txt). Regenerate the Chinese font subset when adding new characters.
