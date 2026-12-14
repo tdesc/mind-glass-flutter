@@ -1,344 +1,617 @@
-import 'package:flutter_web_plugins/url_strategy.dart';
+import 'dart:async';
+
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart';
 
 import 'dart:convert';
+import 'dart:js_interop';
+import 'dart:math' as math;
+import 'dart:typed_data';
 
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:web/web.dart' as web;
+import 'package:http/http.dart' as http;
 
-import 'platform_gallery.dart'
-    if (dart.library.js_interop) 'platform_gallery_web.dart';
-import 'routes.dart' if (dart.library.js_interop) 'routes_web.dart';
+import 'replay.dart';
+part 'labs.dart';
+part 'reader.dart';
+part 'workshop.dart';
 
-typedef Section = Map<String, dynamic>;
-
-Future<List<Section>> loadSections() async {
-  final raw = await rootBundle.loadString('assets/sections.json');
-  return (jsonDecode(raw) as List).cast<Section>();
-}
-
+late Map data;
+const names = ['thought', 'colony', 'factory', 'gabi', 'glass-mind', 'maker'];
+const langs = ['en', 'ru', 'zh'];
+const ink = Color(0xff251853),
+    gold = Color(0xffffd991),
+    mint = Color(0xff91edc3),
+    night = Color(0xff0d171c),
+    slate = Color(0xff1a2c34);
+int lang = 0;
+String l(String s) => s.split('|')[lang];
+Map get locale => data[langs[lang]];
+List get worlds => locale['worlds'];
+String get prefix => lang == 0 ? '/' : '/${langs[lang]}/';
+String asset(String s) =>
+    Uri.base.resolve(s.replaceFirst(RegExp(r'^/+'), '/')).toString();
+Color hex(String s) => Color(int.parse('ff${s.substring(1)}', radix: 16));
+TextStyle style(
+  double n, {
+  Color? color,
+  FontWeight weight = FontWeight.w700,
+  double height = 1.2,
+}) => TextStyle(
+  fontFamilyFallback: const ["MindSC"],
+  fontSize: n,
+  color: color,
+  fontWeight: weight,
+  height: height,
+);
+Widget gap([double n = 14]) => SizedBox(height: n, width: n);
+Widget label(String s, {double size = 16, Color? color, bool center = false}) =>
+    Text(
+      s,
+      style: style(size, color: color),
+      textAlign: center ? TextAlign.center : null,
+    );
+Widget action(
+  String s,
+  VoidCallback fn, {
+  bool selected = false,
+  Color? fg,
+  Color? bg,
+}) => TextButton(
+  onPressed: fn,
+  style: TextButton.styleFrom(
+    foregroundColor: fg ?? (selected ? night : Colors.white),
+    backgroundColor: bg ?? (selected ? gold : Colors.white10),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+  ),
+  child: label(s, size: 15, center: true),
+);
+Widget wrap(List<Widget> children) => Wrap(
+  spacing: 7,
+  runSpacing: 5,
+  crossAxisAlignment: WrapCrossAlignment.center,
+  children: children,
+);
 Future<void> main() async {
-  // Scene fragments are managed by routes_web, including browser Back.
-  setUrlStrategy(null);
   WidgetsFlutterBinding.ensureInitialized();
+  setUrlStrategy(null);
+  final res = await http.get(Uri.base.resolve('/native.json'));
+  data = jsonDecode(utf8.decode(res.bodyBytes));
   runApp(
     MaterialApp(
-      title: 'mind.glass',
       debugShowCheckedModeBanner: false,
-      home: Gallery(await loadSections()),
+      theme: ThemeData(colorSchemeSeed: ink, useMaterial3: true),
+      home: const Site(),
     ),
   );
 }
 
-// The sketchbook on the adjoining tile crosses the last 5% of the glass head.
-class HeadClipper extends CustomClipper<Rect> {
-  const HeadClipper();
-
+class Site extends StatefulWidget {
+  const Site({super.key});
   @override
-  Rect getClip(Size size) => Rect.fromLTWH(0, 0, size.width * .95, size.height);
-
-  @override
-  bool shouldReclip(HeadClipper oldClipper) => false;
+  State<Site> createState() => _Site();
 }
 
-class Gallery extends StatefulWidget {
-  const Gallery(this.sections, {super.key});
-  final List<Section> sections;
-
-  @override
-  State<Gallery> createState() => _GalleryState();
-}
-
-class _GalleryState extends State<Gallery> {
-  int index = 0;
-  String scene(String id) =>
-      const {
-        'society': 'colony',
-        'arc': 'factory',
-        'nova': 'colony',
-        'mentors': 'gabi',
-        'sketch': 'maker',
-      }[id] ??
-      id;
-  late final VoidCallback stopObserving;
-
+class _Site extends State<Site> {
+  late JSFunction listener;
+  late String path, fragment;
+  late int scene;
+  bool lab = false, home = true;
+  final scroll = ScrollController();
+  Map<int, GlobalKey> marks = {};
   @override
   void initState() {
     super.initState();
-    final selected = widget.sections.indexWhere(
-      (s) => s['id'] == scene(Uri.base.fragment),
-    );
-    if (selected >= 0) index = selected;
-    stopObserving = observeScene((id) {
-      final next = widget.sections.indexWhere((s) => s['id'] == scene(id));
-      setState(() => index = next < 0 ? 0 : next);
-    });
+    listener = ((web.Event e) => read()).toJS;
+    web.window.addEventListener('popstate', listener);
+    read();
   }
 
   @override
   void dispose() {
-    stopObserving();
+    web.window.removeEventListener('popstate', listener);
+    scroll.dispose();
     super.dispose();
   }
 
-  void select(int i) {
-    final next = i % widget.sections.length;
-    if (index == next) return;
-    pushScene(widget.sections[next]['id']);
-    setState(() => index = next);
-  }
-
-  Future<void> readPage(String page) async {
-    final url = Uri.base.resolve(page);
-    if (!await launchUrl(url, webOnlyWindowName: '_blank') && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(url.toString())));
+  void go(String ref) {
+    if (ref.isEmpty) return;
+    final u = Uri.base.resolve(
+      ref.replaceFirst(RegExp('^//assets/'), '/assets/'),
+    );
+    if (!['http', 'https', 'mailto'].contains(u.scheme)) return;
+    if (u.scheme == 'mailto' ||
+        (u.origin != Uri.base.origin && u.host != 'mind.glass') ||
+        (!data['pages'].containsKey(u.path) &&
+            !['/', '/ru/', '/zh/'].contains(u.path))) {
+      web.window.open(u.toString(), '_blank', 'noopener');
+      return;
     }
-  }
-
-  void quiz(Section q) {
-    int? chosen;
-    showDialog<void>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, update) {
-          return AlertDialog(
-            scrollable: true,
-            title: Text(q['title']),
-            content: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Interactive example'),
-                Text(q['question']),
-                for (var i = 0; i < q['options'].length; i++)
-                  OutlinedButton(
-                    onPressed: () => update(() => chosen = i),
-                    child: Text(q['options'][i]),
-                  ),
-                if (chosen != null) ...[
-                  Text(
-                    chosen == q['answer'] ? 'Exactly.' : 'Take another look.',
-                  ),
-                  Text(q['feedback']),
-                ],
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
-              ),
-            ],
-          );
-        },
-      ),
+    web.window.history.pushState(
+      null,
+      '',
+      u.toString().replaceFirst(u.origin, ''),
     );
+    read();
   }
 
-  void trace(List steps) {
-    var position = 0;
-    showDialog<void>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, update) {
-          final step = steps[position];
-          return AlertDialog(
-            scrollable: true,
-            title: Text(
-              'Example · ${position + 1}/${steps.length} · ${step[0]}',
-            ),
-            content: Text(step[1]),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
-              ),
-              if (position > 0)
-                TextButton(
-                  onPressed: () => update(() => position--),
-                  child: const Text('Back'),
-                ),
-              if (position + 1 < steps.length)
-                FilledButton(
-                  onPressed: () => update(() => position++),
-                  child: const Text('Next'),
-                ),
-            ],
-          );
-        },
-      ),
-    );
+  void read() {
+    final u = Uri.base;
+    lang = u.path.endsWith('-ru.html') || u.path.startsWith('/ru/')
+        ? 1
+        : u.path.startsWith('/zh/')
+        ? 2
+        : 0;
+    path = u.path.endsWith('/') ? '${u.path}index.html' : u.path;
+    fragment = u.fragment;
+    if (path.endsWith('/dota-copilot.html')) path = '${prefix}gabi.html';
+    home = [
+      'index',
+      'studio',
+      'gallery',
+      'flutter',
+    ].any((s) => path.endsWith('/$s.html'));
+    if (home &&
+        [
+          'nova',
+          'inside',
+          'greet',
+          'catalog',
+          'claim',
+          'rabbit-hole',
+        ].contains(fragment)) {
+      home = false;
+      path = prefix + (fragment == 'nova' ? 'colony.html' : 'workshop.html');
+    }
+    lab =
+        home &&
+        (fragment.startsWith('demo-') || u.queryParameters.containsKey('demo'));
+    final id = home
+        ? fragment.replaceFirst('demo-', '')
+        : path.split('/').last.split('.').first;
+    scene = names.indexOf(id);
+    if (scene < 0)
+      scene =
+          const {
+            'society': 1,
+            'nova': 1,
+            'arc-agi-3': 2,
+            'english-mentat': 3,
+            'threshold': 4,
+            'frontiers': 5,
+            'sketch': 5,
+          }[id] ??
+          0;
+    if (fragment == 'sketch') lab = true;
+    if (fragment.startsWith('board=')) {
+      home = false;
+      path = prefix + 'workshop.html';
+      fragment = 'inside';
+    }
+    final page = data['pages'][path];
+    web.document.title = home
+        ? 'mind.glass · ${worlds[scene][0]}'
+        : page?['title'] ?? 'mind.glass';
+    web.document.documentElement?.setAttribute('lang', langs[lang]);
+    marks = {};
+    setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (scroll.hasClients) scroll.jumpTo(0);
+      final ctx = marks[page?['anchors']?[fragment]]?.currentContext;
+      if (ctx != null) Scrollable.ensureVisible(ctx);
+      if (fragment == 'sketch' || Uri.base.fragment.startsWith('board='))
+        notebook(context);
+    });
   }
 
+  void choose(int i) => go('$prefix#${names[i]}');
   @override
   Widget build(BuildContext context) {
-    final surface = platformGallery(index, select);
-    if (surface != null) return surface;
-    final s = widget.sections[index];
-    Color color(String key) =>
-        Color(int.parse('ff${s[key].substring(1)}', radix: 16));
-    final ink = color('ink');
-    final paper = color('background');
-    final wide = MediaQuery.sizeOf(context).width > 950;
-    final atlas = const [1, 3, 5].contains(index);
-    final art = AnimatedSwitcher(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 320),
-      child: Semantics(
-        key: ValueKey(index),
-        image: true,
-        label: s['alt'],
-        child: AspectRatio(
-          aspectRatio: 1,
-          child: ClipRect(
-            clipper: s['id'] == 'glass-mind' ? const HeadClipper() : null,
-            child: FractionallySizedBox(
-              widthFactor: atlas ? 2 : 3,
-              heightFactor: atlas ? (index < 3 ? 2.19 : 1.844) : 2,
-              alignment: Alignment(
-                atlas
-                    ? (index == 1 || index == 3 ? -1 : 1)
-                    : index == 2
-                    ? -1
-                    : (index % 3).toDouble() - 1,
-                index < 3 ? -1 : 1,
-              ),
-              child: Image.asset(
-                atlas ? 'assets/atlas.png' : 'assets/crew.webp',
-                fit: BoxFit.fill,
-                excludeFromSemantics: true,
-              ),
-            ),
+    final w = worlds[scene],
+        width = MediaQuery.sizeOf(context).width,
+        small = width < 880;
+    final front = path.endsWith('/frontiers.html');
+    final dark =
+        lab || (!home && (scene == 3 || path.contains('crystal-maiden-')));
+    final Color paper = dark
+        ? night
+        : front
+        ? const Color(0xffc2f3ff)
+        : home
+        ? hex(w[4])
+        : const Color(0xfffff8e9);
+    final Color pen = dark
+        ? Colors.white
+        : front
+        ? ink
+        : hex(w[5]);
+    Widget tab(String text, VoidCallback fn, [bool active = false]) =>
+        TextButton(
+          style: TextButton.styleFrom(
+            minimumSize: Size(0, small ? 36 : 42),
+            padding: EdgeInsets.symmetric(horizontal: small ? 6 : 11),
+            foregroundColor: active ? paper : pen,
+            backgroundColor: active ? pen : null,
           ),
-        ),
-      ),
-    );
-    final copy = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          s['title'].toString().toUpperCase(),
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            height: 1,
-            fontSize: wide ? 64 : 42,
-            color: ink,
-          ),
-        ),
-        const SizedBox(height: 18),
-        Text(s['intro'], style: TextStyle(color: ink, fontSize: 20)),
-        const SizedBox(height: 14),
-        Text(s['detail'], style: TextStyle(color: ink, fontSize: 16)),
-        const SizedBox(height: 18),
-        if ((s['steps'] as List).isNotEmpty)
-          FilledButton(
-            onPressed: () => trace(s['steps']),
-            child: const Text('Explore 8 steps'),
-          ),
-        if (s['quiz'] != null)
-          FilledButton(
-            onPressed: () => quiz(s['quiz']),
-            child: Text(s['quiz']['button']),
-          ),
-        if (s['id'] == 'maker')
-          FilledButton(
-            onPressed: () => readPage('studio.html#sketch'),
-            child: const Text('Open sketchbook'),
-          ),
-        Wrap(
-          children: [
-            for (var j = 0; j < s['pages'].length; j++)
-              TextButton(
-                style: TextButton.styleFrom(foregroundColor: ink),
-                onPressed: () => readPage(s['pages'][j]),
-                child: Text(
-                  index == 2 && j == 0
-                      ? 'Case study'
-                      : index == 5 && j == 0
-                      ? 'My research'
-                      : s['links'][j]['label'],
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
+          onPressed: fn,
+          child: label(text, size: small ? 13 : 15),
+        );
     return Scaffold(
       backgroundColor: paper,
       body: SafeArea(
-        child: CallbackShortcuts(
-          bindings: {
-            const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-                select(index - 1),
-            const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-                select(index + 1),
-          },
-          child: Focus(
-            autofocus: true,
-            child: GestureDetector(
-              onHorizontalDragEnd: (e) {
-                final v = e.primaryVelocity ?? 0;
-                if (v.abs() > 150) select(index + (v < 0 ? 1 : -1));
-              },
-              child: ListView(
-                padding: EdgeInsets.all(wide ? 40 : 18),
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'mind.glass',
-                          style: TextStyle(
-                            color: ink,
-                            fontSize: 28,
-                            fontStyle: FontStyle.italic,
-                            fontWeight: FontWeight.w900,
+        child: DefaultTextStyle(
+          style: style(16, color: pen),
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: small ? 10 : 28,
+                  vertical: small ? 4 : 12,
+                ),
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: InkWell(
+                        onTap: () => choose(0),
+                        child: FittedBox(
+                          child: Transform.rotate(
+                            angle: -.05,
+                            child: Text(
+                              'mind.glass',
+                              style: style(small ? 25 : 38).copyWith(
+                                letterSpacing: -2,
+                                fontStyle: FontStyle.italic,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                      IconButton(
-                        tooltip: 'Previous',
-                        onPressed: () => select(index - 1),
-                        icon: Icon(Icons.chevron_left, color: ink),
-                      ),
-                      IconButton(
-                        tooltip: 'Next',
-                        onPressed: () => select(index + 1),
-                        icon: Icon(Icons.chevron_right, color: ink),
-                      ),
+                    ),
+                    const Spacer(),
+                    if (width >= 1100)
+                      for (int i = 0; i < 5; i++)
+                        tab(
+                          worlds[i][0],
+                          () => choose(i),
+                          scene == i && !front,
+                        ),
+                    tab(
+                      l('Frontiers|Фронтиры|前沿'),
+                      () => go('${prefix}frontiers.html'),
+                      front,
+                    ),
+                    const Spacer(),
+                    for (int i = 0; i < 3; i++)
+                      tab(['EN', 'RU', '中文'][i], () {
+                        final file = path.startsWith('/assets/')
+                            ? path.substring(1)
+                            : path.substring(prefix.length);
+                        String target = (i == 0 ? '/' : '/${langs[i]}/') + file;
+                        if (path.startsWith('/assets/') ||
+                            !data['pages'].containsKey(target))
+                          target = path.replaceFirst(
+                            RegExp(r'-(en|ru)\.html$'),
+                            i == 1 ? '-ru.html' : '-en.html',
+                          );
+                        go(
+                          '$target${Uri.base.hasQuery ? "?${Uri.base.query}" : ""}#$fragment',
+                        );
+                      }, i == lang),
+                    if (width >= 1100)
+                      tab(worlds[5][0], () => choose(5), scene == 5 && !front),
+                  ],
+                ),
+              ),
+              if (!home && (data['pages'][path]?['nav'] ?? []).isNotEmpty)
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (final nav in data['pages'][path]['nav'])
+                        tab(nav[0], () => go(nav[1]), nav[1] == '#' + fragment),
                     ],
                   ),
-                  Wrap(
-                    spacing: 6,
+                ),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, c) => SingleChildScrollView(
+                    controller: scroll,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: c.maxHeight),
+                      child: Center(
+                        child: home
+                            ? (lab
+                                  ? Lab(key: ValueKey(scene), i: scene, go: go)
+                                  : cover(c, w, pen, paper, small))
+                            : reader(data['pages'][path], go, marks),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: small ? 460 : 630),
+                  child: Row(
                     children: [
-                      for (var i = 0; i < widget.sections.length; i++)
-                        ChoiceChip(
-                          label: Text(widget.sections[i]['title']),
-                          selected: index == i,
-                          onSelected: (_) => select(i),
+                      for (int i = 0; i < 6; i++)
+                        Expanded(
+                          child: Semantics(
+                            selected: scene == i && !front,
+                            button: true,
+                            excludeSemantics: true,
+                            onTap: () => choose(i),
+                            label: worlds[i][0],
+                            child: InkWell(
+                              onTap: () => choose(i),
+                              child: Column(
+                                children: [
+                                  SizedBox.square(
+                                    dimension: small ? 42 : 68,
+                                    child: portrait(i),
+                                  ),
+                                  if (small)
+                                    FittedBox(
+                                      child: label(
+                                        [
+                                          worlds[0][0],
+                                          'Colony',
+                                          'Factory',
+                                          'Gabi',
+                                          'Mind',
+                                          l('About|Обо мне|关于'),
+                                        ][i],
+                                        size: 11,
+                                      ),
+                                    ),
+                                  gap(3),
+                                  AnimatedContainer(
+                                    duration: const Duration(milliseconds: 200),
+                                    height: 3,
+                                    width: scene == i && !front ? 30 : 0,
+                                    color: pen,
+                                  ),
+                                  gap(5),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
                     ],
                   ),
-                  const SizedBox(height: 24),
-                  if (wide)
-                    Row(
-                      children: [
-                        Expanded(child: copy),
-                        Expanded(child: art),
-                      ],
-                    )
-                  else ...[
-                    art,
-                    const SizedBox(height: 16),
-                    copy,
-                  ],
-                ],
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
     );
   }
+
+  Widget cover(BoxConstraints c, List w, Color pen, Color paper, bool small) {
+    final h = c.maxHeight, b = c.maxWidth;
+    final side = small
+        ? math.min(b * .78, math.max(145.0, h * .43))
+        : math.min(b * .46, h * .90);
+    final titleWidth = small
+        ? math.min(b * .69, h * .45)
+        : math.min(b * .41, h * .70);
+    final title = SizedBox(
+      width: titleWidth,
+      child: Column(
+        crossAxisAlignment: small
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        children: [
+          label(
+            '✳    ${l("RESEARCH|ИССЛЕДОВАНИЕ|研究")}    ━━━   0${scene + 1} / 06',
+            size: small ? 11 : 14,
+          ),
+          gap(small ? 9 : 24),
+          Transform.rotate(
+            angle: -.042,
+            child: Stack(
+              children: [
+                forTitle(w, titleWidth),
+                Positioned(
+                  right: 0,
+                  top: 2,
+                  child: Transform.rotate(
+                    angle: .14,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: titleWidth * .038,
+                        vertical: titleWidth * .019,
+                      ),
+                      decoration: BoxDecoration(
+                        color: hex(w[6]),
+                        borderRadius: BorderRadius.circular(80),
+                      ),
+                      child: label(
+                        w[3].replaceAll('<br>', '\n'),
+                        size: titleWidth * .042,
+                        center: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    final pic = SizedBox.square(
+      dimension: side,
+      child: scene == 0
+          ? const Mirror()
+          : FloatArt(key: ValueKey(scene), i: scene),
+    );
+    final desc = SizedBox(
+      width: small ? b - 32 : math.min(b * .42, 530),
+      child: Column(
+        crossAxisAlignment: small
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        children: [
+          label(w[8], size: small ? 15 : 19, center: small),
+          gap(13),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: pen,
+              foregroundColor: paper,
+              padding: EdgeInsets.symmetric(
+                horizontal: 26,
+                vertical: small ? 14 : 19,
+              ),
+            ),
+            onPressed: () => go('$prefix#demo-${names[scene]}'),
+            child: label(w[9], center: true),
+          ),
+          TextButton(
+            onPressed: () => go(locale['sources'][scene][0][1]),
+            child: Text(
+              locale['sources'][scene][0][0],
+              style: style(small ? 14 : 16, color: pen).copyWith(
+                decoration: TextDecoration.underline,
+                decorationColor: pen,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 300),
+      child: small
+          ? Column(
+              key: ValueKey(scene),
+              children: [gap(6), title, gap(6), pic, gap(6), desc],
+            )
+          : Row(
+              key: ValueKey(scene),
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [title, gap(28), desc],
+                ),
+                pic,
+              ],
+            ),
+    );
+  }
+
+  Widget forTitle(List w, double width) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (int j = 1; j <= 2; j++)
+        SizedBox(
+          width: width * (j == 1 ? .74 : 1),
+          height: width * .292,
+          child: FittedBox(
+            fit: BoxFit.fill,
+            child: Text(
+              w[j],
+              style: style(110, height: 1.13, weight: FontWeight.w900).copyWith(
+                fontFamily: 'Oswald',
+                letterSpacing: -2,
+                fontVariations: const [FontVariation('wght', 700)],
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+Widget portrait(int i) {
+  if (i == 0)
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: ClipOval(
+        child: Image.network(
+          asset('/assets/illustrations/glass-mind-objects/reflect.jpg'),
+          fit: BoxFit.cover,
+        ),
+      ),
+    );
+  final atlas = i.isOdd;
+  return ClipRect(
+    clipper: i == 4 ? const HeadClipper() : null,
+    child: FractionallySizedBox(
+      widthFactor: atlas ? 2 : 3,
+      heightFactor: i == 1
+          ? 2.19
+          : atlas
+          ? 1.844
+          : 2,
+      alignment: Alignment(
+        i == 5
+            ? 1
+            : i == 4
+            ? 0
+            : -1,
+        i >= 3 ? 1 : -1,
+      ),
+      child: Image.network(
+        asset(atlas ? '/atlas.webp' : '/crew.webp'),
+        fit: BoxFit.fill,
+        filterQuality: FilterQuality.medium,
+      ),
+    ),
+  );
+}
+
+class HeadClipper extends CustomClipper<Rect> {
+  const HeadClipper();
+  @override
+  Rect getClip(Size s) =>
+      Rect.fromLTWH(s.width * .05, 0, s.width * .90, s.height);
+  @override
+  bool shouldReclip(HeadClipper oldClipper) => false;
+}
+
+class FloatArt extends StatefulWidget {
+  final int i;
+  const FloatArt({required this.i, super.key});
+  @override
+  State<FloatArt> createState() => _FloatArt();
+}
+
+class _FloatArt extends State<FloatArt> with SingleTickerProviderStateMixin {
+  late final a = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3200),
+  )..repeat(reverse: true);
+  @override
+  void dispose() {
+    a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: a,
+    child: portrait(widget.i),
+    builder: (c, child) => Transform.translate(
+      offset: Offset(
+        0,
+        MediaQuery.disableAnimationsOf(c)
+            ? 0
+            : 12 * Curves.easeInOut.transform(a.value) - 6,
+      ),
+      child: child,
+    ),
+  );
 }

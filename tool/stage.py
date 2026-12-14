@@ -46,3 +46,4 @@ if release:
 else:
     (root/'web/gallery.js').write_text(js)
 print(out)
+if release: shutil.copyfile(root/'design/legacy.html', out/'index.html')
