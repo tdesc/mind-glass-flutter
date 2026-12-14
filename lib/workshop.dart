@@ -103,11 +103,44 @@ class _Observation extends State<Observation> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              label(a['observed_at'] ?? '—', color: gold),
-              for (final e in values.entries)
-                label('${blocks[e.key][1]} · ${e.value ?? "—"}'),
-              for (final row in v?['top_paths_7d'] ?? [])
-                label('${row["path"]} · ${row["count"] ?? "—"}'),
+              label(
+                l('Updated|Обновлено|更新于') +
+                    ' · ' +
+                    (a['observed_at'] ?? '—')
+                        .toString()
+                        .replaceFirst('T', ' ')
+                        .split('.')
+                        .first +
+                    ' UTC',
+                color: gold,
+                size: 14,
+              ),
+              for (final e in values.entries.take(3))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 9),
+                  child: Row(
+                    children: [
+                      Expanded(child: label(blocks[e.key][1], size: 16)),
+                      label((e.value ?? '—').toString(), size: 22, color: gold),
+                    ],
+                  ),
+                ),
+              ExpansionTile(
+                collapsedIconColor: gold,
+                iconColor: gold,
+                title: label(
+                  l('More metrics|Все показатели|更多指标'),
+                  color: gold,
+                ),
+                children: [
+                  for (final e in values.entries.skip(3))
+                    label('${blocks[e.key][1]} · ${e.value ?? "—"}'),
+                  for (final row in v?['top_paths_7d'] ?? [])
+                    label(
+                      '${row["path"]} · ${row["requests"] ?? row["count"] ?? "—"}',
+                    ),
+                ],
+              ),
               gap(),
               label(blocks[38][1], color: gold),
               for (final n in s.data![1]['messages'] ?? [])

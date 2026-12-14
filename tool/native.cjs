@@ -118,6 +118,20 @@ async function run() {
           function push(type, s, url = "") {
             if (s.trim()) blocks.push([type, s.trim(), url]);
           }
+          // Preserve visual boundaries between fields, without splitting punctuation.
+          const clean = s => s.replace(/\s+/g," ").trim();
+          function caption(n) {
+            let text = "", prev;
+            for (const child of n.childNodes) {
+              if (child.nodeType === 8) continue;
+              const next = child.nodeType === 3 ? child.textContent : caption(child);
+              if (prev?.nodeType === 1 && child.nodeType === 1 && text && next)
+                text += " ";
+              text += next;
+              if (next) prev = child;
+            }
+            return text;
+          }
           function walk(n) {
             if (n.nodeType !== 1) return;
             if (n.id) anchors[n.id] = blocks.length;
@@ -144,9 +158,19 @@ async function run() {
               return;
             }
             if (tag === "a") {
+              // The accessible legend below the atlas already has all eleven links.
+              if (n.matches(".atlas-marker")) return;
+              const number = n.querySelector(":scope > b");
+              if (number && n.closest(".field-ledger,.atlas-legend")) {
+                const topic = n.querySelector("span").cloneNode(true);
+                topic.querySelector("em")?.remove();
+                const fields = [number.textContent, topic.textContent, n.querySelector("em")?.textContent || ""].map(clean);
+                blocks.push(["a",fields.filter(Boolean).join(" · "),n.getAttribute("href"),fields]);
+                return;
+              }
               push(
                 "a",
-                n.textContent || n.title || n.querySelector("img")?.alt || "",
+                clean(caption(n)) || n.title || n.querySelector("img")?.alt || "",
                 n.getAttribute("href") || "",
               );
               return;
@@ -170,8 +194,23 @@ async function run() {
               ) &&
               !n.querySelector("p,ul,ol,table,pre")
             ) {
-              push(tag, n.textContent.replace(/\s+/g, " "));
-              n.querySelectorAll("a,img").forEach(walk);
+              const links = [...n.querySelectorAll("a")];
+              if (links.length === 1 && clean(n.textContent) === clean(links[0].textContent)) {
+                walk(links[0]);
+              } else if (links.length && !n.querySelector("img")) {
+                const runs = [];
+                function split(el) {
+                  if (el.nodeType === 3) runs.push([el.textContent.replace(/\s+/g," "), ""]);
+                  else if (el.localName === "a") runs.push([clean(caption(el)),el.getAttribute("href") || ""]);
+                  else el.childNodes.forEach(split);
+                }
+                split(n);
+                blocks.push(["inline",clean(caption(n)),"",runs]);
+              } else {
+                push(n.matches(".field-ledger > p") ? "h3" : tag,clean(caption(n)));
+                links.forEach(walk);
+              }
+              n.querySelectorAll("img").forEach(walk);
               return;
             }
             let line = "";

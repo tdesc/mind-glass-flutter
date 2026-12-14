@@ -70,3 +70,16 @@ node tool/native_extra.cjs
 | [assets](assets/) | Artwork, Oswald and a Noto Sans SC subset |
 
 Font licenses are included for [Oswald](assets/OFL.txt) and [Noto Sans SC](assets/Noto-OFL.txt). Regenerate the Chinese font subset when adding new characters.
+
+## Flutter widget guide
+
+| Live example | Widget and source |
+| --- | --- |
+| [Gallery](https://mind.glass/) | [Site and FloatArt](lib/main.dart) |
+| [Eight-stage mirror](https://mind.glass/#thought) | [Mirror](lib/labs.dart), [PhaseInk and Diagram](lib/motion.dart) |
+| [Factory](https://mind.glass/#demo-factory) | [Lab](lib/labs.dart) renders all six interactive demos |
+| [Research notebook](https://mind.glass/frontiers.html) | [frontCover and ResearchLink](lib/editorial.dart) |
+| [Light switches](https://mind.glass/frontiers.html#neocortex) | [Neo](lib/reader.dart) |
+| [Match cues](https://mind.glass/gabi.html#coach) | [Coach](lib/labs.dart), [Mana and Review](lib/reader.dart) |
+| [Notebook](https://mind.glass/workshop.html#inside) | [Board, Sketch, Walk and Cabinet](lib/workshop.dart) |
+| [Colony status](https://mind.glass/status.html) | [Observation](lib/workshop.dart) |

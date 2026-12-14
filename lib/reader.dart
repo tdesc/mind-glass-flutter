@@ -14,8 +14,8 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
     final String type = row[0], text = row[1], url = row[2];
     if (front && i < 6) return const SizedBox();
     if (gabi && i >= 8 && i <= 10) return const SizedBox();
-    if (book && i >= 6 && i < 36)
-      return i == 6
+    if (book && i >= anchors['greet'] && i < anchors['thought-notes'])
+      return i == anchors['greet']
           ? const SizedBox(
               height: 430,
               child: Center(
@@ -23,15 +23,164 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
               ),
             )
           : const SizedBox();
-    if (book && i >= 53 && i <= 68)
-      return i == 53 ? const Walk() : const SizedBox();
+    if (book && i >= anchors['walk-title'] - 1 && i < anchors['inside'])
+      return i == anchors['walk-title'] - 1 ? const Walk() : const SizedBox();
     if (anchors.isEmpty &&
         Uri.base.path.split('/').last.split('.').first == 'status' &&
         i >= 3 &&
         i <= 39)
       return i == 3 ? const Observation() : const SizedBox();
-    if (book && i >= 72 && i <= 76) return const SizedBox();
-    if (book && i >= 88) return i == 88 ? const Cabinet() : const SizedBox();
+    if (book && i >= anchors['inside'] + 3 && i < anchors['claim'] - 2)
+      return const SizedBox();
+    if (book && i >= anchors['catalog'] + 2)
+      return i == anchors['catalog'] + 2 ? const Cabinet() : const SizedBox();
+    final file = Uri.base.path.split('/').last.split('.').first;
+    if (type == 'a' && row.length > 3)
+      return ResearchLink(row[3], () => go(url));
+    if (file.startsWith('crystal-maiden-')) {
+      if (i == 1)
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          child: label(
+            l(
+              'Crystal Maiden · Match review|Crystal Maiden · Разбор матча|水晶室女 · 比赛分析',
+            ),
+            size: 28,
+          ),
+        );
+      if (i == 2 || i == 3) return const SizedBox();
+      if (i == 4)
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            label(text, size: 19),
+            ExpansionTile(
+              iconColor: gold,
+              collapsedIconColor: gold,
+              title: label(
+                l('Technical details|Технические сведения|技术信息'),
+                color: gold,
+              ),
+              children: [
+                for (int j = 1; j <= 3; j++) label(blocks[j][1], size: 14),
+              ],
+            ),
+          ],
+        );
+    }
+    if (file == 'maker' && type == 'inline' && i == 2)
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          label(text, size: 22),
+          readingLink(
+            l(
+              'See the light switch experiment|Посмотреть опыт с выключателями|查看开关实验',
+            ),
+            () => go(row[3][0][1]),
+          ),
+        ],
+      );
+    if (type == 'inline')
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              for (final run in row[3])
+                if (run[1] == '')
+                  TextSpan(text: run[0])
+                else
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: TextButton(
+                      onPressed: () => go(run[1]),
+                      child: Text(
+                        run[0],
+                        style: style(
+                          16,
+                          color: ink,
+                        ).copyWith(decoration: TextDecoration.underline),
+                      ),
+                    ),
+                  ),
+            ],
+          ),
+          style: style(17, height: 1.5, weight: FontWeight.w400),
+        ),
+      );
+    if (file == 'factory' && i == 3)
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(text, style: style(18, height: 1.5, weight: FontWeight.w400)),
+          gap(),
+          action(
+            l('Try a duplicate order|Попробовать повторный заказ|尝试重复下单'),
+            () => go('${prefix}#demo-factory'),
+            fg: Colors.white,
+            bg: ink,
+          ),
+        ],
+      );
+    if (file == 'threshold' && i == 0)
+      return editorialNote(
+        l(
+          'Five stops through Colony · a companion to Glass Mind|Пять станций Колонии · путеводитель к Glass Mind|走过 Colony 的五站 · Glass Mind 导读',
+        ),
+      );
+    if (file == 'arc-agi-3' && i >= 3 && i <= 5)
+      return i == 3
+          ? editorialNote(blocks.sublist(3, 6).map((b) => b[1]).join(' · '))
+          : const SizedBox();
+    if (article && (i == anchors['s1'] + 2 || i == anchors['s1'] + 3))
+      return editorialNote(text);
+    if (book && i >= 3 && i <= 5)
+      return i == 3
+          ? wrap([
+              action(
+                blocks[5][1],
+                () => go(blocks[5][2]),
+                fg: Colors.white,
+                bg: ink,
+              ),
+              for (int j = 3; j <= 4; j++)
+                TextButton(
+                  onPressed: () => go(blocks[j][2]),
+                  child: label(blocks[j][1], size: 15, color: ink),
+                ),
+            ])
+          : const SizedBox();
+    if (front &&
+        ['✣', '⌁', '✦', '✧', '∞', '✳', '◎', '◇', '↺', '⊣', '→'].contains(text))
+      return const SizedBox();
+    if (front && anchors.containsValue(i) && type == 'p')
+      return Padding(
+        padding: const EdgeInsets.only(top: 22),
+        child: label(
+          text.toUpperCase(),
+          size: 13,
+          color: const Color(0xff6641a2),
+        ),
+      );
+    if (type == 'figcaption') return editorialNote(text);
+    if (file == 'society' && text == '↓') return const SizedBox();
+    if (file == 'society' && type == 'li' && RegExp(r'^\d{2} ').hasMatch(text))
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(width: 42, child: label(text.substring(0, 2), color: ink)),
+            Expanded(
+              child: Text(
+                text.substring(3),
+                style: style(17, height: 1.45, weight: FontWeight.w400),
+              ),
+            ),
+          ],
+        ),
+      );
     if (type == 'vector') {
       final box = url.split(' ').map(double.parse).toList();
       return AspectRatio(
@@ -83,9 +232,16 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
       );
     final title = type.startsWith('h'),
         big = type == 'h1',
-        strong = type == 'summary';
+        strong = type == 'summary' || type == 'dt';
     return Padding(
-      padding: EdgeInsets.only(top: title ? 22 : 5, bottom: 9),
+      padding: EdgeInsets.only(
+        top: title
+            ? 24
+            : strong
+            ? 16
+            : 5,
+        bottom: 9,
+      ),
       child: Text(
         type == 'li' ? '•  $text' : text,
         style: style(
@@ -94,7 +250,7 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
               : title
               ? 28
               : 18,
-          height: title ? 1.14 : 1.5,
+          height: title ? 1.18 : 1.5,
           weight: title || strong ? FontWeight.w800 : FontWeight.w400,
         ).copyWith(fontFamily: title ? 'Oswald' : null),
       ),
@@ -154,85 +310,14 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
       },
     );
   }
-  Widget frontierCover() => Builder(
-    builder: (c) {
-      final wide = MediaQuery.sizeOf(c).width > 820;
-      final size = wide ? 310.0 : 192.0;
-      final nav = wrap([
-        for (int j = 3; j <= 5; j++)
-          action(
-            blocks[j][1],
-            () => go(blocks[j][2]),
-            fg: j == 3 ? gold : ink,
-            bg: j == 3 ? ink : Colors.white38,
-          ),
-      ]);
-      final atlas = Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(width: 3, color: ink),
-          boxShadow: const [BoxShadow(color: ink, offset: Offset(6, 7))],
-          image: DecorationImage(
-            image: NetworkImage(
-              asset(
-                '/assets/illustrations/illustrate-paper-terra-incognita-atlas-v2-color.webp',
-              ),
-            ),
-            fit: BoxFit.cover,
-          ),
-        ),
-      );
-      final title = Transform.rotate(
-        angle: -.042,
-        child: Text(
-          l('RESEARCH\nFRONTIERS|ФРОНТИРЫ\nНАУКИ|研究\n前沿'),
-          textAlign: TextAlign.center,
-          style: style(
-            wide ? 63 : 44,
-            height: 1.02,
-            weight: FontWeight.w900,
-          ).copyWith(fontFamily: 'Oswald', letterSpacing: -1.5),
-        ),
-      );
-      final intro = Column(
-        children: [
-          label(blocks[0][1].toUpperCase(), size: 13),
-          gap(12),
-          title,
-          gap(18),
-          if (!wide) atlas,
-          gap(15),
-          label(blocks[2][1], size: 17, center: true),
-          gap(16),
-          nav,
-        ],
-      );
-      return entrance(
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 24),
-          child: wide
-              ? Row(
-                  children: [
-                    Expanded(child: intro),
-                    gap(30),
-                    atlas,
-                  ],
-                )
-              : intro,
-        ),
-      );
-    },
-  );
   final first = article ? anchors['s1'] as int : 0;
   return Container(
-    constraints: const BoxConstraints(maxWidth: 840),
+    constraints: BoxConstraints(maxWidth: front || article ? 760 : 840),
     padding: const EdgeInsets.fromLTRB(20, 14, 20, 60),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (front) frontierCover(),
+        if (front) frontCover(blocks, go),
         if (!article &&
             !front &&
             !book &&
@@ -245,7 +330,7 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
           Align(
             alignment: Alignment.centerLeft,
             child: SizedBox.square(
-              dimension: 140,
+              dimension: Uri.base.path.contains("factory") ? 190 : 140,
               child: portrait(
                 names.indexOf(Uri.base.pathSegments.last.split('.').first),
               ),
@@ -267,7 +352,7 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
               if (front && i == anchors['neo-title'] + 2) const Neo(),
               if (gabi && i == 8) const Mana(),
               if (gabi && i == anchors['review'] + 4) const Review(),
-              if (book && i == 72)
+              if (book && i == anchors['inside'] + 3)
                 Builder(
                   builder: (c) => action(
                     l('Open notebook|Открыть блокнот|打开画板'),
@@ -292,85 +377,161 @@ class Neo extends StatefulWidget {
 }
 
 class _Neo extends State<Neo> {
-  int lights = 0, tried = 0;
-  void press(int side) => setState(() {
-    lights ^= side;
-    tried |= side;
-  });
-  void reset() => setState(() {
+  int lights = 0, step = 0;
+  bool manual = false;
+  void reset([bool explore = false]) => setState(() {
     lights = 0;
-    tried = 0;
+    step = 0;
+    manual = explore;
   });
   @override
-  Widget build(BuildContext context) => panel(
-    Column(
-      children: [
-        Row(
-          children: [
-            for (int j = 1; j <= 2; j++)
-              Expanded(
-                child: Column(
-                  children: [
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 330),
-                      height: 112,
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(
-                          colors: [lights & j != 0 ? gold : slate, slate],
+  Widget build(BuildContext context) {
+    final story = [
+      l(
+        'Last time, the left switch turned on the reading lamp. Will it work in this room?|В прошлой комнате слева включалась лампа для чтения. А здесь?|上次左键打开了阅读灯。这间房也一样吗？',
+      ),
+      l(
+        'I expected the lamp. The ceiling light came on. I’ll turn it off.|Я ждал, что загорится лампа. Включился верхний свет. Сначала погашу его.|我想打开阅读灯，结果顶灯亮了。我先把它关掉。',
+      ),
+      l(
+        'The room is dark again. Which switch will the assistant try now?|В комнате снова темно. Какую клавишу теперь выберет помощник?|房间又暗了。助手接下来会按哪个开关？',
+      ),
+      l(
+        'Only the reading lamp is on. The assistant changed its choice after seeing the result.|Горит только лампа для чтения. Помощник увидел ошибку и сменил клавишу.|只有阅读灯亮了。助手看到结果后，改按了另一个开关。',
+      ),
+    ];
+    final names = [
+      l('Ceiling light|Верхний свет|顶灯'),
+      l('Reading lamp|Лампа для чтения|阅读灯'),
+    ];
+    final off = l('off|выкл.|关'), on = l('on|вкл.|开');
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xffeee9fa),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          label(
+            manual
+                ? l('Your turn|Ваш ход|自己试试')
+                : l('Assistant|Помощник|助手') + '   ·   $step / 3',
+            size: 14,
+            color: ink,
+          ),
+          gap(),
+          Row(
+            children: [
+              for (int j = 0; j < 2; j++)
+                Expanded(
+                  child: Column(
+                    children: [
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        width: 62,
+                        height: 62,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: (lights & (1 << j)) != 0
+                              ? gold
+                              : Colors.white60,
                         ),
-                      ),
-                      child: Center(
                         child: Icon(
-                          j == 1
+                          j == 0
                               ? Icons.light_outlined
-                              : Icons.menu_book_rounded,
-                          size: 54,
-                          color: lights & j != 0 ? night : Colors.white54,
+                              : Icons.lightbulb_outline,
+                          size: 32,
+                          color: ink,
                         ),
                       ),
-                    ),
-                    action(
-                      j == 1
-                          ? l('Left switch|Левая|左开关')
-                          : l('Right switch|Правая|右开关'),
-                      () => press(j),
-                      selected: lights & j != 0,
-                    ),
-                  ],
+                      gap(8),
+                      label(names[j], size: 15, color: ink, center: true),
+                      label(
+                        (lights & (1 << j)) != 0 ? on : off,
+                        size: 14,
+                        color: ink,
+                      ),
+                    ],
+                  ),
                 ),
+            ],
+          ),
+          gap(18),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              manual
+                  ? (lights == 2
+                        ? l(
+                            'Only the reading lamp is on.|Горит только лампа для чтения.|只有阅读灯亮了。',
+                          )
+                        : l(
+                            'Light just the reading lamp.|Оставьте включённой только лампу для чтения.|请只打开阅读灯。',
+                          ))
+                  : story[step],
+              style: style(
+                17,
+                height: 1.45,
+                color: ink,
+                weight: FontWeight.w500,
               ),
-          ],
-        ),
-        gap(),
-        label(
-          l(
-            data['neo'][lights != 0
-                ? lights
-                : tried & 2 != 0
-                ? 5
-                : tried != 0
-                ? 4
-                : 0],
+            ),
           ),
-        ),
-        gap(),
-        wrap([
-          action(
-            lights == 2
-                ? l('Replay|Повторить|再试一次')
-                : tried == 0
-                ? l('Let the assistant try|Дать ИИ попробовать|让助手试试')
-                : l('Next move|Следующий ход ИИ|助手的下一步'),
-            () => lights == 2
-                ? reset()
-                : press(lights & 1 != 0 || tried == 0 ? 1 : 2),
-            selected: true,
-          ),
-          action(l('Reset|Сбросить|重置'), reset),
-        ]),
-      ],
-    ),
-  );
+          gap(),
+          wrap([
+            if (manual)
+              for (int j = 0; j < 2; j++)
+                action(
+                  j == 0
+                      ? l('Left switch|Левая|左开关')
+                      : l('Right switch|Правая|右开关'),
+                  () => setState(() => lights ^= 1 << j),
+                  fg: Colors.white,
+                  bg: ink,
+                )
+            else
+              action(
+                step == 0
+                    ? l('Let the assistant try|Дать ИИ попробовать|让助手试试')
+                    : step == 3
+                    ? l('Replay|Повторить|再试一次')
+                    : l('Next move|Следующий ход ИИ|助手的下一步'),
+                () {
+                  if (step == 3) {
+                    reset();
+                    return;
+                  }
+                  setState(() {
+                    step++;
+                    lights = const [0, 1, 0, 2][step];
+                  });
+                },
+                fg: Colors.white,
+                bg: ink,
+              ),
+            TextButton(
+              onPressed: () => reset(!manual),
+              child: label(
+                manual
+                    ? l('Watch the assistant|Смотреть ход ИИ|看助手演示')
+                    : l('Try it yourself|Попробовать самому|自己试试'),
+                size: 15,
+                color: ink,
+              ),
+            ),
+            if (manual || (step > 0 && step < 3))
+              TextButton(
+                onPressed: () => reset(manual),
+                child: label(l('Reset|Сбросить|重置'), color: ink, size: 15),
+              ),
+          ]),
+        ],
+      ),
+    );
+  }
 }
 
 class Mana extends StatefulWidget {

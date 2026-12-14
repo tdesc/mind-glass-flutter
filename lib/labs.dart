@@ -265,7 +265,12 @@ class _Lab extends State<Lab> {
     Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
   );
   Widget thought() => card([
-    label('08:05     ·     08:03', color: gold),
+    label(
+      l(
+        'Now 08:05 · Due 08:03|Сейчас 08:05 · По расписанию 08:03|现在 08:05 · 计划 08:03',
+      ),
+      color: gold,
+    ),
     gap(),
     SizedBox(
       height: 108,
@@ -423,8 +428,8 @@ class _Lab extends State<Lab> {
       gap(6),
       options(
         [
-          l('B · No memory|B · Без памяти|B · 无记忆'),
-          l('B · Memory|B · С памятью|B · 有记忆'),
+          l('Team B · No memory|Команда B · Без памяти|B 队 · 无记忆'),
+          l('Team B · Memory|Команда B · С памятью|B 队 · 有记忆'),
         ],
         memory ? 1 : 0,
         (v) {
@@ -486,7 +491,7 @@ class _Lab extends State<Lab> {
     gap(),
     wrap([
       action(
-        l('Send batch|Отправить|发送'),
+        l('Send requests · |Отправить запросы · |发送请求 · ') + batch.toString(),
         () => setState(() {
           for (int j = 0; j < batch; j++) {
             log.add(guard && log.contains(order) ? -order : order);
@@ -509,7 +514,12 @@ class _Lab extends State<Lab> {
     return card([
       Diagram(step, (i) => setState(() => step = i)),
       gap(8),
-      label(a[0], color: gold, size: 22, center: true),
+      label(
+        '${step + 1} / 8   ·   ${a[0]}',
+        color: gold,
+        size: 22,
+        center: true,
+      ),
       gap(),
       label(
         mode == 1 && step >= 6
@@ -590,7 +600,7 @@ class _Lab extends State<Lab> {
       if (!strict && threshold <= 96)
         label(
           l(
-            'The closest note belongs to order 16.|Самая похожая запись относится к заказу № 16.|最相似的是订单 16。',
+            'The wording matches, but the ID is 16. We need 17.|Текст похож, но номер другой. Наш заказ № 17, а запись относится к № 16.|内容相似，但编号是 16。我们要找的是 17。',
           ),
           color: gold,
         ),
@@ -644,6 +654,7 @@ class _Coach extends State<Coach> {
             child: Container(
               height: 255,
               decoration: BoxDecoration(
+                color: night,
                 image: DecorationImage(
                   image: NetworkImage(asset('/mid.webp')),
                   fit: BoxFit.cover,
@@ -688,6 +699,19 @@ class _Coach extends State<Coach> {
             ),
           ),
           gap(),
+          Row(
+            children: [
+              for (int j = 0; j < cues.length; j++)
+                Expanded(
+                  child: Container(
+                    height: 4,
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    color: j == step ? gold : Colors.white24,
+                  ),
+                ),
+            ],
+          ),
+          gap(10),
           for (final meter in [
             ('HP  ${cue[3]}%', double.parse(cue[3]) / 100, mint),
             (

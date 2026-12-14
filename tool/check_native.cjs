@@ -15,8 +15,21 @@ for (const [url, page] of Object.entries(pages)) {
   if (url.endsWith("/glass-mind.html"))
     for (let i = 1; i <= 73; i++)
       assert(Number.isInteger(page.anchors["s" + i]), url + i);
+  for (const [i, [type,text]] of page.blocks.entries()) {
+    if(type==="a") assert.notEqual(page.blocks[i-1]?.[1], text, url+" duplicates "+text);
+  }
+  if (url.endsWith("/frontiers.html")) {
+    const rows = page.blocks.filter(b=>b[0]==="a" && b[3]);
+    assert.equal(rows.length,17,url);
+    if (/^\/(ru|zh)\//.test(url)) assert(!rows.some(b=>b[1].includes("priors & transfer")),url);
+    assert(!page.blocks.some(b=>b[0]==="a" && /^\d{2}[^ ]/.test(b[1]) && b[2].startsWith("#paper-")));
+    assert.equal(new Set(rows.map(b=>b[2])).size,17);
+    assert(rows.every(b=>b[3].every(Boolean)));
+    assert(!page.blocks.some(b=>b[1].includes("01простые")));
+  }
   const links = [
     ...page.nav,
+    ...page.blocks.filter(b=>b[0]==="inline").flatMap(b=>b[3].filter(r=>r[1])),
     ...page.blocks.filter((b) => b[0] === "a").map((b) => b.slice(1)),
     ...page.blocks.filter((b) => b[0] === "image").map((b) => ["img", b[1]]),
   ];

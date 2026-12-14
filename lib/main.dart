@@ -21,6 +21,7 @@ import 'replay.dart';
 part 'labs.dart';
 part 'motion.dart';
 part 'reader.dart';
+part 'editorial.dart';
 part 'workshop.dart';
 
 late Map data;
@@ -222,6 +223,7 @@ class _Site extends State<Site> {
         width = MediaQuery.sizeOf(context).width,
         small = width < 880;
     final front = path.endsWith('/frontiers.html');
+    final highlight = !front && !path.endsWith('/status.html');
     final dark =
         lab || (!home && (scene == 3 || path.contains('crystal-maiden-')));
     final chapter = path.endsWith('/colony.html');
@@ -238,9 +240,7 @@ class _Site extends State<Site> {
         : dark
         ? night
         : front
-        ? fragment.isEmpty
-              ? hex("#ffe456")
-              : hex("#c2f3ff")
+        ? const Color(0xfffff9ed)
         : home
         ? hex(w[4])
         : const Color(0xfffff8e9);
@@ -303,7 +303,7 @@ class _Site extends State<Site> {
                           tab(
                             worlds[i][0],
                             () => choose(i),
-                            scene == i && !front,
+                            scene == i && highlight,
                           ),
                       tab(
                         l('Frontiers|Фронтиры|前沿'),
@@ -311,7 +311,11 @@ class _Site extends State<Site> {
                         front,
                       ),
                       const Spacer(),
-                      for (int i = 0; i < 3; i++)
+                      for (
+                        int i = 0;
+                        i < (path.startsWith('/assets/') ? 2 : 3);
+                        i++
+                      )
                         tab(['EN', 'RU', '中文'][i], () {
                           final file = path.startsWith('/assets/')
                               ? path.substring(1)
@@ -345,7 +349,9 @@ class _Site extends State<Site> {
                       children: [
                         for (final nav in data['pages'][path]['nav'])
                           tab(
-                            nav[0],
+                            chapter && lang == 1 && nav[1] == '#test'
+                                ? 'Эксперимент'
+                                : nav[0],
                             () => go(nav[1]),
                             nav[1] == '#' + fragment,
                           ),
@@ -381,7 +387,7 @@ class _Site extends State<Site> {
                         for (int i = 0; i < 6; i++)
                           Expanded(
                             child: Semantics(
-                              selected: scene == i && !front,
+                              selected: scene == i && highlight,
                               button: true,
                               excludeSemantics: true,
                               onTap: () => choose(i),
@@ -420,7 +426,7 @@ class _Site extends State<Site> {
                                         milliseconds: 200,
                                       ),
                                       height: 3,
-                                      width: scene == i && !front ? 30 : 0,
+                                      width: scene == i && highlight ? 30 : 0,
                                       color: pen,
                                     ),
                                     gap(5),
@@ -590,7 +596,8 @@ class _Site extends State<Site> {
           width: width * (j == 1 ? .74 : 1),
           height: width * .255,
           child: FittedBox(
-            fit: BoxFit.fill,
+            fit: lang == 2 ? BoxFit.contain : BoxFit.fill,
+            alignment: Alignment.centerLeft,
             child: Text(
               w[j],
               style: style(110, height: 1.13, weight: FontWeight.w900).copyWith(
