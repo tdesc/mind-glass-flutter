@@ -56,9 +56,16 @@ TextStyle style(
   height: height,
 );
 Widget gap([double n = 14]) => SizedBox(height: n, width: n);
+// MindSC uses a full-width U+2019. Keep quotes intact outside English words.
+final _wordApostrophe = RegExp(r'[A-Za-z]’(?=[A-Za-z])');
 Widget label(String s, {double size = 16, Color? color, bool center = false}) =>
     Text(
-      s,
+      lang == 0 && s.contains('’')
+          ? s.replaceAllMapped(
+              _wordApostrophe,
+              (m) => m[0]!.replaceAll('’', "'"),
+            )
+          : s,
       style: style(size, color: color),
       textAlign: center ? TextAlign.center : null,
     );
