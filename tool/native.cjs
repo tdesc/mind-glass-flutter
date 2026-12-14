@@ -229,6 +229,22 @@ async function run() {
           }
           if (!gallery) walk(d.querySelector("main") || d.body);
           if ("coach" in anchors) anchors.coach = 4;
+          if (key.endsWith("/factory.html")) {
+            const lang = key.startsWith("/ru/") ? 1 : key.startsWith("/zh/") ? 2 : 0;
+            const title = ["From idea to launch","От идеи до выпуска","从创意到上线"][lang];
+            d.title = "Glass Factory · " + title + " · mind.glass";
+            const intro = d.createElement("section");
+            const heading = d.createElement("h1");
+            heading.textContent = title;
+            const description = d.createElement("p");
+            description.textContent = [
+              "Simulate a product launch. Choose a café, cinema or florist, test a double tap and try the app.",
+              "Выберите кофейню, кинотеатр или цветочную лавку. Пройдите путь от идеи до выпуска и проверьте готовое приложение в симуляции.",
+              "选择咖啡店、电影院或花店，模拟从创意到上线的过程，测试重复点击并试用应用。"
+            ][lang];
+            intro.append(heading,description);
+            d.querySelector("main").prepend(intro);
+          }
           d.head.insertAdjacentHTML("afterbegin", '<base href="/">');
           if (gallery) {
             d.head.insertAdjacentHTML("beforeend",'<style>.page #hero[data-tile="0"]{display:grid;place-items:center;aspect-ratio:1;overflow:visible;animation:none}.page #hero img{position:static;transform:none}.page #hero::after{display:none}</style>');

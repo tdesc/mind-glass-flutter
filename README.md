@@ -6,13 +6,23 @@ How does an AI agent notice a mistake and change its next move? Explore that que
 
 [![The Thought gallery and the eight-stage digital mirror on mind.glass](docs/gallery.png)](https://mind.glass/)
 
+## Glass Factory · From idea to launch
+
+[Run the simulation](https://mind.glass/#demo-factory) · [Русский](https://mind.glass/ru/#demo-factory) · [中文](https://mind.glass/zh/#demo-factory) · [Widget gallery](#flutter-widget-gallery)
+
+Pick a café, cinema or florist. Nova turns the idea into a brief. Follow the animated assembly line through a prototype and build, then watch a double tap create two records. The release stops until you add an order ID check and run the test again.
+
+After **Release demo**, confirm the same order twice and check the counter. Create a second order to see it increase. The test and the finished app use the same [OrderDesk](lib/factory.dart) logic with separate in-memory stores. No order, payment or deployment leaves your browser.
+
+Use **Pause** or **Next step** to control the animation. With reduced motion enabled, the simulation advances manually. The [duplicate order lab](https://mind.glass/?duplicates=1#demo-factory) lets you compare batches with and without deduplication.
+
 ## Try the demos
 
 | Demo | What to try |
 | --- | --- |
 | [Thought](https://mind.glass/#demo-thought) | Check whether the bus has already passed your stop. |
 | [Colony](https://mind.glass/#demo-colony) | Give Nova's teams the same missing reply and compare their decisions with and without memory. |
-| [Glass Factory](https://mind.glass/#demo-factory) | Send several requests for one order and see how many builds start. |
+| [Glass Factory](https://mind.glass/#demo-factory) | Turn an idea into a working demo and test duplicate submissions. |
 | [Gabi](https://mind.glass/#demo-gabi) | Replay four coaching cues or [review a public Dota 2 match](https://mind.glass/gabi.html#review). |
 | [Glass Mind](https://mind.glass/#demo-glass-mind) | Change the evidence and trace the decision through eight stages. |
 | [Memory and rules](https://mind.glass/#demo-maker) | Compare similarity matching with an explicit order ID check. |
@@ -50,6 +60,8 @@ The verification script runs static analysis, Flutter tests, the release build a
 ```sh
 node tool/native_operator.cjs
 node tool/check_motion.cjs
+node tool/factory_check.cjs
+node tool/factory_motion.cjs
 node tool/native_extra.cjs
 ```
 
@@ -65,21 +77,36 @@ node tool/native_extra.cjs
 | [lib/main.dart](lib/main.dart) | Routes, responsive covers, languages and navigation |
 | [lib/labs.dart](lib/labs.dart) and [lib/motion.dart](lib/motion.dart) | Interactive demos and animated mirror drawings |
 | [lib/reader.dart](lib/reader.dart) and [lib/workshop.dart](lib/workshop.dart) | Chapters, diagrams, sketchbook and Gabi review |
+| [lib/factory.dart](lib/factory.dart) | Animated production line, acceptance check and interactive product |
+| [lib/editorial.dart](lib/editorial.dart) | Research cover and source links |
 | [lib/replay.dart](lib/replay.dart) | Bounded Source 2 metadata reader |
 | [tool/native.cjs](tool/native.cjs) | Build-time conversion of HTML sources into Flutter data and static first-paint pages |
 | [assets](assets/) | Artwork, Oswald and a Noto Sans SC subset |
 
 Font licenses are included for [Oswald](assets/OFL.txt) and [Noto Sans SC](assets/Noto-OFL.txt). Regenerate the Chinese font subset when adding new characters.
 
-## Flutter widget guide
+## Flutter widget gallery
 
-| Live example | Widget and source |
-| --- | --- |
-| [Gallery](https://mind.glass/) | [Site and FloatArt](lib/main.dart) |
-| [Eight-stage mirror](https://mind.glass/#thought) | [Mirror](lib/labs.dart), [PhaseInk and Diagram](lib/motion.dart) |
-| [Factory](https://mind.glass/#demo-factory) | [Lab](lib/labs.dart) renders all six interactive demos |
-| [Research notebook](https://mind.glass/frontiers.html) | [frontCover and ResearchLink](lib/editorial.dart) |
-| [Light switches](https://mind.glass/frontiers.html#neocortex) | [Neo](lib/reader.dart) |
-| [Match cues](https://mind.glass/gabi.html#coach) | [Coach](lib/labs.dart), [Mana and Review](lib/reader.dart) |
-| [Notebook](https://mind.glass/workshop.html#inside) | [Board, Sketch, Walk and Cabinet](lib/workshop.dart) |
-| [Colony status](https://mind.glass/status.html) | [Observation](lib/workshop.dart) |
+Select a screenshot to open the live example. The links below each image open its Dart source.
+
+| Glass Factory | Digital mirror | Evidence cycle |
+| :---: | :---: | :---: |
+| [![Glass Factory](docs/widgets/factory.jpg)](https://mind.glass/#demo-factory) | [![Digital mirror](docs/widgets/mirror.jpg)](https://mind.glass/#thought) | [![Evidence cycle](docs/widgets/mind.jpg)](https://mind.glass/#demo-glass-mind) |
+| [FactoryRun](lib/factory.dart) · [Live](https://mind.glass/#demo-factory) | [Mirror](lib/labs.dart) · [Live](https://mind.glass/#thought) | [Diagram](lib/motion.dart) · [Live](https://mind.glass/#demo-glass-mind) |
+
+| Bus stop | Nova’s teams | Memory & rules |
+| :---: | :---: | :---: |
+| [![Bus stop](docs/widgets/thought.jpg)](https://mind.glass/#demo-thought) | [![Nova’s teams](docs/widgets/colony.jpg)](https://mind.glass/#demo-colony) | [![Memory & rules](docs/widgets/maker.jpg)](https://mind.glass/#demo-maker) |
+| [Lab.thought](lib/labs.dart) · [Live](https://mind.glass/#demo-thought) | [Lab.colony](lib/labs.dart) · [Live](https://mind.glass/#demo-colony) | [Lab.maker](lib/labs.dart) · [Live](https://mind.glass/#demo-maker) |
+
+| Frontiers | Research map | Light switches |
+| :---: | :---: | :---: |
+| [![Frontiers](docs/widgets/research.jpg)](https://mind.glass/frontiers.html) | [![Research map](docs/widgets/atlas.jpg)](https://mind.glass/frontiers.html#atlas) | [![Light switches](docs/widgets/neo.jpg)](https://mind.glass/frontiers.html#neocortex) |
+| [frontCover](lib/editorial.dart) · [Live](https://mind.glass/frontiers.html) | [ResearchLink](lib/editorial.dart) · [Live](https://mind.glass/frontiers.html#atlas) | [Neo](lib/reader.dart) · [Live](https://mind.glass/frontiers.html#neocortex) |
+
+| Match cues | Replay review | Notebook |
+| :---: | :---: | :---: |
+| [![Match cues](docs/widgets/gabi.jpg)](https://mind.glass/#demo-gabi) | [![Replay review](docs/widgets/review.jpg)](https://mind.glass/gabi.html#review) | [![Notebook](docs/widgets/notebook.jpg)](https://mind.glass/workshop.html#inside) |
+| [Coach](lib/labs.dart) · [Live](https://mind.glass/#demo-gabi) | [Review](lib/reader.dart) · [Live](https://mind.glass/gabi.html#review) | [Board](lib/workshop.dart) · [Live](https://mind.glass/workshop.html#inside) |
+
+To refresh the gallery, run `node tool/widget_gallery.cjs` with the local server running. The screenshots use a 390 × 760 viewport.

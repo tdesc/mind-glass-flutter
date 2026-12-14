@@ -55,6 +55,7 @@ async function actions(b) {
           ].indexOf(id)
         ][9],
       );
+      if (id === "factory") await click("Эксперимент с повторами");
       await click(button);
       let s = await view.ariaSnapshot();
       assert(s.includes(expect), s.slice(0, 800));

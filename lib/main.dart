@@ -22,6 +22,7 @@ part 'labs.dart';
 part 'motion.dart';
 part 'reader.dart';
 part 'editorial.dart';
+part 'factory.dart';
 part 'workshop.dart';
 
 late Map data;

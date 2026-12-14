@@ -3,6 +3,8 @@ part of 'main.dart';
 Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
   if (page == null)
     return action('mind.glass', () => go(prefix), selected: true);
+  final factoryPage =
+      Uri.base.path.split('/').last.split('.').first == 'factory';
   final List blocks = page['blocks'];
   final Map anchors = page['anchors'];
   final gabi = anchors.containsKey('coach'),
@@ -109,15 +111,17 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
           style: style(17, height: 1.5, weight: FontWeight.w400),
         ),
       );
-    if (file == 'factory' && i == 3)
+    if (factoryPage && i == 3)
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(text, style: style(18, height: 1.5, weight: FontWeight.w400)),
           gap(),
           action(
-            l('Try a duplicate order|Попробовать повторный заказ|尝试重复下单'),
-            () => go('${prefix}#demo-factory'),
+            l(
+              'Open the duplicate order lab|Открыть эксперимент с повторами|打开重复订单实验',
+            ),
+            () => go('${prefix}?duplicates=1#demo-factory'),
             fg: Colors.white,
             bg: ink,
           ),
@@ -312,25 +316,31 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
   }
   final first = article ? anchors['s1'] as int : 0;
   return Container(
-    constraints: BoxConstraints(maxWidth: front || article ? 760 : 840),
+    constraints: BoxConstraints(
+      maxWidth: factoryPage
+          ? 1120
+          : front || article
+          ? 760
+          : 840,
+    ),
     padding: const EdgeInsets.fromLTRB(20, 14, 20, 60),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (factoryPage) ...[const FactoryRun(), gap(24)],
         if (front) frontCover(blocks, go),
         if (!article &&
             !front &&
             !book &&
             !gabi &&
             [
-              'factory',
               'colony',
               'maker',
             ].any((n) => Uri.base.path.endsWith('/' + n + '.html')))
           Align(
             alignment: Alignment.centerLeft,
             child: SizedBox.square(
-              dimension: Uri.base.path.contains("factory") ? 190 : 140,
+              dimension: 140,
               child: portrait(
                 names.indexOf(Uri.base.pathSegments.last.split('.').first),
               ),

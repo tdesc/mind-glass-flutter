@@ -168,6 +168,36 @@ class _Lab extends State<Lab> {
     final i = widget.i;
     final intro = data['intro'][i], link = locale['sources'][i][0];
     final small = MediaQuery.sizeOf(context).width < 880;
+    if (i == 2)
+      return Container(
+        constraints: const BoxConstraints(maxWidth: 1120),
+        padding: EdgeInsets.all(small ? 8 : 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const FactoryRun(),
+            ExpansionTile(
+              initiallyExpanded: Uri.base.queryParameters.containsKey(
+                "duplicates",
+              ),
+              iconColor: gold,
+              collapsedIconColor: gold,
+              title: label(
+                l('Duplicate order lab|Эксперимент с повторами|重复订单实验'),
+                color: gold,
+              ),
+              children: [factory()],
+            ),
+            wrap([
+              action(
+                l('Overview|К обзору|返回概览'),
+                () => widget.go('$prefix#factory'),
+              ),
+              action(link[0], () => widget.go(link[1])),
+            ]),
+          ],
+        ),
+      );
     final body = [
       thought,
       colony,
