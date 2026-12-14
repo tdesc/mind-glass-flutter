@@ -458,9 +458,24 @@ class _Site extends State<Site> {
             ? CrossAxisAlignment.center
             : CrossAxisAlignment.start,
         children: [
-          label(
-            '✳    ${l("RESEARCH|ИССЛЕДОВАНИЕ|研究")}    ━━━   0${scene + 1} / 06',
-            size: small ? 11 : 14,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.star_outline_rounded,
+                  size: small ? 16 : 21,
+                  color: pen,
+                ),
+                gap(8),
+                label(l("RESEARCH|ИССЛЕДОВАНИЕ|研究"), size: small ? 11 : 14),
+                gap(10),
+                Container(width: small ? 24 : 42, height: 1.5, color: pen),
+                gap(10),
+                label("0${scene + 1} / 06", size: small ? 11 : 14),
+              ],
+            ),
           ),
           gap(small ? 9 : 24),
           Transform.rotate(
