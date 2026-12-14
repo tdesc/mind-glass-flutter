@@ -12,6 +12,7 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
   Widget block(int i) {
     final row = blocks[i];
     final String type = row[0], text = row[1], url = row[2];
+    if (front && i < 6) return const SizedBox();
     if (gabi && i >= 8 && i <= 10) return const SizedBox();
     if (book && i >= 6 && i < 36)
       return i == 6
@@ -25,7 +26,7 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
     if (book && i >= 53 && i <= 68)
       return i == 53 ? const Walk() : const SizedBox();
     if (anchors.isEmpty &&
-        Uri.base.path.endsWith('/status.html') &&
+        Uri.base.path.split('/').last.split('.').first == 'status' &&
         i >= 3 &&
         i <= 39)
       return i == 3 ? const Observation() : const SizedBox();
@@ -100,6 +101,130 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
     );
   }
 
+  if (anchors.containsKey('nova') && anchors.containsKey('decision')) {
+    const ids = ['colony', 'nova', 'test', 'decision'];
+    final current = math.max(0, ids.indexOf(Uri.base.fragment));
+    final start = anchors[ids[current]] as int;
+    final end = current == 3 ? blocks.length : anchors[ids[current + 1]] as int;
+    return Builder(
+      builder: (context) {
+        final wide = MediaQuery.sizeOf(context).width >= 830;
+        final copy = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            label(blocks[start][1], size: 14),
+            gap(16),
+            Transform.rotate(
+              angle: -.034,
+              child: Text(
+                (blocks[start + 1][1] as String).toUpperCase(),
+                style: style(
+                  wide ? 62 : 36,
+                  height: 1.04,
+                  weight: FontWeight.w900,
+                ).copyWith(fontFamily: 'Oswald', letterSpacing: -1.6),
+              ),
+            ),
+            gap(15),
+            for (int i = start + 2; i < end; i++) block(i),
+          ],
+        );
+        final illustration = SizedBox.square(
+          dimension: wide
+              ? math.min(480, MediaQuery.sizeOf(context).width * .40)
+              : math.min(265, MediaQuery.sizeOf(context).width * .66),
+          child: FloatArt(i: [1, 6, 2, 4][current]),
+        );
+        return entrance(
+          Container(
+            constraints: const BoxConstraints(maxWidth: 1330),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+            child: wide
+                ? Row(
+                    children: [
+                      Expanded(child: copy),
+                      gap(42),
+                      illustration,
+                    ],
+                  )
+                : Column(children: [copy, illustration]),
+          ),
+          key: ValueKey(current),
+        );
+      },
+    );
+  }
+  Widget frontierCover() => Builder(
+    builder: (c) {
+      final wide = MediaQuery.sizeOf(c).width > 820;
+      final size = wide ? 310.0 : 192.0;
+      final nav = wrap([
+        for (int j = 3; j <= 5; j++)
+          action(
+            blocks[j][1],
+            () => go(blocks[j][2]),
+            fg: j == 3 ? gold : ink,
+            bg: j == 3 ? ink : Colors.white38,
+          ),
+      ]);
+      final atlas = Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(width: 3, color: ink),
+          boxShadow: const [BoxShadow(color: ink, offset: Offset(6, 7))],
+          image: DecorationImage(
+            image: NetworkImage(
+              asset(
+                '/assets/illustrations/illustrate-paper-terra-incognita-atlas-v2-color.webp',
+              ),
+            ),
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+      final title = Transform.rotate(
+        angle: -.042,
+        child: Text(
+          l('RESEARCH\nFRONTIERS|ФРОНТИРЫ\nНАУКИ|研究\n前沿'),
+          textAlign: TextAlign.center,
+          style: style(
+            wide ? 63 : 44,
+            height: 1.02,
+            weight: FontWeight.w900,
+          ).copyWith(fontFamily: 'Oswald', letterSpacing: -1.5),
+        ),
+      );
+      final intro = Column(
+        children: [
+          label(blocks[0][1].toUpperCase(), size: 13),
+          gap(12),
+          title,
+          gap(18),
+          if (!wide) atlas,
+          gap(15),
+          label(blocks[2][1], size: 17, center: true),
+          gap(16),
+          nav,
+        ],
+      );
+      return entrance(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: wide
+              ? Row(
+                  children: [
+                    Expanded(child: intro),
+                    gap(30),
+                    atlas,
+                  ],
+                )
+              : intro,
+        ),
+      );
+    },
+  );
   final first = article ? anchors['s1'] as int : 0;
   return Container(
     constraints: const BoxConstraints(maxWidth: 840),
@@ -107,6 +232,7 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (front) frontierCover(),
         if (!article &&
             !front &&
             !book &&

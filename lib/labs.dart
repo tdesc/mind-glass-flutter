@@ -92,7 +92,7 @@ class _Mirror extends State<Mirror> {
                         ),
                       Container(
                         width: d * .414,
-                        height: d * .296,
+                        height: d * .305,
                         decoration: BoxDecoration(
                           color: night,
                           borderRadius: BorderRadius.circular(7),
@@ -111,20 +111,7 @@ class _Mirror extends State<Mirror> {
                             key: ValueKey(phase),
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                const [
-                                  Icons.filter_center_focus,
-                                  Icons.visibility_outlined,
-                                  Icons.hub_outlined,
-                                  Icons.menu_book_outlined,
-                                  Icons.flip,
-                                  Icons.explore_outlined,
-                                  Icons.pan_tool_outlined,
-                                  Icons.straighten,
-                                ][phase],
-                                size: d * .113,
-                                color: gold,
-                              ),
+                              PhaseInk(phase, d * .18, key: ValueKey(phase)),
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 6,
@@ -203,15 +190,31 @@ class _Lab extends State<Lab> {
             ),
           ],
         ),
-        gap(20),
-        Text(
-          l(intro[0]),
-          style: style(small ? 32 : 48).copyWith(fontFamily: 'Oswald'),
+        gap(10),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l(intro[0]),
+                style: style(
+                  small ? 27 : 46,
+                  color: const Color(0xfffff3dd),
+                ).copyWith(fontFamily: 'serif', letterSpacing: -.85),
+              ),
+            ),
+            if (i != 0 && i != 3)
+              SizedBox.square(dimension: small ? 54 : 84, child: portrait(i)),
+          ],
         ),
         gap(),
         Text(
           l(intro[1]),
-          style: style(17, height: 1.45, weight: FontWeight.w400),
+          style: style(
+            small ? 15 : 18,
+            height: 1.32,
+            weight: FontWeight.w500,
+            color: const Color(0xffc2d2d7),
+          ),
         ),
         gap(20),
       ],
@@ -323,21 +326,69 @@ class _Lab extends State<Lab> {
       (i) => history.fold<int>(0, (n, row) => n + row[i]),
     );
     return card([
-      label('NOVA   /   ${history.length}', color: gold),
-      gap(),
-      for (int i = 0; i < 2; i++)
-        ListTile(
-          leading: CircleAvatar(
-            backgroundColor: i == 0 ? gold : mint,
-            child: label(i == 0 ? 'A' : 'B', color: night),
-          ),
-          title: label(
-            '${l("Duplicates|Дубли|重复")}   ${totals[i]}',
-            color: Colors.white,
-          ),
-          subtitle: i == 1
-              ? label('${l("Pending|Ожидание|等待")}   ${totals[2]}', color: mint)
-              : null,
+      Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 7),
+          color: const Color(0xff835d28),
+          child: label('NOVA'),
+        ),
+      ),
+      const Center(
+        child: Text('╱                ╲', style: TextStyle(color: gold)),
+      ),
+      Row(
+        children: [
+          for (int j = 0; j < 2; j++)
+            Expanded(
+              child: Column(
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 360),
+                    margin: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.all(9),
+                    width: double.infinity,
+                    color: j == 0 || !memory
+                        ? const Color(0xff783e4c)
+                        : const Color(0xff20574f),
+                    child: Column(
+                      children: [
+                        label(j == 0 ? 'A' : 'B'),
+                        label(
+                          j == 0 || !memory || mode == 1
+                              ? l('Retry|Повтор|重试')
+                              : l('Wait|Ждать|等待'),
+                          size: 14,
+                        ),
+                      ],
+                    ),
+                  ),
+                  gap(5),
+                  label('${l("Duplicates|Дубли|重复")} ${totals[j]}', size: 14),
+                ],
+              ),
+            ),
+        ],
+      ),
+      gap(7),
+      label(
+        '${l("Orders|Заказы|订单")} ${history.length}   /   ${l("Pending|Ожидание|等待")} ${totals[2]}',
+        center: true,
+        size: 13,
+      ),
+      const Divider(color: Colors.white24),
+      if (!ran)
+        label(
+          mode == 1
+              ? l(
+                  'The order was lost. Both teams retry.|Заказ потерян. Обе команды повторят запрос.|订单丢失。两队都会重试。',
+                )
+              : memory
+              ? l(
+                  'B checks the log before retrying.|B проверит журнал перед повтором.|B 会先查看日志。',
+                )
+              : l('Both teams retry.|Обе команды повторят запрос.|两队都会重试。'),
+          size: 14,
+          color: mint,
         ),
       if (ran)
         label(
@@ -456,9 +507,9 @@ class _Lab extends State<Lab> {
   Widget mind() {
     final a = locale['phases'][step];
     return card([
-      options(List.generate(8, (i) => '${i + 1}'), step, (i) => step = i),
-      gap(22),
-      label(a[0], color: gold, size: 26),
+      Diagram(step, (i) => setState(() => step = i)),
+      gap(8),
+      label(a[0], color: gold, size: 22, center: true),
       gap(),
       label(
         mode == 1 && step >= 6
@@ -549,10 +600,11 @@ class _Lab extends State<Lab> {
 
 Widget panel(Widget child) => Container(
   width: double.infinity,
-  padding: const EdgeInsets.all(18),
+  padding: const EdgeInsets.all(14),
   decoration: BoxDecoration(
     color: slate,
-    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: Colors.white24),
+    borderRadius: BorderRadius.circular(6),
   ),
   child: DefaultTextStyle(
     style: style(16, color: Colors.white, height: 1.4),

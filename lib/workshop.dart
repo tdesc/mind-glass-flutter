@@ -513,6 +513,9 @@ class _Cabinet extends State<Cabinet> {
           children: [
             for (int i = 0; i < 10; i++)
               InkWell(
+                onHover: (over) {
+                  if (over) setState(() => current = i);
+                },
                 onTap: () => setState(() => current = i),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 260),

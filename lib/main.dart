@@ -19,6 +19,7 @@ import 'package:http/http.dart' as http;
 
 import 'replay.dart';
 part 'labs.dart';
+part 'motion.dart';
 part 'reader.dart';
 part 'workshop.dart';
 
@@ -150,6 +151,8 @@ class _Site extends State<Site> {
         ? 2
         : 0;
     path = u.path.endsWith('/') ? '${u.path}index.html' : u.path;
+    if (data['pages'].containsKey(path + '.html')) path += '.html';
+    if (path.endsWith('-ru.html')) lang = 1;
     fragment = u.fragment;
     if (path.endsWith('/dota-copilot.html')) path = '${prefix}gabi.html';
     home = [
@@ -221,14 +224,29 @@ class _Site extends State<Site> {
     final front = path.endsWith('/frontiers.html');
     final dark =
         lab || (!home && (scene == 3 || path.contains('crystal-maiden-')));
-    final Color paper = dark
+    final chapter = path.endsWith('/colony.html');
+    final chapterIndex = math.max(
+      0,
+      ['colony', 'nova', 'test', 'decision'].indexOf(fragment),
+    );
+    final Color paper = chapter
+        ? hex(['#91edc3', '#95d6ff', '#ffe456', '#c5f3ff'][chapterIndex])
+        : path.endsWith('/maker.html')
+        ? hex('#ffe1b9')
+        : path.endsWith('/factory.html')
+        ? hex('#ffe456')
+        : dark
         ? night
         : front
-        ? const Color(0xffc2f3ff)
+        ? fragment.isEmpty
+              ? hex("#ffe456")
+              : hex("#c2f3ff")
         : home
         ? hex(w[4])
         : const Color(0xfffff8e9);
-    final Color pen = dark
+    final Color pen = chapter
+        ? hex(["#123f39", "#152570", "#22165e", "#20204d"][chapterIndex])
+        : dark
         ? Colors.white
         : front
         ? ink
@@ -246,152 +264,177 @@ class _Site extends State<Site> {
         );
     return Scaffold(
       backgroundColor: paper,
-      body: SafeArea(
-        child: DefaultTextStyle(
-          style: style(16, color: pen),
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: small ? 10 : 28,
-                  vertical: small ? 4 : 12,
-                ),
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: InkWell(
-                        onTap: () => choose(0),
-                        child: FittedBox(
-                          child: Transform.rotate(
-                            angle: -.05,
-                            child: Text(
-                              'mind.glass',
-                              style: style(small ? 25 : 38).copyWith(
-                                letterSpacing: -2,
-                                fontStyle: FontStyle.italic,
-                                fontWeight: FontWeight.w900,
+      body: AnimatedContainer(
+        duration: const Duration(milliseconds: 320),
+        color: paper,
+        child: SafeArea(
+          child: DefaultTextStyle(
+            style: style(16, color: pen),
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: small ? 10 : 28,
+                    vertical: small ? 4 : 12,
+                  ),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: InkWell(
+                          onTap: () => choose(0),
+                          child: FittedBox(
+                            child: Transform.rotate(
+                              angle: -.05,
+                              child: Text(
+                                'mind.glass',
+                                style: style(small ? 25 : 38).copyWith(
+                                  letterSpacing: -2,
+                                  fontStyle: FontStyle.italic,
+                                  fontWeight: FontWeight.w900,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const Spacer(),
-                    if (width >= 1100)
-                      for (int i = 0; i < 5; i++)
-                        tab(
-                          worlds[i][0],
-                          () => choose(i),
-                          scene == i && !front,
-                        ),
-                    tab(
-                      l('Frontiers|Фронтиры|前沿'),
-                      () => go('${prefix}frontiers.html'),
-                      front,
-                    ),
-                    const Spacer(),
-                    for (int i = 0; i < 3; i++)
-                      tab(['EN', 'RU', '中文'][i], () {
-                        final file = path.startsWith('/assets/')
-                            ? path.substring(1)
-                            : path.substring(prefix.length);
-                        String target = (i == 0 ? '/' : '/${langs[i]}/') + file;
-                        if (path.startsWith('/assets/') ||
-                            !data['pages'].containsKey(target))
-                          target = path.replaceFirst(
-                            RegExp(r'-(en|ru)\.html$'),
-                            i == 1 ? '-ru.html' : '-en.html',
+                      const Spacer(),
+                      if (width >= 1100)
+                        for (int i = 0; i < 5; i++)
+                          tab(
+                            worlds[i][0],
+                            () => choose(i),
+                            scene == i && !front,
+                          ),
+                      tab(
+                        l('Frontiers|Фронтиры|前沿'),
+                        () => go('${prefix}frontiers.html'),
+                        front,
+                      ),
+                      const Spacer(),
+                      for (int i = 0; i < 3; i++)
+                        tab(['EN', 'RU', '中文'][i], () {
+                          final file = path.startsWith('/assets/')
+                              ? path.substring(1)
+                              : path.substring(prefix.length);
+                          String target =
+                              (i == 0 ? '/' : '/${langs[i]}/') + file;
+                          if (path.startsWith('/assets/') ||
+                              !data['pages'].containsKey(target))
+                            target = path.replaceFirst(
+                              RegExp(r'-(en|ru)\.html$'),
+                              i == 1 ? '-ru.html' : '-en.html',
+                            );
+                          go(
+                            '$target${Uri.base.hasQuery ? "?${Uri.base.query}" : ""}#$fragment',
                           );
-                        go(
-                          '$target${Uri.base.hasQuery ? "?${Uri.base.query}" : ""}#$fragment',
-                        );
-                      }, i == lang),
-                    if (width >= 1100)
-                      tab(worlds[5][0], () => choose(5), scene == 5 && !front),
-                  ],
-                ),
-              ),
-              if (!home && (data['pages'][path]?['nav'] ?? []).isNotEmpty)
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (final nav in data['pages'][path]['nav'])
-                        tab(nav[0], () => go(nav[1]), nav[1] == '#' + fragment),
+                        }, i == lang),
+                      if (width >= 1100)
+                        tab(
+                          worlds[5][0],
+                          () => choose(5),
+                          scene == 5 && !front,
+                        ),
                     ],
                   ),
                 ),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, c) => SingleChildScrollView(
-                    controller: scroll,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: c.maxHeight),
-                      child: Center(
-                        child: home
-                            ? (lab
-                                  ? Lab(key: ValueKey(scene), i: scene, go: go)
-                                  : cover(c, w, pen, paper, small))
-                            : reader(data['pages'][path], go, marks),
+                if (!home && (data['pages'][path]?['nav'] ?? []).isNotEmpty)
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (final nav in data['pages'][path]['nav'])
+                          tab(
+                            nav[0],
+                            () => go(nav[1]),
+                            nav[1] == '#' + fragment,
+                          ),
+                      ],
+                    ),
+                  ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, c) => SingleChildScrollView(
+                      controller: scroll,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: c.maxHeight),
+                        child: Center(
+                          child: home
+                              ? (lab
+                                    ? Lab(
+                                        key: ValueKey(scene),
+                                        i: scene,
+                                        go: go,
+                                      )
+                                    : cover(c, w, pen, paper, small))
+                              : reader(data['pages'][path], go, marks),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: small ? 460 : 630),
-                  child: Row(
-                    children: [
-                      for (int i = 0; i < 6; i++)
-                        Expanded(
-                          child: Semantics(
-                            selected: scene == i && !front,
-                            button: true,
-                            excludeSemantics: true,
-                            onTap: () => choose(i),
-                            label: worlds[i][0],
-                            child: InkWell(
+                Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: small ? 460 : 630),
+                    child: Row(
+                      children: [
+                        for (int i = 0; i < 6; i++)
+                          Expanded(
+                            child: Semantics(
+                              selected: scene == i && !front,
+                              button: true,
+                              excludeSemantics: true,
                               onTap: () => choose(i),
-                              child: Column(
-                                children: [
-                                  SizedBox.square(
-                                    dimension: small ? 42 : 68,
-                                    child: portrait(i),
-                                  ),
-                                  if (small)
-                                    FittedBox(
-                                      child: label(
-                                        [
-                                          worlds[0][0],
-                                          'Colony',
-                                          'Factory',
-                                          'Gabi',
-                                          'Mind',
-                                          l('About|Обо мне|关于'),
-                                        ][i],
-                                        size: 11,
+                              label: worlds[i][0],
+                              child: InkWell(
+                                onTap: () => choose(i),
+                                child: Column(
+                                  children: [
+                                    SizedBox.square(
+                                      dimension: small ? 47 : 68,
+                                      child: AnimatedOpacity(
+                                        duration: const Duration(
+                                          milliseconds: 220,
+                                        ),
+                                        opacity: lab && scene != i ? .68 : 1,
+                                        child: portrait(i),
                                       ),
                                     ),
-                                  gap(3),
-                                  AnimatedContainer(
-                                    duration: const Duration(milliseconds: 200),
-                                    height: 3,
-                                    width: scene == i && !front ? 30 : 0,
-                                    color: pen,
-                                  ),
-                                  gap(5),
-                                ],
+                                    if (small)
+                                      FittedBox(
+                                        child: label(
+                                          [
+                                            worlds[0][0],
+                                            'Colony',
+                                            'Factory',
+                                            'Gabi',
+                                            'Mind',
+                                            l('About|Обо мне|关于'),
+                                          ][i],
+                                          size: 11,
+                                        ),
+                                      ),
+                                    gap(3),
+                                    AnimatedContainer(
+                                      duration: const Duration(
+                                        milliseconds: 200,
+                                      ),
+                                      height: 3,
+                                      width: scene == i && !front ? 30 : 0,
+                                      color: pen,
+                                    ),
+                                    gap(5),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -401,10 +444,12 @@ class _Site extends State<Site> {
   Widget cover(BoxConstraints c, List w, Color pen, Color paper, bool small) {
     final h = c.maxHeight, b = c.maxWidth;
     final side = small
-        ? math.min(b * .78, math.max(145.0, h * .43))
+        ? scene == 0
+              ? math.min(b * .74, h * .43)
+              : math.min(b * .58, h * .35)
         : math.min(b * .46, h * .90);
     final titleWidth = small
-        ? math.min(b * .69, h * .45)
+        ? math.min(b * .53, h * .353)
         : math.min(b * .41, h * .70);
     final title = SizedBox(
       width: titleWidth,
@@ -430,7 +475,7 @@ class _Site extends State<Site> {
                     angle: .14,
                     child: Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: titleWidth * .038,
+                        horizontal: titleWidth * .032,
                         vertical: titleWidth * .019,
                       ),
                       decoration: BoxDecoration(
@@ -439,7 +484,7 @@ class _Site extends State<Site> {
                       ),
                       child: label(
                         w[3].replaceAll('<br>', '\n'),
-                        size: titleWidth * .042,
+                        size: titleWidth * .05,
                         center: true,
                       ),
                     ),
@@ -458,13 +503,13 @@ class _Site extends State<Site> {
           : FloatArt(key: ValueKey(scene), i: scene),
     );
     final desc = SizedBox(
-      width: small ? b - 32 : math.min(b * .42, 530),
+      width: small ? b - 54 : math.min(b * .42, 530),
       child: Column(
         crossAxisAlignment: small
             ? CrossAxisAlignment.center
             : CrossAxisAlignment.start,
         children: [
-          label(w[8], size: small ? 15 : 19, center: small),
+          label(w[8], size: small ? 16 : 19, center: small),
           gap(13),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -492,11 +537,21 @@ class _Site extends State<Site> {
       ),
     );
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 350),
+      transitionBuilder: (w, a) => FadeTransition(
+        opacity: a,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(.038, 0),
+            end: Offset.zero,
+          ).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
+          child: w,
+        ),
+      ),
       child: small
           ? Column(
               key: ValueKey(scene),
-              children: [gap(6), title, gap(6), pic, gap(6), desc],
+              children: [gap(8), title, gap(9), pic, gap(12), desc],
             )
           : Row(
               key: ValueKey(scene),
@@ -518,14 +573,18 @@ class _Site extends State<Site> {
       for (int j = 1; j <= 2; j++)
         SizedBox(
           width: width * (j == 1 ? .74 : 1),
-          height: width * .292,
+          height: width * .255,
           child: FittedBox(
             fit: BoxFit.fill,
             child: Text(
               w[j],
               style: style(110, height: 1.13, weight: FontWeight.w900).copyWith(
                 fontFamily: 'Oswald',
-                letterSpacing: -2,
+                letterSpacing: -3,
+                shadows: [
+                  for (final dx in [-1.6, 1.6])
+                    Shadow(offset: Offset(dx, 0), color: hex(w[5])),
+                ],
                 fontVariations: const [FontVariation('wght', 700)],
               ),
             ),
@@ -536,6 +595,15 @@ class _Site extends State<Site> {
 }
 
 Widget portrait(int i) {
+  if (i == 6)
+    return ClipRect(
+      child: FractionallySizedBox(
+        widthFactor: 2,
+        heightFactor: 2.19,
+        alignment: Alignment.topRight,
+        child: Image.network(asset('/atlas.webp'), fit: BoxFit.fill),
+      ),
+    );
   if (i == 0)
     return Padding(
       padding: const EdgeInsets.all(4),
@@ -603,7 +671,20 @@ class _FloatArt extends State<FloatArt> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: a,
-    child: portrait(widget.i),
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: FractionallySizedBox(
+            widthFactor: .55,
+            heightFactor: .05,
+            child: CustomPaint(painter: GroundShadow()),
+          ),
+        ),
+        portrait(widget.i),
+      ],
+    ),
     builder: (c, child) => Transform.translate(
       offset: Offset(
         0,
