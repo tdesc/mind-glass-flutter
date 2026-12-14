@@ -327,7 +327,12 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (factoryPage) ...[const FactoryRun(), gap(24)],
+        if (factoryPage) ...[
+          landingEntry(go),
+          gap(12),
+          const FactoryRun(),
+          gap(24),
+        ],
         if (front) frontCover(blocks, go),
         if (!article &&
             !front &&

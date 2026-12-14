@@ -175,6 +175,8 @@ class _Lab extends State<Lab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            landingEntry(widget.go),
+            gap(12),
             const FactoryRun(),
             ExpansionTile(
               initiallyExpanded: Uri.base.queryParameters.containsKey(

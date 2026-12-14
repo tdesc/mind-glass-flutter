@@ -23,6 +23,8 @@ part 'motion.dart';
 part 'reader.dart';
 part 'editorial.dart';
 part 'factory.dart';
+part 'landing.dart';
+part 'mars.dart';
 part 'workshop.dart';
 
 late Map data;
@@ -201,7 +203,9 @@ class _Site extends State<Site> {
       fragment = 'inside';
     }
     final page = data['pages'][path];
-    web.document.title = home
+    web.document.title = home && fragment == 'first-landing'
+        ? 'First Landing · Glass Factory'
+        : home
         ? 'mind.glass · ${worlds[scene][0]}'
         : page?['title'] ?? 'mind.glass';
     web.document.documentElement?.setAttribute('lang', langs[lang]);
@@ -220,6 +224,7 @@ class _Site extends State<Site> {
   void choose(int i) => go('$prefix#${names[i]}');
   @override
   Widget build(BuildContext context) {
+    if (home && fragment == 'first-landing') return Landing(go: go);
     final w = worlds[scene],
         width = MediaQuery.sizeOf(context).width,
         small = width < 880;
