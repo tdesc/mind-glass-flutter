@@ -6,6 +6,14 @@ How does an AI agent notice a mistake and change its next move? Explore that que
 
 [![The Thought gallery and the eight-stage digital mirror on mind.glass](docs/gallery.png)](https://mind.glass/)
 
+## Colony · When the reply never came
+
+[Read in Russian](docs/colony/README.md) · [Русский PDF](docs/colony/Colony-RU.pdf) · [English PDF](docs/colony/Colony-EN.pdf) · [25-game scorecard](docs/colony/arc25.csv)
+
+A missing reply, a jammed pump and two agents that counted from the wrong end. Valentin Kalinin traces the path from ARC-AGI-2 grids to interactive worlds, the Rust Neocortex and mentors that can hand work to a colleague.
+
+[![Frog waits at the harbour with an unanswered letter](docs/colony/images/harbor.webp)](docs/colony/)
+
 ## Glass Factory · First Landing
 
 [Open the workshop](https://mind.glass/#first-landing) · [Русский](https://mind.glass/ru/#first-landing) · [中文](https://mind.glass/zh/#first-landing)
