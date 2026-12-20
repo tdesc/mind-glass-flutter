@@ -175,6 +175,11 @@ async function run() {
               );
               return;
             }
+            if (tag === "table" && key.endsWith("/glass-mind.html") && n.rows.length>1) {
+              const rows = [...n.rows].map(r=>[...r.cells].map(c=>clean(c.textContent)));
+              blocks.push(["paperTable",rows[0].join(" · "),"",rows]);
+              return;
+            }
             if (tag === "pre" || tag === "table") {
               push(
                 "pre",
@@ -283,6 +288,7 @@ async function run() {
       fs.writeFileSync(dest + key, result.html);
       data.pages[key] = result.entry;
     }
+    require("./fieldnotes.cjs").publish(data, dest);
     fs.writeFileSync(dest + "/native.json", JSON.stringify(data));
     console.log(Object.keys(data.pages).length, "pages");
   } finally {

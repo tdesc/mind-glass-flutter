@@ -14,6 +14,14 @@ A missing reply, a jammed pump and two agents that counted from the wrong end. V
 
 [![Frog waits at the harbour with an unanswered letter](docs/colony/images/harbor.webp)](docs/colony/)
 
+### Try three decisions
+
+Two reports cite the same message. A customer taps twice, then buys another coffee. The agent restarts with a missing reply. The updated Colony, Glass Factory and Glass Mind readers let you change the next decision and inspect its consequences. These are local teaching examples. The technical paper remains available at its original 73 anchors in each language.
+
+The native build adds `/story.html`, `/ru/story.html` and `/zh/story.html`. Run `node tool/offline_book.cjs` after `./tool/verify.sh --flutter` to make English and Russian single-file HTML editions in `build/`. Open the files directly. The story, artwork and all nine choices work offline without JavaScript. External links to source material and full demos require connectivity.
+
+To test the reader in a running local preview, use `NOTES=1 node tool/native_operator.cjs`. The normal operator run includes these checks.
+
 ## Glass Factory · First Landing
 
 [Open the workshop](https://mind.glass/#first-landing) · [Русский](https://mind.glass/ru/#first-landing) · [中文](https://mind.glass/zh/#first-landing)

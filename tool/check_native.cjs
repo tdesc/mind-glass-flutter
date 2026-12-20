@@ -14,7 +14,25 @@ for (const [url, page] of Object.entries(pages)) {
   assert.equal((seo.match(/flutter_bootstrap\.js/g) || []).length, 1);
   if (url.endsWith("/glass-mind.html"))
     for (let i = 1; i <= 73; i++)
-      assert(Number.isInteger(page.anchors["s" + i]), url + i);
+    {
+      const row = page.anchors["s" + i];
+      assert(row >= page.archive && /^h[1-4]$/.test(page.blocks[row]?.[0]), url + i);
+      assert(seo.includes('id="s' + i + '"'), url + " static anchor " + i);
+    }
+  if (page.field) {
+    const choices = page.blocks.filter(b => b[0] === "choice");
+    if (url.endsWith("/story.html")) {
+      assert.equal(Object.keys(page.anchors).length, 10);
+      assert(page.nav.some(([, href]) => href.endsWith(".pdf")));
+    } else {
+      assert.equal(choices.length, 1, url);
+      assert.equal(new Set(choices[0][3].map(option => option[1])).size, 3);
+    }
+    for (const [id, index] of Object.entries(page.anchors)) {
+      assert(page.blocks[index], url + "#" + id);
+      assert(seo.includes('id="' + id + '"'), url + "#" + id);
+    }
+  }
   for (const [i, [type,text]] of page.blocks.entries()) {
     if(type==="a") assert.notEqual(page.blocks[i-1]?.[1], text, url+" duplicates "+text);
   }
@@ -31,7 +49,7 @@ for (const [url, page] of Object.entries(pages)) {
     ...page.nav,
     ...page.blocks.filter(b=>b[0]==="inline").flatMap(b=>b[3].filter(r=>r[1])),
     ...page.blocks.filter((b) => b[0] === "a").map((b) => b.slice(1)),
-    ...page.blocks.filter((b) => b[0] === "image").map((b) => ["img", b[1]]),
+    ...page.blocks.filter((b) => ["image", "plate"].includes(b[0])).map((b) => ["img", b[1]]),
   ];
   for (const [, link] of links) {
     const u = new URL(link, "https://mind.glass" + url);

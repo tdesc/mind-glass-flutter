@@ -21,6 +21,7 @@ import 'replay.dart';
 part 'labs.dart';
 part 'motion.dart';
 part 'reader.dart';
+part 'fieldnotes.dart';
 part 'editorial.dart';
 part 'factory.dart';
 part 'landing.dart';
@@ -194,6 +195,7 @@ class _Site extends State<Site> {
     if (scene < 0)
       scene =
           const {
+            'story': 1,
             'society': 1,
             'nova': 1,
             'arc-agi-3': 2,
@@ -239,17 +241,11 @@ class _Site extends State<Site> {
     final highlight = !front && !path.endsWith('/status.html');
     final dark =
         lab || (!home && (scene == 3 || path.contains('crystal-maiden-')));
-    final chapter = path.endsWith('/colony.html');
-    final chapterIndex = math.max(
-      0,
-      ['colony', 'nova', 'test', 'decision'].indexOf(fragment),
-    );
-    final Color paper = chapter
-        ? hex(['#91edc3', '#95d6ff', '#ffe456', '#c5f3ff'][chapterIndex])
+    final field = data['pages'][path]?['field'] == true;
+    final Color paper = field
+        ? const Color(0xfffff9ed)
         : path.endsWith('/maker.html')
         ? hex('#ffe1b9')
-        : path.endsWith('/factory.html')
-        ? hex('#ffe456')
         : dark
         ? night
         : front
@@ -257,8 +253,8 @@ class _Site extends State<Site> {
         : home
         ? hex(w[4])
         : const Color(0xfffff8e9);
-    final Color pen = chapter
-        ? hex(["#123f39", "#152570", "#22165e", "#20204d"][chapterIndex])
+    final Color pen = field
+        ? _journalInk
         : dark
         ? Colors.white
         : front
@@ -362,9 +358,7 @@ class _Site extends State<Site> {
                       children: [
                         for (final nav in data['pages'][path]['nav'])
                           tab(
-                            chapter && lang == 1 && nav[1] == '#test'
-                                ? 'Эксперимент'
-                                : nav[0],
+                            nav[0],
                             () => go(nav[1]),
                             nav[1] == '#' + fragment,
                           ),
@@ -557,6 +551,15 @@ class _Site extends State<Site> {
             onPressed: () => go('$prefix#demo-${names[scene]}'),
             child: label(w[9], center: true),
           ),
+          if (scene == 0 || scene == 5)
+            TextButton(
+              onPressed: () => go('${prefix}story.html'),
+              child: label(
+                l('Colony’s story|История Колонии|Colony 的故事'),
+                size: 15,
+                color: pen,
+              ),
+            ),
           TextButton(
             onPressed: () => go(locale['sources'][scene][0][1]),
             child: Text(

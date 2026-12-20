@@ -3,8 +3,8 @@ part of 'main.dart';
 Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
   if (page == null)
     return action('mind.glass', () => go(prefix), selected: true);
-  final factoryPage =
-      Uri.base.path.split('/').last.split('.').first == 'factory';
+  final field = page['field'] == true;
+  final int archive = page['archive'] ?? (field ? page['blocks'].length : 0);
   final List blocks = page['blocks'];
   final Map anchors = page['anchors'];
   final gabi = anchors.containsKey('coach'),
@@ -14,6 +14,13 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
   Widget block(int i) {
     final row = blocks[i];
     final String type = row[0], text = row[1], url = row[2];
+    if (field && i < archive) {
+      return Builder(
+        builder: (context) =>
+            _noteBlock(row, go, MediaQuery.sizeOf(context).width < 580),
+      );
+    }
+    if (type == 'paperTable') return _paperTable(row[3]);
     if (front && i < 6) return const SizedBox();
     if (gabi && i >= 8 && i <= 10) return const SizedBox();
     if (book && i >= anchors['greet'] && i < anchors['thought-notes'])
@@ -110,22 +117,6 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
           ),
           style: style(17, height: 1.5, weight: FontWeight.w400),
         ),
-      );
-    if (factoryPage && i == 3)
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(text, style: style(18, height: 1.5, weight: FontWeight.w400)),
-          gap(),
-          action(
-            l(
-              'Open the duplicate order lab|Открыть эксперимент с повторами|打开重复订单实验',
-            ),
-            () => go('${prefix}?duplicates=1#demo-factory'),
-            fg: Colors.white,
-            bg: ink,
-          ),
-        ],
       );
     if (file == 'threshold' && i == 0)
       return editorialNote(
@@ -256,69 +247,16 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
               : 18,
           height: title ? 1.18 : 1.5,
           weight: title || strong ? FontWeight.w800 : FontWeight.w400,
-        ).copyWith(fontFamily: title ? 'Oswald' : null),
+        ).copyWith(fontFamily: title && !field ? 'Oswald' : null),
       ),
     );
   }
 
-  if (anchors.containsKey('nova') && anchors.containsKey('decision')) {
-    const ids = ['colony', 'nova', 'test', 'decision'];
-    final current = math.max(0, ids.indexOf(Uri.base.fragment));
-    final start = anchors[ids[current]] as int;
-    final end = current == 3 ? blocks.length : anchors[ids[current + 1]] as int;
-    return Builder(
-      builder: (context) {
-        final wide = MediaQuery.sizeOf(context).width >= 830;
-        final copy = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            label(blocks[start][1], size: 14),
-            gap(16),
-            Transform.rotate(
-              angle: -.034,
-              child: Text(
-                (blocks[start + 1][1] as String).toUpperCase(),
-                style: style(
-                  wide ? 62 : 36,
-                  height: 1.04,
-                  weight: FontWeight.w900,
-                ).copyWith(fontFamily: 'Oswald', letterSpacing: -1.6),
-              ),
-            ),
-            gap(15),
-            for (int i = start + 2; i < end; i++) block(i),
-          ],
-        );
-        final illustration = SizedBox.square(
-          dimension: wide
-              ? math.min(480, MediaQuery.sizeOf(context).width * .40)
-              : math.min(265, MediaQuery.sizeOf(context).width * .66),
-          child: FloatArt(i: [1, 6, 2, 4][current]),
-        );
-        return entrance(
-          Container(
-            constraints: const BoxConstraints(maxWidth: 1330),
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-            child: wide
-                ? Row(
-                    children: [
-                      Expanded(child: copy),
-                      gap(42),
-                      illustration,
-                    ],
-                  )
-                : Column(children: [copy, illustration]),
-          ),
-          key: ValueKey(current),
-        );
-      },
-    );
-  }
   final first = article ? anchors['s1'] as int : 0;
   return Container(
     constraints: BoxConstraints(
-      maxWidth: factoryPage
-          ? 1120
+      maxWidth: field
+          ? 742
           : front || article
           ? 760
           : 840,
@@ -327,14 +265,29 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (factoryPage) ...[
-          landingEntry(go),
-          gap(12),
-          const FactoryRun(),
-          gap(24),
+        if (field)
+          for (int i = 0; i < archive; i++)
+            KeyedSubtree(
+              key: anchors.containsValue(i)
+                  ? marks.putIfAbsent(i, GlobalKey.new)
+                  : null,
+              child: block(i),
+            ),
+        if (article) ...[
+          gap(34),
+          const Divider(),
+          gap(),
+          label(
+            l(
+              'ARCHIVE · AUGUST 2026 · v0.1|АРХИВ · АВГУСТ 2026 · v0.1|存档 · 2026 年 8 月 · v0.1',
+            ),
+            size: 13,
+            color: _verdigris,
+          ),
         ],
         if (front) frontCover(blocks, go),
-        if (!article &&
+        if (!field &&
+            !article &&
             !front &&
             !book &&
             !gabi &&
@@ -353,10 +306,10 @@ Widget reader(Map? page, ValueChanged<String> go, Map<int, GlobalKey> marks) {
           ),
         if (article)
           ExpansionTile(
-            title: label(blocks[0][1]),
-            children: [for (int j = 1; j < first; j++) block(j)],
+            title: label(blocks[archive][1]),
+            children: [for (int j = archive + 1; j < first; j++) block(j)],
           ),
-        for (int i = first; i < blocks.length; i++)
+        for (int i = math.max(first, archive); i < blocks.length; i++)
           Column(
             key: anchors.containsValue(i)
                 ? marks.putIfAbsent(i, GlobalKey.new)

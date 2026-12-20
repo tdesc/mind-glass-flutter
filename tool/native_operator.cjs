@@ -73,13 +73,38 @@ async function actions(b) {
     }
   }
 }
+// Exercise the reader through Flutter semantics after the static HTML is gone.
+async function fieldNotes(b) {
+  for (const name of ["colony", "factory", "glass-mind"]) {
+    const url = "/ru/" + name + ".html";
+    const page = await open(b, url + "#test");
+    try {
+      const view = page.locator("flutter-view");
+      const options = data.pages[url].blocks.find(row => row[0] === "choice")[3];
+      for (const [question, answer] of options) {
+        const button = view.getByRole("button", { name: question, exact: true });
+        await button.evaluate(node => node.click());
+        await view.getByText(answer.slice(0, 25)).first().waitFor({ state: "attached" });
+        const snapshot = await view.ariaSnapshot();
+        for (const [, other] of options)
+          assert.equal(snapshot.includes(other.slice(0, 25)), other === answer, question);
+      }
+      console.log(url, options.length, "branches ok");
+    } finally {
+      await page.close();
+    }
+  }
+}
 async function run() {
   const b = process.env.WK
     ? await webkit.launch({ executablePath: process.env.WK })
     : await chromium.launch();
   try {
-    if (!process.env.PAGES) await actions(b);
-    if (!process.env.ACTIONS) {
+    if (!process.env.PAGES) {
+      if (!process.env.NOTES) await actions(b);
+      await fieldNotes(b);
+    }
+    if (!process.env.ACTIONS && !process.env.NOTES) {
       const q = Object.keys(data.pages);
       let count = 0;
       await Promise.all(

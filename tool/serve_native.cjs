@@ -3,6 +3,8 @@ const fs = require("node:fs"),
   http = require("node:http");
 const dir = path.resolve("build/native");
 const types = {
+  ".pdf": "application/pdf",
+  ".csv": "text/csv; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
   ".js": "text/javascript",
