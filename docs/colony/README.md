@@ -4,6 +4,8 @@
 
 [Скачать книгу на русском](Colony-RU.pdf) · [English edition](Colony-EN.pdf) · [Сводка по 25 играм](arc25.csv) · [Написать автору](mailto:valentin@mind.glass)
 
+[Принять три решения прямо на GitHub](decisions.md) · [Скачать рассказ и опыты для чтения без сети](https://raw.githubusercontent.com/tdesc/mind-glass-flutter/main/docs/colony/Colony-RU.html)
+
 ![Механическая лягушка с письмом у причала города Колонии](images/harbor.webp)
 
 ## 01. Уже отправили?
@@ -98,7 +100,7 @@
 
 ## About this edition
 
-[Read the English book](Colony-EN.pdf) · [Interactive demos](https://mind.glass/) · [Earlier presentation](https://github.com/tdesc/colony-ai-deck)
+[Read the English book](Colony-EN.pdf) · [Offline English HTML](https://raw.githubusercontent.com/tdesc/mind-glass-flutter/main/docs/colony/Colony-EN.html) · [Interactive demos](https://mind.glass/) · [Earlier presentation](https://github.com/tdesc/colony-ai-deck)
 
 The book follows a systems engineer from the first text agents to experiments in planning, handoffs and recovery. The scorecard is a summary of local runs on known games. It is not a leaderboard submission. The private implementation, personal records and raw operational logs are outside this publication. Illustrations created with generative AI.
 
