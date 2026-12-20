@@ -11,9 +11,9 @@
     "Меня зовут Валентин Калинин. Я проектирую Колонию. В начале у меня были текстовые агенты. Один предлагал решение, другой находил изъян, третий мог составить план. Но после перезапуска даже самый убедительный из них не мог по своей последней фразе установить, ушла ли команда.",
     "I’m Valentin Kalinin. I design Colony. My early agents worked in text. One proposed a solution, another spotted a flaw, a third could make a plan. After a restart, even the most persuasive agent could not establish from its last sentence whether a command had gone out.",
     "我是 Valentin Kalinin，Colony 的架构设计者。最初，智能体用文字提出方案、寻找漏洞、制定计划。可重启后，再有说服力的一句话也不能证明命令已经发出。",
-    "В октябре 2025 года мы закрепили два решения. Ход работы ведёт общий граф LangGraph. Состояние между шагами записывается в SQLite. Граф вернул нас к месту остановки. Но что за это время произошло по другую сторону экрана?",
-    "In October 2025 we settled on a shared LangGraph workflow and SQLite checkpoints. That gave us a place to resume. It left an uncomfortable question. What had happened on the other side of the screen?",
-    "2025 年 10 月，我们采用 LangGraph 组织流程，用 SQLite 保存检查点。现在知道从哪里继续了。可屏幕另一端发生了什么？"
+    "В октябре 2025 года мы вели ход работы в LangGraph и сохраняли контрольные точки в SQLite. Так мы могли вернуться к прерванному шагу. Но как узнать, что за это время произошло по другую сторону экрана? А через месяц — как вспомнить, чем закончился похожий случай?",
+    "In October 2025 we ran workflows in LangGraph and saved checkpoints in SQLite. We could resume an interrupted step. But what had happened on the other side of the screen? And a month later, how would we remember the outcome of a similar case?",
+    "2025 年 10 月，我们用 LangGraph 编排工作流，在 SQLite 中保存检查点。中断后可以从原来的步骤继续。可屏幕另一端发生了什么？一个月后，又该怎样想起上次类似事件的结果？"
   ],
   [
     "02",
@@ -85,15 +85,15 @@
     "Кому передать работу",
     "Who takes over?",
     "谁来接手？",
-    "Пусть человек вернётся завтра и спросит, почему мы остановились. Один агент помнит беседу. Второй смотрел журнал. Третий знает, что именно обещали сделать. Кто из них вправе сказать «готово»?",
-    "Suppose you come back tomorrow and ask why work stopped. One agent remembers the conversation. Another saw the log. A third knows what was promised. Who gets to say “done”?",
-    "如果明天你回来问为什么停下了，一个智能体记得对话，另一个读过日志，第三个知道承诺了什么。谁有权说完成了？",
-    "В Persona CAD мы проектируем поведение ментора. Какие решения ему доверены? Чей ответ он обязан проверить? Что он передаст коллеге, когда смена закончится? Nova подбирает участников и направляет работу. Габи отвечает за продуктовую приёмку.",
-    "In Persona CAD we design a mentor’s behaviour. Which decisions can it make? Whose response must it verify? What will it hand to a colleague at the end of a shift? Nova assembles the team and routes work. Gabi owns product acceptance.",
-    "Persona CAD 用于设计导师的行为。它能做哪些决定？必须核实谁的答复？交班时带走什么？Nova 负责组织与分派，Gabi 负责产品验收。",
-    "Я хочу, чтобы у ментора оставался личный опыт, а у команды — проверяемое решение. Например, «вчера повтор привёл к дублю» полезно помнить. Чтобы остановить сегодняшний заказ, нужно проверить, тот ли это заказ.",
-    "I want a mentor to keep personal experience and a team to share a verifiable decision. “Yesterday a retry made a duplicate” is worth remembering. To stop today’s order, the mentor must check whether it is the same order.",
-    "个人可以保留经验，团队则共享能复查的决定。昨天重试造成了重复值得记住。若要阻止今天的订单，还必须先核对编号。"
+    "«Вчера ты остановил вторую отправку. Почему сегодня пропускаешь?» Чтобы ответить, ментору нужно вспомнить вчерашний случай и проверить, что изменилось.",
+    "“Yesterday you stopped the second request. Why let this one through?” A mentor needs to recall the incident and check what has changed.",
+    "“昨天你拦下了第二次请求，今天为什么放行？”导师需要回忆昨天的经历，再核查今天变了什么。",
+    "В Колонии, которая работает в Docker, за эпизодическую память отвечает Hippocampus. Он помогает восстановить, что ментор сделал и чем это кончилось. Долговременной памятью управляет служба Knowledge. В PostgreSQL хранится граф знаний, а векторный индекс Qdrant помогает найти похожие случаи.",
+    "In Colony’s Docker runtime, Hippocampus handles episodic memory. It helps a mentor recall an action and its outcome. The Knowledge service manages long-term memory. PostgreSQL stores the knowledge graph and a vector index in Qdrant helps find similar cases.",
+    "在运行于 Docker 的 Colony 中，Hippocampus 负责情景记忆，帮助导师回忆采取了什么行动、得到了什么结果。Knowledge 服务管理长期记忆。PostgreSQL 保存知识图谱，Qdrant 的向量索引用来检索相似经历。",
+    "Вчера касса дважды получила заказ № 17. Сегодня пришёл № 18. Похожая история подсказала, что проверить. Номер показал, что это новая покупка. В Persona CAD мы проектируем и передачу работы. Nova выбирает исполнителя. Габи проверяет, что команда убрала дубль и сохранила вторую покупку.",
+    "Yesterday the register saw order 17 twice. Today it received order 18. Memory suggested what to check. The number showed this was a new purchase. In Persona CAD we also design the handoff. Nova routes the work. Gabi verifies that the team prevented a duplicate and kept the second purchase.",
+    "昨天收银台两次收到 17 号订单。今天来了 18 号。相似的经历提醒导师检查订单号，核对后才知道这是另一笔购买。我们也用 Persona CAD 设计交接。Nova 负责分派，Gabi 验收时既要确认消除了重复，也要确认保留了第二笔购买。"
   ],
   [
     "07",

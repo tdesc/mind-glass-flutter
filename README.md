@@ -79,9 +79,11 @@ Open [English](http://127.0.0.1:19384/), [Russian](http://127.0.0.1:19384/ru/) o
 
 **Serve `build/native/` for the complete site.** Flutter's intermediate `build/web/` output lacks the compiled editorial data and localized HTML pages. Run `./tool/build_native.sh` to rebuild after editing.
 
+[Publish the Colony edition through the existing Cloudflare project (RU)](docs/colony/PUBLISH-RU.md)
+
 ## Verify the site
 
-The verification script runs static analysis, Flutter tests, the release build and checks for 56 pages and their local links. With the local server running, use a second terminal in the repository to exercise the UI.
+The verification script runs static analysis, Flutter tests, the release build and checks for 59 pages and their local links. With the local server running, use a second terminal in the repository to exercise the UI.
 
 ```sh
 node tool/native_operator.cjs
