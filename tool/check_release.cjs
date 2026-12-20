@@ -32,12 +32,12 @@ const paths = [
       (name) => base + name + ".html",
     ),
   ),
-  "/colony/Colony-RU.pdf",
-  "/colony/Colony-EN.pdf",
-  "/colony/arc25.csv",
-  "/colony/harbor.webp",
-  "/colony/bench.webp",
-  "/colony/lamp.webp",
+  "/books/colony/Colony-RU.pdf",
+  "/books/colony/Colony-EN.pdf",
+  "/books/colony/arc25.csv",
+  "/books/colony/harbor.webp",
+  "/books/colony/bench.webp",
+  "/books/colony/lamp.webp",
 ];
 const digest = (b) => crypto.createHash("sha256").update(b).digest("hex");
 (async () => {

@@ -1,6 +1,8 @@
 // Localized field notes share content with the two illustrated print editions.
 const fs = require("node:fs");
 const chapters = require("../docs/colony/story.json");
+// Observatory handles /colony/* on mind.glass before requests reach Pages.
+const bookAssets = "/books/colony";
 const escape = (s) =>
   s
     .replaceAll("&", "&amp;")
@@ -33,7 +35,7 @@ function notes(file, language) {
   const picture = (name) =>
     row(
       "plate",
-      "/colony/" + name + ".webp",
+      bookAssets + "/" + name + ".webp",
       {
         harbor: t(
           "Frog waits at the harbour with a letter.",
@@ -54,7 +56,7 @@ function notes(file, language) {
     );
   const choice = (q, opts) => row("choice", q, "", opts);
   const pdf = t("English PDF", "Скачать PDF", "英文 PDF");
-  const book = "/colony/Colony-" + (idx === 1 ? "RU" : "EN") + ".pdf";
+  const book = bookAssets + "/Colony-" + (idx === 1 ? "RU" : "EN") + ".pdf";
   const label = t("A local simulation", "Учебная симуляция", "本地模拟");
   if (file === "story") {
     section("start", "VALENTIN KALININ     /     2025 – 2026");
@@ -98,7 +100,7 @@ function notes(file, language) {
             "Посмотреть все 25 игр · CSV",
             "全部 25 个游戏 · CSV",
           ),
-          "/colony/arc25.csv",
+          bookAssets + "/arc25.csv",
         );
       if (c[0] === "06")
         link(
@@ -423,7 +425,7 @@ function notes(file, language) {
 }
 
 function publish(data, root) {
-  const dst = root + "/colony";
+  const dst = root + bookAssets;
   fs.mkdirSync(dst, { recursive: true });
   for (const name of [
     "harbor.webp",
