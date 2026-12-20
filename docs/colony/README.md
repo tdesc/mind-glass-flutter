@@ -103,4 +103,3 @@
 The book follows a systems engineer from the first text agents to experiments in planning, handoffs and recovery. The scorecard is a summary of local runs on known games. It is not a leaderboard submission. The private implementation, personal records and raw operational logs are outside this publication. Illustrations created with generative AI.
 
 To rebuild the PDFs, run `python3 print.py` from this folder with ReportLab, Pillow, ImageMagick 6 and the Open Sans and Noto Serif families installed. Set `FONT_ROOT` to a directory with `open-sans` and `noto` subdirectories if needed. The reader and the PDF share [story.json](story.json). Each chapter contains the number, a label, and four Russian, English and Chinese triplets (heading, lead, two paragraphs).
-
