@@ -7,8 +7,13 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path("build/native")
 target = root.parent / "mind-glass-site.zip"
 required = {"index.html", "_headers", "native.json", "main.dart.js",
-            "flutter_bootstrap.js", "colony/Colony-RU.pdf", "colony/Colony-EN.pdf",
+            "flutter_bootstrap.js", "books/colony/Colony-RU.pdf", "books/colony/Colony-EN.pdf",
+            "books/colony/arc25.csv", "books/colony/harbor.webp",
+            "books/colony/bench.webp", "books/colony/lamp.webp",
             "story.html", "ru/story.html", "zh/story.html"}
+
+if (root / "colony").exists():
+    raise SystemExit("Reserved Observatory path: build/native/colony. Rebuild in a clean checkout.")
 
 if root.is_symlink() or not root.is_dir():
     raise SystemExit("Run ./tool/verify.sh --flutter in a clean checkout first")

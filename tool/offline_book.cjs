@@ -32,7 +32,8 @@ for (const lang of ["ru", "en"]) {
   const url = (file) => base + file + ".html";
   function ref(href) {
     for (const name of files) if (href === url(name)) return "#" + name;
-    if (href.startsWith("/colony/")) return git + "/blob/main/docs" + href;
+    if (href.startsWith("/books/colony/"))
+      return git + "/blob/main/docs/colony/" + href.slice("/books/colony/".length);
     return new URL(href, "https://mind.glass").href;
   }
   const nav =
