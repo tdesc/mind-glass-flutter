@@ -210,6 +210,19 @@ function notes(file, language) {
         "在认知架构设计中，导师有经历、权限和交接规则。Nova 分派任务，复核者独立验证，Gabi 判断是否兑现用户承诺。下一班接收结果与验证方法，权限需另行取得。",
       ),
     );
+    section("memory", "04    /    HIPPOCAMPUS");
+    heading(t("What can the next shift remember?", "Что вспомнит следующая смена?", "下一班能回忆起什么？"));
+    paragraph(
+      t(
+        "Yesterday’s build also had two reports based on one message. In Colony’s Docker runtime, Hippocampus helps recall the episode. The Knowledge service stores the graph in PostgreSQL and uses Qdrant to find similar cases. To verify today’s delivery, the reviewer still needs the file at its destination.",
+        "Вчера два отчёта о сборке тоже опирались на одно сообщение. В Колонии на Docker такой эпизод помогает вспомнить Hippocampus. Служба Knowledge хранит граф знаний в PostgreSQL и ищет похожие случаи через Qdrant. Чтобы проверить сегодняшнюю поставку, ревьюеру всё равно нужен файл в месте доставки.",
+        "昨天的两份构建报告也来自同一条消息。在 Docker 中运行的 Colony 通过 Hippocampus 回忆这段经历。Knowledge 服务把知识图谱保存在 PostgreSQL 中，用 Qdrant 检索相似案例。要核实今天的交付，复核者仍需检查目标位置的文件。",
+      ),
+    );
+    link(
+      t("The mentor’s memory", "Память ментора", "导师的记忆"),
+      base + "story.html#06",
+    );
     link(
       t(
         "Try Nova’s missing reply experiment",

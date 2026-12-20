@@ -61,6 +61,17 @@ def stats(y,vals):
         x=60+i*162
         text(x,y+49,number,25,'serif',orange)
         text(x,y+79,hint,10.6,'bold',white)
+def memory(y):
+    box(42,y,496,105,ink)
+    for i,(name,meaning) in enumerate([
+        ('Hippocampus',t('Эпизоды','Episodes')),
+        ('Qdrant',t('Поиск по сходству','Similarity search')),
+        ('PostgreSQL',t('Граф знаний','Knowledge graph')),
+    ]):
+        x=60+i*162
+        text(x,y+47,name,16,'bold',orange)
+        text(x,y+76,meaning,11,'body',white)
+
 def chart(y):
     box(42,y,496,143,'#e4efea')
     for i,(label,a,b) in enumerate([(t('Стабильно','Stable'),110,144),(t('Смена правила','Rule shift'),100,72),(t('Без связи','Uninformative'),95,96)]):
@@ -92,13 +103,13 @@ for lang in ['ru','en']:
         y=para(p,151,15.2,'ital',sea)+25
         if n in [3,9]:
             y=pic('bench' if n==3 else 'lamp',87,y,406)+27
-        if n in (1,2,4,5,6,7):
+        if n==6: memory(y);y+=143
+        if n in (1,2,4,5,7):
             stats(y,{
               1:[('01',t('Поручение','Dispatch')),('02',t('Тишина','Silence')),('03',t('Повторить?','Try again?'))],
               2:[('10 / 400',t('Учебная серия','Training sample')),('0 / 120',t('Проверочная','Evaluation sample')),('v0.45',t('Ранняя версия','Early solver'))],
               4:[('25 / 25',t('Полные победы','Full wins')),('183',t('Уровня','Levels')),('7 177',t('Команд','Commands'))],
               5:[('52 → 4',t('Общие версии','After sharing')),('4 → 2',t('Первая проба','First probe')),('2 → 1',t('Вторая проба','Second probe'))],
-              6:[('Nova',t('Маршрут','Routing')),('Rust',t('Проверка','Verification')),('Gabi',t('Приёмка','Acceptance'))],
               7:[('01',t('Прогноз','Prediction')),('02',t('Рестарт','Restart')),('03',t('Сверка','Reconciliation'))]
             }[n]);y+=143
         if n==8: chart(y);y+=173
